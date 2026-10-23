@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>Al-Lu'lu' wal Marjan</title>
-  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="stylesheet" href="styles.css?v=26">
   <script defer src="data/content.js"></script>
-  <script defer src="app.js?v=10"></script>
+  <script defer src="app.js?v=11"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -65,6 +65,7 @@
         <div class="brand-block">
           <p class="arabic-brand" lang="ar" dir="rtl">اللؤلؤ والمرجان</p>
           <p class="catalog-intro">Perpustakaan hadis sahih. Pilih kitab untuk membaca teks Arab dan terjemahan Indonesia.</p>
+          <p class="catalog-byline">At-Tadzkirah Media</p>
         </div>
         <div class="catalog-stats" aria-label="Ringkasan koleksi">
           <strong id="chapterCount">56</strong><span>kitab</span>
@@ -79,6 +80,14 @@
       </div>
       <ol id="chapterList" class="chapter-list" aria-live="polite"></ol>
       <p id="emptySearch" class="empty-search" hidden>Tidak ada kitab yang cocok. Hapus kata pencarian untuk melihat semua kitab.</p>
+      <footer class="catalog-credit" aria-label="Kredit dan kontak">
+        <div>
+          <p class="catalog-credit-label">Kredit &amp; kontak</p>
+          <p class="catalog-credit-name">At-Tadzkirah Media</p>
+          <p class="catalog-credit-copy">Apabila menemukan kesalahan terjemahan, mohon informasikan kepada kami melalui WhatsApp.</p>
+        </div>
+        <a class="contact-link" href="https://wa.me/6282144444585" target="_blank" rel="noopener noreferrer" aria-label="Hubungi At-Tadzkirah Media melalui WhatsApp di +62 821-4444-4585">WhatsApp: +62 821-4444-4585</a>
+      </footer>
     </section>
 
     <section id="presentationView" class="presentation-view" aria-label="Tampilan baca" hidden>
@@ -99,6 +108,10 @@
               <section class="book-page book-page-left translation-passage">
                 <h3 class="passage-label">Terjemahan Indonesia</h3>
                 <div id="translationBody" class="translation-text"></div>
+                <div class="translation-report">
+                  <p>Menemukan kesalahan terjemahan?</p>
+                  <a id="reportTranslationLink" class="report-link" href="https://wa.me/6282144444585" target="_blank" rel="noopener noreferrer" aria-label="Laporkan kesalahan terjemahan hadis ini ke At-Tadzkirah Media melalui WhatsApp">Laporkan via WhatsApp</a>
+                </div>
               </section>
             </div>
           </article>

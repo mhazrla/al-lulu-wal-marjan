@@ -35,6 +35,7 @@
     hadithCount: $("hadithCount"), pageChapterTitle: $("pageChapterTitle"),
     sectionSlide: $("sectionSlide"), sectionArabic: $("sectionArabic"), sectionTranslation: $("sectionTranslation"),
     hadithSlide: $("hadithSlide"), arabicBody: $("arabicBody"), translationBody: $("translationBody"),
+    reportTranslationLink: $("reportTranslationLink"),
     sourceCitation: $("sourceCitation"), entryLabel: $("entryLabel"), continuation: $("continuationLabel"),
     progressBar: $("progressBar"), previous: $("previousButton"), next: $("nextButton"), slide: $("slide"),
     bookSpread: $("bookSpread"), pageTurner: $("pageTurner"),
@@ -219,6 +220,9 @@
     elements.sourceCitation.textContent = entry.sourceCitation;
     elements.sourceCitation.title = entry.sourceCitation;
     elements.entryLabel.textContent = entry.number ? `Hadis ${entry.number}` : `Entri ${state.entryIndex + 1}`;
+    const reportReference = entry.number ? `hadis nomor ${entry.number}` : `entri ${state.entryIndex + 1}`;
+    const reportMessage = `Assalamu'alaikum At-Tadzkirah Media. Saya menemukan kemungkinan kesalahan terjemahan pada ${chapter.title}, ${reportReference}.\n\nBagian yang perlu ditinjau: `;
+    elements.reportTranslationLink.href = `https://wa.me/6282144444585?text=${encodeURIComponent(reportMessage)}`;
     elements.pageChapterTitle.textContent = currentBabTitle();
     const hadithPosition = chapter.entries.slice(0, state.entryIndex + 1).filter((item) => item.kind === "hadith").length;
     elements.leftPageNumber.textContent = String(hadithPosition * 2 - 1);
