@@ -11,6 +11,8 @@ Panduan ini dipakai untuk mengoreksi terjemahan Indonesia tanpa mengubah teks Ar
 
 Jangan mengubah `data/content.js` secara langsung. Berkas tersebut merupakan hasil build dan akan selalu ditimpa oleh `node tools/build.mjs`.
 
+Terjemahan hadis 1–5 disimpan sebagai koreksi tetap di `pdfPilotTranslations` dalam `tools/build.mjs`. Untuk memperbaiki bab pertama, ubah entri bernomor di sana lalu jalankan `npm run build:data`.
+
 ## Koreksi Permanen
 
 Gunakan jalur ini untuk koreksi yang sudah ditinjau terhadap PDF. Buka `tools/import-pdf-translations.mjs`, lalu cari `reviewedMushalaTranslations`.

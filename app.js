@@ -365,7 +365,7 @@
     const blocks = text.trim().split(/\n\s*\n/u).map((block) => block.replace(/\s*\n\s*/gu, " ").trim()).filter(Boolean);
     const paragraphs = [];
     for (const block of blocks) {
-      if (currentChapter().title !== "Kitab Mushala") {
+      if (currentChapter().id !== "001" && currentChapter().id !== "006") {
         paragraphs.push(block);
         continue;
       }
