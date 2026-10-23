@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Al-Lu'lu' wal Marjan</title>
+  <link rel="stylesheet" href="styles.css?v=25">
+  <script defer src="data/content.js"></script>
+  <script defer src="app.js?v=10"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="appSidebar" class="app-sidebar" aria-label="Navigasi aplikasi">
+      <a class="app-brand" href="#catalogTitle" data-action="catalog" aria-label="Al-Lu'lu' wal Marjan, buka perpustakaan">
+        <span class="brand-script" lang="ar" dir="rtl">اللؤلؤ والمرجان</span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Menu utama">
+        <button class="sidebar-link" type="button" data-action="catalog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h5.5A2.5 2.5 0 0 1 13 7v13a2.5 2.5 0 0 0-2.5-2.5H5zM19 4.5h-3.5A2.5 2.5 0 0 0 13 7v13a2.5 2.5 0 0 1 2.5-2.5H19z"/></svg>
+          <span>Perpustakaan</span>
+        </button>
+        <button class="sidebar-link" type="button" data-action="search-hadith">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.2 4.2"/></svg>
+          <span>Cari hadis</span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="sidebar-link" type="button" data-action="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 13.5 1.1.8-1.3 2.2-1.3-.5a7.8 7.8 0 0 1-1.4.8l-.2 1.4h-2.6l-.3-1.4a7.8 7.8 0 0 1-1.5-.8l-1.2.5-1.3-2.2 1.1-.8a7.5 7.5 0 0 1 0-1.6l-1.1-.8 1.3-2.2 1.2.5a7.8 7.8 0 0 1 1.5-.8l.3-1.4h2.6l.2 1.4a7.8 7.8 0 0 1 1.4.8l1.3-.5 1.3 2.2-1.1.8a7.5 7.5 0 0 1 0 1.6Z" transform="translate(-1.4 -1)"/></svg>
+          <span>Pengaturan</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="app-workspace">
+      <header class="app-topbar">
+        <button id="sidebarToggleButton" class="icon-button sidebar-toggle" type="button" aria-controls="appSidebar" aria-expanded="true" aria-label="Tutup sidebar" title="Tutup sidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+        </button>
+        <h1 id="topbarViewTitle" class="topbar-view-title">Perpustakaan hadis</h1>
+        <div class="presentation-bar" aria-label="Peralatan baca">
+          <button id="backButton" class="icon-button" type="button" aria-label="Kembali ke daftar kitab" title="Kembali ke daftar kitab (Esc)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7M9 12h11"/></svg>
+          </button>
+          <div class="bar-actions">
+            <button id="fontDownButton" class="icon-button type-control" type="button" aria-label="Perkecil font">A−</button>
+            <button id="fontUpButton" class="icon-button type-control" type="button" aria-label="Perbesar font">A+</button>
+            <button id="hadithSearchButton" class="icon-button" type="button" aria-label="Cari atau lompat ke nomor hadis" title="Cari hadis (Ctrl+K)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+            </button>
+            <button id="settingsButton" class="icon-button" type="button" aria-label="Atur tampilan" title="Atur tampilan">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>
+            </button>
+            <button id="fullscreenButton" class="icon-button" type="button" aria-label="Layar penuh" title="Layar penuh (F)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="app">
+    <section id="catalogView" class="catalog-view" aria-labelledby="catalogTitle">
+      <header class="catalog-header">
+        <div class="brand-block">
+          <p class="arabic-brand" lang="ar" dir="rtl">اللؤلؤ والمرجان</p>
+          <p class="catalog-intro">Perpustakaan hadis sahih. Pilih kitab untuk membaca teks Arab dan terjemahan Indonesia.</p>
+        </div>
+        <div class="catalog-stats" aria-label="Ringkasan koleksi">
+          <strong id="chapterCount">56</strong><span>kitab</span>
+          <strong id="hadithCount">1.905</strong><span>hadis</span>
+        </div>
+      </header>
+
+      <div class="catalog-tools">
+        <label for="chapterSearch">Cari kitab</label>
+        <input id="chapterSearch" type="search" placeholder="Ketik judul kitab..." autocomplete="off">
+        <button id="catalogSettingsButton" class="text-button" type="button">Atur tampilan</button>
+      </div>
+      <ol id="chapterList" class="chapter-list" aria-live="polite"></ol>
+      <p id="emptySearch" class="empty-search" hidden>Tidak ada kitab yang cocok. Hapus kata pencarian untuk melihat semua kitab.</p>
+    </section>
+
+    <section id="presentationView" class="presentation-view" aria-label="Tampilan baca" hidden>
+      <article id="slide" class="book-stage">
+        <section id="bookSpread" class="open-book">
+          <header class="open-book-header">
+            <span id="entryLabel"></span>
+          </header>
+
+          <article id="hadithSlide" class="open-book-article">
+            <h2 id="pageChapterTitle" class="chapter-title"></h2>
+            <div class="bilingual-pages">
+              <section class="book-page book-page-right arabic-passage">
+                <h3 class="passage-label" lang="ar" dir="rtl">النص العربي</h3>
+                <p id="arabicBody" class="arabic-text" lang="ar" dir="rtl"></p>
+                <cite id="sourceCitation" lang="ar" dir="rtl"></cite>
+              </section>
+              <section class="book-page book-page-left translation-passage">
+                <h3 class="passage-label">Terjemahan Indonesia</h3>
+                <div id="translationBody" class="translation-text"></div>
+              </section>
+            </div>
+          </article>
+
+          <article id="sectionSlide" class="open-book-article section-slide" hidden>
+            <h2 id="sectionTranslation" class="chapter-title"></h2>
+            <p id="sectionArabic" class="section-arabic" lang="ar" dir="rtl"></p>
+          </article>
+
+          <footer class="open-book-footer">
+            <ol class="page-numbers">
+              <li id="leftPageNumber"></li>
+              <li id="rightPageNumber"></li>
+            </ol>
+          </footer>
+
+          <div id="pageTurner" class="page-turner" aria-hidden="true" hidden>
+            <div class="turn-face turn-front"></div>
+            <div class="turn-face turn-back"></div>
+          </div>
+        </section>
+      </article>
+
+      <nav class="presentation-controls" aria-label="Navigasi hadis">
+        <button id="previousButton" type="button" aria-label="Hadis sebelumnya">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          <span>Sebelumnya</span>
+        </button>
+        <div class="progress-block">
+          <span id="continuationLabel">Hadis</span>
+          <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+        </div>
+        <button id="nextButton" type="button" aria-label="Hadis berikutnya">
+          <span>Berikutnya</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </nav>
+    </section>
+      <nav class="bottom-nav catalog-bottom-nav" aria-label="Navigasi perpustakaan">
+        <button type="button" data-action="catalog" aria-current="page"><span>Kitab</span></button>
+        <button type="button" data-action="search-book"><span>Cari</span></button>
+        <button type="button" data-action="settings"><span>Tampilan</span></button>
+      </nav>
+      <nav class="bottom-nav reader-bottom-nav" aria-label="Navigasi baca">
+        <button type="button" data-action="catalog"><span>Kitab</span></button>
+        <button type="button" data-action="search-hadith"><span>Cari</span></button>
+        <button type="button" data-action="settings"><span>Tampilan</span></button>
+      </nav>
+    </main>
+    </div>
+  </div>
+
+  <aside id="hadithSearchPanel" class="hadith-search-panel" aria-labelledby="hadithSearchTitle" hidden>
+    <div class="hadith-search-heading">
+      <h2 id="hadithSearchTitle">Lompat ke Hadis</h2>
+      <button id="closeHadithSearchButton" class="icon-button" type="button" aria-label="Tutup pencarian hadis">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <label for="hadithNumberSearch">Nomor hadis</label>
+    <input id="hadithNumberSearch" type="search" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Contoh: 299">
+    <p id="hadithSearchHint" class="hadith-search-hint">Ketik nomor hadis untuk melihat hasil.</p>
+    <div id="hadithSearchResults" class="hadith-search-results" role="list" aria-live="polite"></div>
+  </aside>
+
+  <aside id="settingsPanel" class="settings-panel" aria-labelledby="settingsTitle" hidden>
+    <div class="settings-heading">
+      <h2 id="settingsTitle">Tampilan</h2>
+      <button id="closeSettingsButton" class="icon-button" type="button" aria-label="Tutup pengaturan">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <fieldset>
+      <legend>Preset kontras</legend>
+      <div class="preset-list">
+        <button type="button" class="preset-button" data-bg="#1d1f20" data-fg="#e5e5e5" data-accent="#deff00"><i class="swatch ocean"></i>CodePen</button>
+        <button type="button" class="preset-button" data-bg="#f5f3ea" data-fg="#172b31" data-accent="#e2b648"><i class="swatch paper"></i>Ruang terang</button>
+        <button type="button" class="preset-button" data-bg="#101820" data-fg="#ffffff" data-accent="#66d9c2"><i class="swatch contrast"></i>Kontras tinggi</button>
+      </div>
+    </fieldset>
+    <fieldset class="color-fields">
+      <legend>Warna khusus</legend>
+      <label>Latar ruang <input id="backgroundColor" type="color" value="#1d1f20"></label>
+      <label>Teks antarmuka <input id="foregroundColor" type="color" value="#e5e5e5"></label>
+      <label>Aksen <input id="accentColor" type="color" value="#deff00"></label>
+    </fieldset>
+    <p id="contrastWarning" class="contrast-warning" hidden>Kontras teks terlalu rendah untuk dibaca.</p>
+    <div class="font-setting"><label for="arabicFontRange">Ukuran Arab</label><output id="arabicFontOutput">100%</output></div>
+    <input id="arabicFontRange" type="range" min="80" max="150" step="5" value="100">
+    <div class="font-setting"><label for="translationFontRange">Ukuran terjemahan</label><output id="translationFontOutput">100%</output></div>
+    <input id="translationFontRange" type="range" min="80" max="150" step="5" value="100">
+    <label class="motion-setting" for="pageAnimationToggle"><span>Animasi perpindahan hadis</span><input id="pageAnimationToggle" type="checkbox" checked></label>
+    <button id="resetSettingsButton" class="reset-button" type="button">Kembalikan tampilan awal</button>
+  </aside>
+</body>
+</html>

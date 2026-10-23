@@ -1,0 +1,26 @@
+{
+  "stats": {
+    "chapters": 56,
+    "sourceRows": 2875,
+    "parsedEntries": 2873,
+    "hadith": 1905,
+    "sections": 968,
+    "excludedRows": 2,
+    "corrections": 1184,
+    "reviewItems": 102,
+    "lowConfidenceAlignments": 950,
+    "pdfTranslations": 995
+  },
+  "excludedRows": [
+    {
+      "sourceFile": "055.htm",
+      "sourceRow": 19,
+      "cells": 1
+    },
+    {
+      "sourceFile": "055.htm",
+      "sourceRow": 20,
+      "cells": 1
+    }
+  ]
+}

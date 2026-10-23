@@ -1,0 +1,10 @@
+{
+  "name": "al-lulu-wal-marjan-presentasi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import:pdf": "node tools/import-pdf-translations.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node --test"
+  }
+}
