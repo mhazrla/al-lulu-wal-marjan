@@ -13,6 +13,8 @@ Jangan mengubah `data/content.js` secara langsung. Berkas tersebut merupakan has
 
 Terjemahan hadis 1–5 disimpan sebagai koreksi tetap di `pdfPilotTranslations` dalam `tools/build.mjs`. Untuk memperbaiki bab pertama, ubah entri bernomor di sana lalu jalankan `npm run build:data`.
 
+Koreksi Kitab Iman disimpan di `tools/iman-corrections.mjs`. `reviewedImanTranslations` memuat terjemahan yang telah ditinjau dari PDF dan teks Arab; `correctImanTranslation` merapikan salah ketik khusus kitab ini. Setelah mengubahnya, jalankan `npm run build:data` agar `data/content.js` diperbarui.
+
 ## Koreksi Permanen
 
 Gunakan jalur ini untuk koreksi yang sudah ditinjau terhadap PDF. Buka `tools/import-pdf-translations.mjs`, lalu cari `reviewedMushalaTranslations`.

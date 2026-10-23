@@ -362,20 +362,16 @@
   }
 
   function renderTranslation(text) {
-    const blocks = text.trim().split(/\n\s*\n/u).map((block) => block.replace(/\s*\n\s*/gu, " ").trim()).filter(Boolean);
+    const chapterId = currentChapter().id;
+    const readable = chapterId === "001" || chapterId === "002" || chapterId === "006";
+    const formatted = chapterId === "002" ? text.trim().replace(/^\d+\s*[.,]\s*/u, "") : text.trim();
+    const blocks = formatted.split(/\n\s*\n/u).map((block) => block.replace(/\s*\n\s*/gu, " ").trim()).filter(Boolean);
     const paragraphs = [];
-    for (const block of blocks) {
-      if (currentChapter().id !== "001" && currentChapter().id !== "006") {
-        paragraphs.push(block);
-        continue;
-      }
-
-      const citationStart = block.lastIndexOf(" (HR.");
-      const narrative = citationStart >= 0 ? block.slice(0, citationStart).trim() : block;
-      const citation = citationStart >= 0 ? block.slice(citationStart + 1).trim() : "";
+    const appendNarrative = (passage) => {
+      if (!passage) return;
       const sentences = typeof Intl.Segmenter === "function"
-        ? Array.from(new Intl.Segmenter("id", { granularity: "sentence" }).segment(narrative), ({ segment }) => segment.trim()).filter(Boolean)
-        : [narrative];
+        ? Array.from(new Intl.Segmenter("id", { granularity: "sentence" }).segment(passage), ({ segment }) => segment.trim()).filter(Boolean)
+        : [passage];
       let paragraph = "";
       for (const sentence of sentences) {
         if (paragraph && paragraph.length >= 170 && paragraph.length + sentence.length > 340) {
@@ -386,7 +382,24 @@
         }
       }
       if (paragraph) paragraphs.push(paragraph);
+    };
+    for (const block of blocks) {
+      if (!readable) {
+        paragraphs.push(block);
+        continue;
+      }
+
+      const pdfCitationStart = block.lastIndexOf(" (HR.");
+      const htmlCitationStart = chapterId === "002" ? block.lastIndexOf("(Bukhari, Muslim)") : -1;
+      const citationStart = pdfCitationStart >= 0 ? pdfCitationStart : htmlCitationStart;
+      const narrative = citationStart >= 0 ? block.slice(0, citationStart).trim() : block;
+      const htmlCitationEnd = htmlCitationStart + "(Bukhari, Muslim)".length;
+      const citationEnd = pdfCitationStart >= 0 ? block.length : block[htmlCitationEnd] === "." ? htmlCitationEnd + 1 : htmlCitationEnd;
+      const citation = citationStart >= 0 ? block.slice(citationStart, citationEnd).trim() : "";
+      const afterCitation = citationStart >= 0 ? block.slice(citationEnd).trim() : "";
+      appendNarrative(narrative);
       if (citation) paragraphs.push(citation);
+      appendNarrative(afterCitation);
     }
 
     elements.translationBody.replaceChildren();

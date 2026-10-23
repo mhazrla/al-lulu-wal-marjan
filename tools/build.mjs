@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { correctImanTranslation, reviewedImanTranslations } from "./iman-corrections.mjs";
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const defaultSource = path.resolve(projectRoot, "..", "01");
@@ -49,6 +50,8 @@ const pdfPilotTranslations = new Map([
 ]);
 
 const hadithNumberBySource = new Map([
+  ["002.htm:42", 32],
+  ["002.htm:151", 101],
   ["006.htm:48", 330],
   ["006.htm:82", 353],
   ["006.htm:84", 354],
@@ -136,7 +139,8 @@ export function parseRows(html, sourceFile) {
       && !/\b(?:Bukhari|Muslim)\b/iu.test(translation)
     );
 
-    if (explicitHeading || likelyHeading) {
+    const numberedImanHadith = sourceFile === "002.htm" && index + 1 === 190;
+    if ((explicitHeading || likelyHeading) && !numberedImanHadith) {
       entries.push({
         kind: "section",
         arabic: arabicRaw,
@@ -445,10 +449,13 @@ export function build(sourceDir = defaultSource, outputDir = projectRoot) {
       if (!entry.translation) return entry;
       const originalTranslation = entry.translation;
       const importedPdfTranslation = importedPdfTranslations[entry.number]?.translation;
-      const pdfTranslation = pdfPilotTranslations.get(entry.number) || importedPdfTranslation;
+      const pdfTranslation = (entry.sourceFile === "002.htm" && reviewedImanTranslations.get(entry.number))
+        || pdfPilotTranslations.get(entry.number)
+        || importedPdfTranslation;
       const corrected = pdfTranslation
         ? { text: normalizePdfHonorific(pdfTranslation), applied: [] }
         : correctTranslation(originalTranslation);
+      if (entry.sourceFile === "002.htm") corrected.text = correctImanTranslation(corrected.text, entry.number);
       corrected.applied.forEach((change) => auditRows.push({
         sourceFile: entry.sourceFile,
         sourceRow: entry.sourceRow,
