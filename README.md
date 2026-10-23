@@ -11,6 +11,17 @@ Aplikasi presentasi offline hasil refactor HTML dari CHM. Folder sumber `01` dan
 
 Teks bacaan memakai ukuran besar dan tebal untuk proyeksi. Hadis panjang dapat digulir ke bawah dengan roda mouse atau touchpad. Warna dan ukuran teks dapat diubah melalui tombol pengaturan. Pilihan disimpan di browser yang digunakan.
 
+## Hosting di Cloudflare Pages
+
+Hubungkan repositori GitHub ke Cloudflare Pages dengan pengaturan berikut:
+
+- Framework preset: `None`
+- Production branch: `main`
+- Build command: `npm run build:cloudflare`
+- Build output directory: `dist`
+
+Build Pages menyalin hanya berkas yang dipakai aplikasi. Jangan gunakan `wrangler deploy` untuk mengunggah root repositori sebagai aset Worker.
+
 ## Membangun ulang data
 
 Panduan koreksi terjemahan manual tersedia di [docs/memperbarui-terjemahan.md](docs/memperbarui-terjemahan.md).
