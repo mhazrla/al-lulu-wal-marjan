@@ -6,7 +6,7 @@ const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const outputDir = path.resolve(projectRoot, "dist");
 
 if (path.dirname(outputDir) !== projectRoot || path.basename(outputDir) !== "dist") {
-  throw new Error(`Unexpected Pages output directory: ${outputDir}`);
+  throw new Error(`Unexpected static site output directory: ${outputDir}`);
 }
 
 fs.rmSync(outputDir, { recursive: true, force: true });
@@ -21,4 +21,4 @@ fs.copyFileSync(path.join(projectRoot, "data", "content.js"), path.join(outputDi
 fs.cpSync(path.join(projectRoot, "assets"), path.join(outputDir, "assets"), { recursive: true });
 fs.writeFileSync(path.join(outputDir, ".nojekyll"), "", "utf8");
 
-console.log(`Prepared Cloudflare Pages site in ${outputDir}`);
+console.log(`Prepared static site in ${outputDir}`);

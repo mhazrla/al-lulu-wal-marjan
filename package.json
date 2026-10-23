@@ -4,8 +4,9 @@
   "type": "module",
   "scripts": {
     "import:pdf": "node tools/import-pdf-translations.mjs",
-    "build": "node tools/build.mjs",
-    "build:cloudflare": "node tools/prepare-cloudflare-pages.mjs",
+    "build": "node tools/prepare-static-site.mjs",
+    "build:cloudflare": "npm run build",
+    "build:data": "node tools/build.mjs",
     "test": "node --test"
   }
 }

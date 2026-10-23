@@ -11,16 +11,13 @@ Aplikasi presentasi offline hasil refactor HTML dari CHM. Folder sumber `01` dan
 
 Teks bacaan memakai ukuran besar dan tebal untuk proyeksi. Hadis panjang dapat digulir ke bawah dengan roda mouse atau touchpad. Warna dan ukuran teks dapat diubah melalui tombol pengaturan. Pilihan disimpan di browser yang digunakan.
 
-## Hosting di Cloudflare Pages
+## Hosting di Cloudflare
 
-Hubungkan repositori GitHub ke Cloudflare Pages dengan pengaturan berikut:
+Perintah `npm run build` membuat situs statis di folder `dist` dari berkas aplikasi dan data yang sudah ada di repositori. Folder sumber `../01` hanya diperlukan saat membangun ulang data secara lokal.
 
-- Framework preset: `None`
-- Production branch: `main`
-- Build command: `npm run build:cloudflare`
-- Build output directory: `dist`
+Untuk Cloudflare Pages, gunakan framework preset `None`, production branch `main`, build command `npm run build`, dan build output directory `dist`.
 
-Build Pages menyalin hanya berkas yang dipakai aplikasi. Jangan gunakan `wrangler deploy` untuk mengunggah root repositori sebagai aset Worker.
+Untuk Cloudflare Workers Builds, gunakan build command `npm run build` dan deploy command `npx wrangler deploy`. Berkas `wrangler.jsonc` mengarahkan aset Worker ke `dist`, sehingga `node_modules` dan berkas sumber lain tidak ikut diunggah. Jika deploy command saat ini memakai `--assets .`, ganti dengan `npx wrangler deploy`.
 
 ## Membangun ulang data
 
@@ -30,7 +27,7 @@ Jalankan dari folder ini:
 
 ```powershell
 node tools/import-pdf-translations.mjs
-node tools/build.mjs
+npm run build:data
 node --test
 ```
 
