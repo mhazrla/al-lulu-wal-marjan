@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { correctImanTranslation, reviewedImanTranslations } from "./iman-corrections.mjs";
+import { correctImanTranslation, reviewedImanArabic, reviewedImanTranslations } from "./iman-corrections.mjs";
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const defaultSource = path.resolve(projectRoot, "..", "01");
@@ -480,7 +480,15 @@ export function build(sourceDir = defaultSource, outputDir = projectRoot) {
         };
       }
 
-      const correctedArabic = pdfArabicCorrections[entry.number] ?? entry.arabic;
+      let correctedArabic = pdfArabicCorrections[entry.number] ?? entry.arabic;
+      if (entry.sourceFile === "002.htm") {
+        const reviewed = reviewedImanArabic.get(entry.number);
+        if (reviewed) {
+          const [before, after] = reviewed;
+          if (!correctedArabic.includes(before)) throw new Error(`Teks Arab hadis ${entry.number} tidak sesuai sumber koreksi PDF.`);
+          correctedArabic = correctedArabic.replace(before, after);
+        }
+      }
       const alignment = alignBilingual(correctedArabic, corrected.text);
       if (alignment.confidence < .68) {
         alignmentRows.push({
