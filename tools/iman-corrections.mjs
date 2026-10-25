@@ -158,6 +158,7 @@ const spellingCorrections = [
 const hadithCorrections = new Map([
   [5, [["Orang yang ditanya tidak lebih tahu", "Orang yang ditanya tidaklah lebih tahu"], ["lima perkara gaib", "lima (perkara gaib)"], ["mengetahui dengan pasti apa", "mengetahui (dengan pasti) apa"], ["mendapati apa pun dari jejaknya", "mendapati apa pun (dari jejaknya)"]]],
   [13, [["Hadits Abu Bakar dan Umar. ", ""], [/Abu Bakar m\b/gu, "Abu Bakar r.a."], ["manusia. hingga", "manusia hingga"]]],
+  [21, [["Iman itu ada enam puluh lebih cabangnya", "Iman itu ada 60 lebih cabangnya"]]],
   [22, [["melihat seorang yang menasihati saudaranya karena malu", "melihat seorang lelaki menasihati saudaranya yang pemalu"]]],
   [30, [["ja'izahnya", "hadiah jamuannya"]]],
   [46, [["mengetahuinya.'Beliau", "mengetahuinya.' Beliau"]]],

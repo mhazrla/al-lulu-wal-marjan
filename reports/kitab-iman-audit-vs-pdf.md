@@ -33,6 +33,8 @@ PDF ini berupa halaman bergambar dengan lapisan OCR (`GlyphLessFont`), bukan tek
 | Hadis | Temuan yang diperiksa pada gambar PDF | Status |
 | --- | --- | --- |
 | 5 | Tiga tanda kurung dalam terjemahan halaman 45–46 hilang dari aplikasi. | Diperbaiki; pemeriksaan akhir Arab dan terjemahan masih diperlukan. |
+| 21 | PDF halaman 56 menulis “60 lebih cabangnya”, sedangkan aplikasi menuliskan bilangannya dengan huruf. | Bilangan pada terjemahan disamakan dengan PDF; harakat Arab belum diaudit penuh. |
+| 23 | Pada halaman 56, matan PDF memakai harakat lebih lengkap, misalnya pada `عِمْرَانَ` dan `الْحَيَاءُ`, daripada teks Arab aplikasi yang semula diambil dari HTML. | Bukti bahwa kesamaan huruf saja belum cukup; harakat Arab perlu ditranskripsi dan dibandingkan secara visual. |
 | 49 | Terjemahan PDF halaman 65–66 memakai “sering mengomel dan mengeluhkan suami” untuk `تُكْثِرْنَ اللَّعْنَ وَتَكْفُرْنَ الْعَشِيرَ`. [Sahih Bukhari 304](https://sunnah.com/bukhari:304) menampilkan matan itu dan menerjemahkannya sebagai sering melaknat serta tidak mensyukuri suami. | Aplikasi mengikuti terjemahan PDF; dugaan salah terjemah dicatat. Matan dan harakat belum diaudit penuh. |
 | 60 | Terjemahan aplikasi merangkum dialog berulang dan menghilangkan ucapan penutup Abu Dzar pada halaman 70–71. | Dialog dan ucapan penutup dipulihkan dari PDF; matan dan harakat belum diaudit penuh. |
 | 61 | Aplikasi menghilangkan alternatif nama perawi “Miqdad bin Amru Al-Kindi” pada halaman 71. | Nama dan dialog dipulihkan dari PDF; matan dan harakat belum diaudit penuh. |
