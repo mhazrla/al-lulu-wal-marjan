@@ -45,4 +45,6 @@ Hasil audit tersedia di:
 
 Audit hadis nomor 5–133 terhadap PDF rujukan dicatat di [laporan Kitab Iman](reports/kitab-iman-audit-vs-pdf.md) dan [daftar per hadis](reports/kitab-iman-verification.csv). Status "perlu pemeriksaan visual" berarti kesamaan teks Arab, harakat, dan terjemahan belum terbukti. Skor OCR hanya menentukan prioritas pemeriksaan.
 
+Perbandingan dengan berkas konsolidasi pengguna dan pemeriksaan tautan Dorar terpilih dicatat di [laporan konsolidasi](reports/kitab-iman-review-konsolidasi.md). Jalankan `python tools/compare-iman-consolidation.py` untuk memperbarui [daftar perbandingan](reports/kitab-iman-vs-konsolidasi.csv) setelah data aplikasi berubah.
+
 Untuk memperbarui daftar audit, pasang dependensi dari `tools/requirements-audit.txt` lalu jalankan `python tools/audit-iman-pdf.py`. Perintah `python tools/audit-iman-pdf.py --check` akan gagal sampai semua 129 hadis diperiksa secara visual, disertai nama pemeriksa dan catatan bukti visual. Status audit terikat pada SHA-256 teks aplikasi dan PDF; jika teks berubah, status hadis terkait akan kembali menjadi perlu diperiksa.

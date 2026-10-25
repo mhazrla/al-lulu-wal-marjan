@@ -9,7 +9,7 @@ sourceFile,sourceRow,number,confidence,segments,reason
 002.htm,11,11,0.538,2,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,12,12,0.334,2,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,15,14,0.527,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
-002.htm,16,15,0.631,2,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
+002.htm,16,15,0.642,2,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,20,17,0.594,2,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,21,18,0.629,6,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,23,20,0.558,3,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
@@ -28,7 +28,7 @@ sourceFile,sourceRow,number,confidence,segments,reason
 002.htm,71,50,0.550,2,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,72,51,0.571,3,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,73,52,0.531,3,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
-002.htm,75,53,0.598,3,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
+002.htm,75,53,0.430,2,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,77,54,0.552,2,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,79,56,0.507,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,80,57,0.527,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
@@ -48,9 +48,9 @@ sourceFile,sourceRow,number,confidence,segments,reason
 002.htm,143,95,0.644,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,146,97,0.589,2,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,149,99,0.665,12,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
-002.htm,151,101,0.603,5,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
+002.htm,151,101,0.607,7,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,153,102,0.630,20,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
-002.htm,154,103,0.645,28,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
+002.htm,154,103,0.597,29,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,157,106,0.597,4,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,159,107,0.644,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,161,109,0.527,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
@@ -58,11 +58,10 @@ sourceFile,sourceRow,number,confidence,segments,reason
 002.htm,166,112,0.644,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,168,113,0.527,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,170,114,0.671,22,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
-002.htm,175,117,0.656,5,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,178,119,0.675,15,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,181,121,0.644,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,184,123,0.485,2,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
-002.htm,185,124,0.577,4,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
+002.htm,185,124,0.600,4,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,187,125,0.527,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,190,127,0.644,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 002.htm,199,133,0.545,4,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.

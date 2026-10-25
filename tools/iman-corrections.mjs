@@ -161,6 +161,7 @@ const hadithCorrections = new Map([
   [21, [["Iman itu ada enam puluh lebih cabangnya", "Iman itu ada 60 lebih cabangnya"]]],
   [22, [["melihat seorang yang menasihati saudaranya karena malu", "melihat seorang lelaki menasihati saudaranya yang pemalu"]]],
   [30, [["ja'izahnya", "hadiah jamuannya"]]],
+  [35, [["\"Hukum-Hukum\"{9 3)", "\"Hukum-Hukum\" (93)"]]],
   [46, [["mengetahuinya.'Beliau", "mengetahuinya.' Beliau"]]],
   [51, [["Nabi 'Amalan", "Nabi ﷺ, 'Amalan"], ["di jalan-Nya/ Saya", "di jalan-Nya.' Saya"]]],
   [62, [["ketika kita kembali kembali", "ketika kami kembali"], ["Ya Usamah apakah", "Wahai Usamah, apakah"]]],
