@@ -23,3 +23,28 @@ Koreksi lain mencakup pemulihan hadis 32 dan 101 dari sumber, penghapusan catata
 Koreksi disimpan dalam `tools/iman-corrections.mjs` dan diterapkan oleh `tools/build.mjs` saat `npm run build:data`; hasilnya berada di `data/content.js`.
 
 **Batas verifikasi:** label sumber PDF menyatakan asal terjemahan, bukan bukti kecocokan kata demi kata. Sebagian terjemahan disunting agar enak dibaca, sehingga redaksinya memang tidak selalu identik dengan PDF. Teks Arab PDF tidak dapat dibandingkan otomatis karena lapisan teksnya terurai menjadi aksara Latin yang rusak. Empat koreksi Arab di atas telah diperiksa secara visual; pemeriksaan visual kata demi kata untuk seluruh 129 matan Arab belum selesai. Karena itu, laporan ini belum menyatakan seluruh Arab dan terjemahan identik dengan PDF.
+
+## Audit kata demi kata, 25 Oktober 2026
+
+PDF yang diperiksa memiliki SHA-256 `ED754131B9EE6CA7FD60DCDE913F8C7C38748A9FC1FA50FBE200EA00083CEBBF`. Antrean audit per hadis berada di `reports/kitab-iman-verification.csv`; angka kemiripan OCR di sana hanya membantu memilih urutan pemeriksaan dan **bukan** status lulus.
+
+PDF ini berupa halaman bergambar dengan lapisan OCR (`GlyphLessFont`), bukan teks Arab digital yang bisa disalin akurat. OCR Arab dicoba dengan PaddleOCR dan EasyOCR pada halaman 45. Keduanya dapat membaca sebagian urutan kalimat, tetapi salah mengenali huruf dan harakat. Karena itu, OCR Arab tidak dapat mengesahkan kesamaan matan. Lapisan OCR PDF untuk bahasa Indonesia lebih terbaca, tetapi tetap mengandung salah baca seperti `Nabl`, `Dibril`, dan tanda kutip yang hilang.
+
+| Hadis | Temuan yang diperiksa pada gambar PDF | Status |
+| --- | --- | --- |
+| 5 | Tiga tanda kurung dalam terjemahan halaman 45–46 hilang dari aplikasi. | Diperbaiki; pemeriksaan akhir Arab dan terjemahan masih diperlukan. |
+| 49 | Terjemahan PDF halaman 65–66 memakai “sering mengomel dan mengeluhkan suami” untuk `تُكْثِرْنَ اللَّعْنَ وَتَكْفُرْنَ الْعَشِيرَ`. [Sahih Bukhari 304](https://sunnah.com/bukhari:304) menampilkan matan itu dan menerjemahkannya sebagai sering melaknat serta tidak mensyukuri suami. | Aplikasi mengikuti terjemahan PDF; dugaan salah terjemah dicatat. Matan dan harakat belum diaudit penuh. |
+| 60 | Terjemahan aplikasi merangkum dialog berulang dan menghilangkan ucapan penutup Abu Dzar pada halaman 70–71. | Dialog dan ucapan penutup dipulihkan dari PDF; matan dan harakat belum diaudit penuh. |
+| 61 | Aplikasi menghilangkan alternatif nama perawi “Miqdad bin Amru Al-Kindi” pada halaman 71. | Nama dan dialog dipulihkan dari PDF; matan dan harakat belum diaudit penuh. |
+| 74 | Aplikasi memparafrasekan keterangan harta rampasan, anak panah, dan tali sandal pada halaman 79. | Rincian terjemahan dipulihkan dari PDF; matan dan harakat belum diaudit penuh. |
+| 92 | Aplikasi memparafrasekan ucapan tentang Ibrahim, Luth, dan Yusuf pada halaman 89. | Redaksi terjemahan utama dipulihkan dari PDF; matan dan harakat belum diaudit penuh. |
+| 102 | Versi aplikasi sebelumnya meringkas dialog dan urutan Isra pada halaman 97–98. | Narasi lengkap dipulihkan; pemeriksaan akhir kata demi kata masih diperlukan. |
+| 103 | Terjemahan PDF halaman 101 mencetak “bentuknya seperti kubah dengan daun jendelanya”, sedangkan Arabnya menyebut `نبقها` (buahnya) dan `ورقها` (daunnya). [Sahih Bukhari 3207](https://sunnah.com/bukhari:3207) juga menyebut buah dan daun. | Aplikasi mengikuti redaksi PDF; dugaan salah terjemah dicatat. Terjemahan panjang masih perlu pemeriksaan kata demi kata. |
+| 106 | Terjemahan PDF halaman 103 memakai “lelaki yang gagah” untuk gambaran Musa, sementara catatan kaki pada halaman yang sama menjelaskan `ضرب` sebagai “kurus”. | Aplikasi mengikuti redaksi PDF. Pertentangan internal PDF dicatat; pemeriksaan akhir matan masih diperlukan. |
+| 108 | Terjemahan aplikasi memparafrasekan gambaran Isa dan Dajjal pada halaman 104. Kata Arab `آدم` diterangkan sebagai “coklat” pada catatan kaki, tetapi warna itu tidak disebut dalam terjemahan utama PDF. | Aplikasi mengikuti terjemahan utama PDF, tanpa menambah warna dari catatan kaki; matan dan harakat belum diaudit penuh. |
+| 115 | Terjemahan PDF halaman 112–113 melompat dari iman seberat dinar ke seberat atom. Matan Arab mencantumkan tahap setengah dinar. Arab PDF halaman 111 juga mencetak `بالجسم`, sedangkan [Sahih Bukhari 7439](https://sunnah.com/bukhari:7439) mencetak `بالجسر` dan mencantumkan setengah dinar. | Aplikasi mengikuti redaksi PDF pada kedua bahasa. Narasi panjang disalin ulang dari gambar halaman 111–113; pemeriksaan akhir kata, tanda baca, Arab, dan harakat masih diperlukan. |
+| 118 | Versi aplikasi sebelumnya merangkum ucapan Adam, Nuh, Ibrahim, Musa, dan Isa yang tercetak pada halaman 115–116. | Ucapan masing-masing dipulihkan mengikuti PDF; pemeriksaan akhir kata, tanda baca, Arab, dan harakat masih diperlukan. |
+
+Jumlah hadis yang dapat dinyatakan identik Arab dan terjemahannya setelah pemeriksaan menyeluruh masih **0 dari 129**. Koreksi dan skor OCR tidak dihitung sebagai bukti kesamaan. Status ini akan dinaikkan per hadis setelah teks Arab, harakat, terjemahan, dan sitasi dibandingkan langsung dengan halaman PDF.
+
+Keputusan redaksi: jika terjemahan PDF bertentangan dengan matan Arab atau sumber hadis lain, teks aplikasi tetap mengikuti PDF. Kesalahan tersebut dicatat di laporan ini. Sebutan “sumber PDF” dalam data aplikasi berarti asal penyuntingan, **bukan** tanda lolos audit identik.

@@ -40,3 +40,9 @@ Hasil audit tersedia di:
 - `reports/perlu-ditinjau-alignment.csv`: pasangan Arab–Indonesia dengan kepercayaan penyelarasan rendah.
 - `reports/build-report.json`: jumlah entri dan baris sumber yang dikecualikan.
 - `reports/pdf-translation-import.csv`: hasil pencocokan PDF dan alasan entri yang perlu diperiksa.
+
+## Verifikasi Kitab Iman
+
+Audit hadis nomor 5–133 terhadap PDF rujukan dicatat di [laporan Kitab Iman](reports/kitab-iman-audit-vs-pdf.md) dan [daftar per hadis](reports/kitab-iman-verification.csv). Status "perlu pemeriksaan visual" berarti kesamaan teks Arab, harakat, dan terjemahan belum terbukti. Skor OCR hanya menentukan prioritas pemeriksaan.
+
+Untuk memperbarui daftar audit, pasang dependensi dari `tools/requirements-audit.txt` lalu jalankan `python tools/audit-iman-pdf.py`. Perintah `python tools/audit-iman-pdf.py --check` akan gagal sampai semua 129 hadis diperiksa secara visual, disertai nama pemeriksa dan catatan bukti visual. Status audit terikat pada SHA-256 teks aplikasi dan PDF; jika teks berubah, status hadis terkait akan kembali menjadi perlu diperiksa.

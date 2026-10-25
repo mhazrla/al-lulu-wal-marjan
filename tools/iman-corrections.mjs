@@ -156,6 +156,7 @@ const spellingCorrections = [
 ];
 
 const hadithCorrections = new Map([
+  [5, [["Orang yang ditanya tidak lebih tahu", "Orang yang ditanya tidaklah lebih tahu"], ["lima perkara gaib", "lima (perkara gaib)"], ["mengetahui dengan pasti apa", "mengetahui (dengan pasti) apa"], ["mendapati apa pun dari jejaknya", "mendapati apa pun (dari jejaknya)"]]],
   [13, [["Hadits Abu Bakar dan Umar. ", ""], [/Abu Bakar m\b/gu, "Abu Bakar r.a."], ["manusia. hingga", "manusia hingga"]]],
   [22, [["melihat seorang yang menasihati saudaranya karena malu", "melihat seorang lelaki menasihati saudaranya yang pemalu"]]],
   [30, [["ja'izahnya", "hadiah jamuannya"]]],
@@ -167,7 +168,7 @@ const hadithCorrections = new Map([
   [91, [["rahthan (beberapa orang)34", "sekelompok orang"], ["seorang lelaki,37", "seorang lelaki,"]]],
   [114, [["Apakah kalian dapat membantah (bahwa kalian dapat melihat) bulan pada malam purnama, bila tidak ada awan yang menghalanginya?", "Apakah kalian berselisih tentang dapat melihat bulan purnama ketika tidak tertutup awan?"], ["Apakah kalian dapat membantah (bahwa kalian dapat melihat) matahari, bila tidak ada awan yang menghalanginya?", "Apakah kalian berselisih tentang dapat melihat matahari ketika tidak tertutup awan?"]]],
   [103, [[/lebih besar dari himar dan di bawah\s+keledai \(baghel\)/u, "lebih besar dari keledai dan lebih kecil dari bagal"]]],
-  [115, [[/Apakah kalian merasa silau untuk melihat matahari\s+atau bulan jika udara \(langit\) bersih tidak ada awan\?/u, "Apakah kalian mengalami kesulitan melihat matahari atau bulan ketika langit cerah tanpa awan?"], [/Demikianlah kalian tidak akan silau untuk melihat Tuhanmu\s+di hari kiamat, kecuali sebagaimana silaumu dalam melihat keduanya/u, "Demikian pula kalian tidak akan mengalami kesulitan melihat Tuhan kalian pada hari kiamat, sebagaimana kalian tidak kesulitan melihat keduanya"]]],
+  [115, [[/Apakah kalian merasa silau untuk melihat matahari\s+atau bulan jika udara \(langit\) bersih tidak ada awan\?/u, "Apakah kalian mengalami kesulitan melihat matahari atau bulan ketika langit cerah tanpa awan?"], [/Demikianlah kalian tidak akan silau untuk melihat Tuhanmu\s+di hari kiamat, kecuali sebagaimana silaumu dalam melihat keduanya/u, "Demikian pula kalian tidak akan mengalami kesulitan melihat Tuhan kalian pada hari kiamat, sebagaimana kalian tidak kesulitan melihat keduanya"], ["iman seberat setengah dinar, lalu yang memiliki iman seberat zarah", "iman seberat atom"]]],
   [124, [["Ta, kami", "Ya, kami"]]],
 ]);
 

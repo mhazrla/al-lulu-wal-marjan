@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { correctImanTranslation, reviewedImanArabic, reviewedImanTranslations } from "./iman-corrections.mjs";
+import { draftImanTranslations } from "./iman-pdf-drafts.mjs";
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const defaultSource = path.resolve(projectRoot, "..", "01");
@@ -449,7 +450,7 @@ export function build(sourceDir = defaultSource, outputDir = projectRoot) {
       if (!entry.translation) return entry;
       const originalTranslation = entry.translation;
       const importedPdfTranslation = importedPdfTranslations[entry.number]?.translation;
-      const pdfTranslation = (entry.sourceFile === "002.htm" && reviewedImanTranslations.get(entry.number))
+      const pdfTranslation = (entry.sourceFile === "002.htm" && (draftImanTranslations.get(entry.number) || reviewedImanTranslations.get(entry.number)))
         || pdfPilotTranslations.get(entry.number)
         || importedPdfTranslation;
       const corrected = pdfTranslation
