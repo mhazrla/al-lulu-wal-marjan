@@ -52,3 +52,7 @@ Untuk memperbarui daftar audit, pasang dependensi dari `tools/requirements-audit
 ## Verifikasi Kitab Musafir dan Qashar
 
 Pemeriksaan 87 hadis nomor 398–484 terhadap gambar PDF dan riwayat di Dorar tersedia pada [laporan Musafir](reports/musafir-audit-vs-pdf.md) dan [daftar per hadis](reports/musafir-verification.csv). Kesalahan sumber PDF tetap dicatat sesuai keputusan redaksi; label PDF tidak berarti semua makna terjemahannya benar atau semua harakat telah disahkan identik. Jalankan `node tools/audit-musafir.mjs` untuk memperbarui CSV setelah build. Sidik teks audit mendeteksi perubahan terjemahan/PDF yang memerlukan pemeriksaan ulang.
+
+## Verifikasi Kitab Al-Jum'ah
+
+Pemeriksaan 20 hadis nomor 485–504 terhadap gambar PDF dan riwayat Dorar tersedia pada [laporan Al-Jum'ah](reports/jumah-audit-vs-pdf.md), [rincian Dorar](reports/jumah-dorar-485-504.md), dan [daftar per hadis](reports/jumah-verification.csv). Aplikasi mengikuti redaksi PDF; kesalahan makna sumber, terutama hadis 491 dan 504, dicatat dalam laporan. Jalankan `node tools/audit-jumah.mjs` setelah build untuk melihat apakah sidik PDF atau terjemahan berubah. Pemeriksaan penuh setiap huruf dan harakat Arab belum selesai.

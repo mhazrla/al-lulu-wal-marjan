@@ -229,10 +229,10 @@ sourceFile,sourceRow,number,confidence,segments,reason
 007.htm,123,480,0.527,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 007.htm,127,483,0.666,4,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 008.htm,4,487,0.670,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
-008.htm,9,491,0.527,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
-008.htm,17,496,0.601,4,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
-008.htm,24,500,0.479,2,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
-008.htm,28,502,0.644,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
+008.htm,6,489,0.527,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
+008.htm,17,496,0.603,4,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
+008.htm,20,498,0.670,1,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
+008.htm,28,502,0.481,2,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 009.htm,2,506,0.639,3,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 009.htm,6,510,0.614,9,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.
 009.htm,11,513,0.634,3,Penyelarasan otomatis berkepercayaan rendah; perlu pemeriksaan manusia.

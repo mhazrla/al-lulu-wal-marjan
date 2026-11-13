@@ -148,3 +148,21 @@ test("Kitab Musafir memiliki 87 nomor utuh dan batas narasi yang benar", () => {
   assert.match(byNumber.get(447).arabic, /حُجْرَةً/u);
   assert.match(byNumber.get(457).arabic, /نَاقَتِهِ/u);
 });
+
+test("Kitab Al-Jum'ah memuat 20 terjemahan PDF dengan batas dan paragraf yang benar", () => {
+  const context = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, "data", "content.js"), "utf8"), context);
+  const hadith = context.window.AL_LULU_DATA.chapters.find((chapter) => chapter.id === "008")
+    .entries.filter((entry) => entry.kind === "hadith");
+  assert.deepEqual(Array.from(hadith, (entry) => entry.number), Array.from({ length: 20 }, (_, index) => index + 485));
+  assert.ok(hadith.every((entry) => entry.translationSource === "Muttafaqun Alaih Shahih Bukhari Muslim_text.pdf"));
+  assert.ok(hadith.every((entry) => /\(HR\. Bukhari,/u.test(entry.translation)));
+  const byNumber = new Map(hadith.map((entry) => [entry.number, entry]));
+  assert.match(byNumber.get(489).translation, /Maka dikatakan kepada mereka/u);
+  assert.match(byNumber.get(492).translation, /satu hari di antara tujuh hari/u);
+  assert.match(byNumber.get(493).translation, /telur\.\n\nApabila imam/u);
+  assert.match(byNumber.get(499).translation, /^Ibnu Umar/u);
+  assert.doesNotMatch(byNumber.get(500).translation, /Lanjutan ayat/u);
+  assert.match(byNumber.get(504).translation, /shalat Jumat/u);
+  assert.ok(hadith.every((entry) => !/hart Dumat|Pumat|5©|2©|Shalat Jum'af|miyak wangi|Alif lam mdm/u.test(entry.translation)));
+});

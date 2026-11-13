@@ -1,0 +1,165 @@
+{
+  "pdf_sha256": "ed754131b9ee6ca7fd60dcde913f8c7c38748a9fc1fa50fbe200ea00083cebbf",
+  "hadith": {
+    "485": {
+      "url": "https://dorar.net/h/V07A7mSL",
+      "reference": "Bukhari 877 / Muslim 844",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Redaksi singkat perintah mandi saat menghadiri Jumat cocok. Tidak tampak perbedaan makna pokok.",
+      "pdf_start_page": 289,
+      "translation_sha256": "76ded8b74d16aa2d51775692dfb0f033f8ec4a1c6029cf997f784352e5c676d3"
+    },
+    "486": {
+      "url": "https://dorar.net/h/vXTHjzZB?osoul=1",
+      "reference": "Bukhari 878 / Muslim 845",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Kisah Umar saat khutbah, seorang Muhajir datang setelah azan dan hanya berwudu, serta teguran Umar terwakili. Simbol `5©` pada nama Ibn Umar ialah artefak OCR; identitas laki-laki itu tidak disebut dalam matan pendek, meskipun syarah mengidentifikasinya sebagai Utsman.",
+      "pdf_start_page": 289,
+      "translation_sha256": "7c5cd875d8d2dc739ac8ef4576832174b80790856448ddb1138978e67efc10ef"
+    },
+    "487": {
+      "url": "https://dorar.net/h/q4NDqzT7/osoul",
+      "reference": "Bukhari 879 / Muslim 846",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Inti mandi Jumat bagi orang balig sesuai. “hart Dumat” ialah OCR. Sitasi Indonesia aplikasi menyebut Kitab Azan **(5)**, sementara sitasi Arab menyebut **10**; perlu cek gambar PDF untuk menentukan apakah kesalahan cetak sumber atau OCR.",
+      "pdf_start_page": 290,
+      "translation_sha256": "e74c9af5e7c94530468dd0121cac03a9dff1c395a97a7d7f69f1132640e48b79"
+    },
+    "488": {
+      "url": "https://dorar.net/h/nQpVfj6n/osoul",
+      "reference": "Bukhari 902 / Muslim 847",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Pokok orang datang dari tempat tinggal dan daerah `العوالي` dengan debu/keringat terwakili. “Desa-desa” dan “melewati padang pasir” lebih spesifik daripada matan, yang menyebut daerah pinggiran dan datang dalam debu. Penutup `dahulu/\"s` serta “Jum'af” rusak OCR; `تطهرتم` berarti bersuci, syarah mengaitkannya dengan mandi.",
+      "pdf_start_page": 290,
+      "translation_sha256": "da97ead406497d356a214f871168df7f65dfdd42de01dd2ca509cc733f48b5fe"
+    },
+    "489": {
+      "url": "https://dorar.net/h/NDgUm4I1/osoul",
+      "reference": "Bukhari 903 / Muslim 847",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "HTML aplikasi menisbatkan kalimat “andaikan kalian mandi” sebagai sabda Nabi, sedangkan matan Bukhari berbentuk pasif `فقيل لهم` (“dikatakan kepada mereka”). Ini perubahan atribusi; lihat apakah PDF juga menyatakannya demikian. Kalimat kedua berupa penjelasan tambahan, bukan teks matan.",
+      "pdf_start_page": 291,
+      "translation_sha256": "dc2076c5aeb4abc70785fb5cb0a5c8dfbe8efb81fa93428337c991182d20b34e"
+    },
+    "490": {
+      "url": "https://dorar.net/h/w7gkzm60",
+      "reference": "Bukhari 880 / Muslim 846",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Mandi, siwak, dan wewangian bila ada sesuai matan. “Dumat” artefak OCR. Bukhari 880 juga memuat catatan Amr tentang status siwak dan wewangian pada sebagian redaksi; potongan kitab ini berhenti sebelum catatan itu, sehingga jangan ditambahkan otomatis.",
+      "pdf_start_page": 291,
+      "translation_sha256": "c3ad1e6dad0f48245d8641d78f817c0f50f7998adaffd2534381376ba6d516de"
+    },
+    "491": {
+      "url": "https://dorar.net/h/MftYvnN0?osoul=1",
+      "reference": "Bukhari 885 / Muslim 848",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Pertanyaan Thawus ialah apakah seseorang memakai **wewangian atau minyak** bila tersedia pada keluarganya, dan Ibn Abbas menjawab ia tidak mengetahui perintah tambahan itu. Terjemahan aplikasi mengubahnya menjadi “apakah beliau memakai wewangian ketika berada bersama keluarga beliau”, menghilangkan minyak dan syarat ketersediaan serta mengubah pelaku. Cek apakah kesalahan itu tercetak di PDF. “Dumat” dan “miyak” ialah OCR.",
+      "pdf_start_page": 291,
+      "translation_sha256": "6526c33bc06308240756512eb1778c06c0625d6f69bb22aba22c0e0c26434703"
+    },
+    "492": {
+      "url": "https://dorar.net/h/6Vt7w9D5?osoul=1",
+      "reference": "Bukhari 897 / Muslim 849",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Gagasan mandi sekali dalam tujuh hari, membasuh kepala dan tubuh sesuai. “Waiib” dan spasi/nomor awal ialah OCR/format HTML. Bukhari 897 memuat bagian ini dalam rangkaian yang juga menyebut keutamaan Jumat; pemotongan oleh kitab tidak otomatis salah.",
+      "pdf_start_page": 292,
+      "translation_sha256": "41a2c38a8b33c7bca0aac376a0ebe1204891e456c69c46d2c88efd1166f7bdb0"
+    },
+    "493": {
+      "url": "https://dorar.net/h/7iMxiDTE/osoul",
+      "reference": "Bukhari 881 / Muslim 850",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Urutan unta–sapi–domba bertanduk–ayam–telur dan malaikat yang mendengarkan khutbah sesuai. “Dumat” artefak OCR; “berkurban” ialah padanan `قرب`, bukan lafaz literal tentang penyembelihan.",
+      "pdf_start_page": 292,
+      "translation_sha256": "4a4b51424d82b4b557527d98692f4c8888dfe2215aa1c545a596f557f8bbe8e0"
+    },
+    "494": {
+      "url": "https://dorar.net/hadith/sharh/8063",
+      "reference": "Bukhari 934 / Muslim 851",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Larangan berkata “diam” ketika imam berkhutbah sesuai. Tambahan aplikasi “(tidak mendapat pahala)” setelah `فقد لغوت` adalah tafsir yang lebih tegas daripada lafaz, yang menyatakan perbuatan itu *laghw*; jangan sajikan tambahan sebagai kutipan Nabi tanpa dasar PDF. “Dumat”, `2©`, dan nomor kitab rusak OCR.",
+      "pdf_start_page": 293,
+      "translation_sha256": "1c224b4334631e7e85e7c518a42b09ef387f043bb1d912febb09b588b4723fd8"
+    },
+    "495": {
+      "url": "https://dorar.net/h/cjKFUfqn/osoul",
+      "reference": "Bukhari 935 / Muslim 852",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Waktu singkat di hari Jumat untuk doa yang dikabulkan dan isyarat tangan sesuai. HTML rusak pada “J um'at”, tanda titik, “nunjukkan”, kurung, dan sitasi. Syarah Dorar menjelaskan `وهو قائم يصلي` juga mencakup menunggu salat dalam keadaan ibadah; jangan menyempitkan maknanya menjadi hanya posisi berdiri.",
+      "pdf_start_page": 293,
+      "translation_sha256": "da7886109bbee4433931a99076ce4e8b13000fef6384d9bc77df68dff077cd4b"
+    },
+    "496": {
+      "url": "https://dorar.net/hadith/sharh/30",
+      "reference": "Bukhari 3486 / Muslim 855",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Pokok umat terakhir namun terdahulu pada kiamat, lalu Jumat–Sabtu–Ahad sesuai. “Dumat”, “Nash rani” rusak OCR. Dalam Bukhari 3486 redaksi `بيد كل أمة`, sementara Bukhari 896 memiliki redaksi lebih ringkas; tidak perlu mencampurkan lanjutan mandi tujuh hari dari riwayat lain ke nomor ini.",
+      "pdf_start_page": 294,
+      "translation_sha256": "fd9f584a22b9e5456a3366a3cb487bfb9c2c7ff9733f465bde452c4d4b82ea9e"
+    },
+    "497": {
+      "url": "https://dorar.net/h/mwh4koz2?osoul=1",
+      "reference": "Bukhari 939 / Muslim 859",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Makna tidak makan/tidur siang sebelum Jumat terwakili. Nama perawi “Sahel” perlu diselaraskan dari sumber.",
+      "pdf_start_page": 294,
+      "translation_sha256": "6bf9d1629ee00535710126ecd02f2623684f736f9d8e89c15de78196f9a0e265"
+    },
+    "498": {
+      "url": "https://dorar.net/h/fuzbUinv?osoul=1",
+      "reference": "Bukhari 4168 / Muslim 860",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Kembali dari salat Jumat ketika tembok belum memberi naungan sesuai. “salai”, kata menempel, dan nama perawi rusak OCR. Varian Muslim menyebut `فيء` dan Bukhari `ظل`; keduanya terkait naungan tetapi matan aplikasi mengikuti redaksi Bukhari.",
+      "pdf_start_page": 294,
+      "translation_sha256": "d536ace49b3dec1ffeab200cce650107f96fa4c4a30dd2cf053f3988ee024eb2"
+    },
+    "499": {
+      "url": "https://dorar.net/hadith/sharh/5398",
+      "reference": "Bukhari 920 / Muslim 861",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "**Perawi ialah Abdullah bin Umar (`ابن عمر`)**, bukan Umar sebagaimana kalimat awal terjemahan aplikasi. Tindakan berdiri–duduk–berdiri sesuai. `I©` dan kurung sitasi rusak OCR; perlu cek apakah salah nama sudah tercetak di PDF.",
+      "pdf_start_page": 295,
+      "translation_sha256": "a621ec11e1af8aa531e00393458a122c08e7d0536899f9db4dde33e44014cf92"
+    },
+    "500": {
+      "url": "https://dorar.net/h/e6Z6MVVD",
+      "reference": "Bukhari 936 / Muslim 863",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Kafilah makanan, dua belas orang yang tersisa, serta petikan Al-Jum’ah:11 sesuai pokok Bukhari. Terjemahan HTML menambahkan kelanjutan ayat setelah kutipan matan; itu teks Al-Qur’an/komentar di luar batas hadis Arab yang dicetak dan perlu dipisahkan dari matan. Matan Bukhari memang memakai `نصلي`; riwayat Muslim menjelaskan Nabi sedang berkhutbah, maka perbedaan itu varian/konteks, bukan alasan mengubah lafaz Arab aplikasi.",
+      "pdf_start_page": 295,
+      "translation_sha256": "b217431a7a69ab195a4d5f70aefafe35b410cb65817ea6ca66aafebe40f401e3"
+    },
+    "501": {
+      "url": "https://dorar.net/h/LafBUqMh",
+      "reference": "Bukhari 3230 / Muslim 871",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Mendengar Nabi membaca potongan Az-Zukhruf:77 di mimbar sesuai. Bukhari 4819 mempunyai petikan ayat lebih panjang; jangan menambahkannya pada matan pendek ini.",
+      "pdf_start_page": 295,
+      "translation_sha256": "71f71c3a2a884093a9f1f623aaf35cffc53d4612140cc980ef0ad17a32522979"
+    },
+    "502": {
+      "url": "https://dorar.net/h/WIYv1ELt/osoul",
+      "reference": "Bukhari 931 / Muslim 875",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Dialog “sudah salat?” dan perintah dua rakaat sesuai. “Tahiyyatul masjid” pada terjemahan HTML merupakan label penjelas, bukan lafaz matan singkat.",
+      "pdf_start_page": 296,
+      "translation_sha256": "52a38294d740c54d88de3c3c102402c7fdee05f5be7c8633d52934719fb8ebd5"
+    },
+    "503": {
+      "url": "https://dorar.net/h/6XO1V7I7?osoul=1",
+      "reference": "Bukhari 1166",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "Perintah dua rakaat ketika imam berkhutbah atau telah keluar sesuai redaksi Bukhari. “Ke masjid” dan “menuju mimbar” merupakan konteks tambahan, sedangkan Arab hanya `إذا جاء أحدكم ... أو قد خرج`. “Jabir bm Abdullah” rusak OCR. Riwayat Muslim 875 berkaitan dengan kisah Sulaik tetapi tidak harus memiliki persis redaksi `أو قد خرج`.",
+      "pdf_start_page": 296,
+      "translation_sha256": "3c7f04193e601fb6eb8c82b0c91741103eb609e508c95e4abb6e1cd4eb8bb17b"
+    },
+    "504": {
+      "url": "https://dorar.net/h/5w3HY1AF",
+      "reference": "Bukhari 891 / Muslim 880",
+      "status": "pembanding Dorar ditemukan; temuan mencatat kondisi sebelum penyelarasan PDF",
+      "finding": "**Matan menyebut salat Fajar/Subuh pada hari Jumat**, bukan salat Jumat. Terjemahan sekarang “dalam shalat Pumat” menghilangkan pembedaan itu dan berpotensi menyesatkan, walau sitasi babnya menyebut Subuh. Nama dua surah juga rusak OCR. Periksa PDF lalu ikuti cetakan atau catat kesalahan sumber.",
+      "pdf_start_page": 296,
+      "translation_sha256": "b92be1e502e7a3fc56665a965041ac5525059d124488c07219f2c22d62440f90"
+    }
+  }
+}

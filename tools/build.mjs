@@ -13,6 +13,7 @@ const importedPdfTranslations = fs.existsSync(pdfTranslationsPath)
 const pdfArabicCorrections = JSON.parse(fs.readFileSync(path.join(projectRoot, "data", "mushala-pdf-arabic-corrections.json"), "utf8"));
 const musafirTranslations = JSON.parse(fs.readFileSync(path.join(projectRoot, "data", "musafir-pdf-translations.json"), "utf8"));
 const musafirArabicCorrections = JSON.parse(fs.readFileSync(path.join(projectRoot, "data", "musafir-pdf-arabic-corrections.json"), "utf8"));
+const jumahTranslations = JSON.parse(fs.readFileSync(path.join(projectRoot, "data", "jumah-pdf-translations.json"), "utf8"));
 
 const corrections = [
   ["honorifik-saw", /\(?\b(?:saw|s\.a\.w)\.?\)?/giu, "ﷺ"],
@@ -454,7 +455,8 @@ export function build(sourceDir = defaultSource, outputDir = projectRoot) {
       if (!entry.translation) return entry;
       const originalTranslation = entry.translation;
       const importedPdfTranslation = importedPdfTranslations[entry.number]?.translation;
-      const pdfTranslation = (entry.sourceFile === "007.htm" && musafirTranslations[entry.number])
+      const pdfTranslation = (entry.sourceFile === "008.htm" && jumahTranslations[entry.number])
+        || (entry.sourceFile === "007.htm" && musafirTranslations[entry.number])
         || (entry.sourceFile === "002.htm" && (draftImanTranslations.get(entry.number) || reviewedImanTranslations.get(entry.number)))
         || pdfPilotTranslations.get(entry.number)
         || importedPdfTranslation;
