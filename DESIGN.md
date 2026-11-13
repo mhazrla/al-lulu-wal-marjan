@@ -8,14 +8,14 @@ colors:
   accent: "#24636a"
 typography:
   interface: "Crimson Text, Georgia, serif"
-  arabic: "Tahoma, Arial, sans-serif"
+  arabic: "Noto Naskh Arabic, Tahoma, serif"
 ---
 
 # Design system
 
 ## Direction
 
-The catalogue and reader share one quiet application shell. Teal from the original presentation palette marks a few controls; pale tints separate reading areas. The interface stays small so the hadith remains the dominant content. Crimson Text is bundled for offline use: its book typography connects the catalogue to the printed collection. Bold names and controls establish hierarchy; regular-weight translations and generous leading support sustained reading. Arabic keeps its existing font and independent size controls.
+The catalogue and reader share one quiet application shell. Teal from the original presentation palette marks a few controls; pale tints separate reading areas. The interface stays small so the hadith remains the dominant content. Crimson Text is bundled for offline use: its book typography connects the catalogue to the printed collection. Bold names and controls establish hierarchy; regular-weight translations and generous leading support sustained reading. Arabic uses locally bundled Noto Naskh Arabic at weight 500, with larger text and 1.9 line height to give dots and vowel marks breathing room. Its independent size controls remain available.
 
 Typography refinement: ENERGY 1 / RHYTHM 1 / MOTION 1. The catalogue header names Al-Lu’lu’ wal Marjan directly, followed by collection totals and search. Credit and translation reporting belong in the existing footer and reader contact section.
 

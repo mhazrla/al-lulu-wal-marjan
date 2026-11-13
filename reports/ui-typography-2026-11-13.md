@@ -44,3 +44,14 @@ Top three problems (most visible first), each with the screenshot it shows in an
 3. Metadata tetap lebih kecil daripada nama kitab untuk mendukung pemindaian daftar (`after/desktop-fold.jpg`); penyesuaian skala menyeluruh berada di luar perubahan ini.
 
 Screenshot dan laporan otomatis tersimpan lokal di `.taste-skill/before/` dan `.taste-skill/after/` (diabaikan Git).
+
+## Pembaruan font Arab
+
+Noto Naskh Arabic menggantikan Tahoma sebagai font utama teks Arab, label Arab, dan nama koleksi di sidebar. Matan dan judul Arab memakai weight 500 agar goresan tidak terlalu tebal. Ukuran dasar minimum menjadi 34,4 piksel dan tinggi baris menjadi 1,9 untuk memberi ruang pada titik dan harakat; referensi Arab memakai 20 piksel. Teks dan harakat dalam data tidak diubah.
+
+Sumber aset: [Google Fonts / Noto Naskh Arabic](https://github.com/google/fonts/tree/main/ofl/notonaskharabic), lisensi SIL Open Font License disertakan dalam `assets/fonts/noto-naskh-arabic-OFL.txt`. File variable font sekitar 300 KB disimpan lokal untuk penggunaan offline. [Deskripsi resmi Noto](https://github.com/notofonts/noto-docs/blob/main/docs/descriptions/NotoNaskhArabic.md) menjelaskan jenis Naskh ini cocok untuk teks Arab dan dipasangkan dengan serif.
+
+- PASS pemuatan: Chrome `CSS.getPlatformFontsForNode` memastikan glyph matan dirender oleh custom font Noto Naskh Arabic, bukan fallback, pada 1440, 768, dan 390 piksel.
+- PASS responsif: ukuran 80%, 100%, dan 150% diuji pada ketiga lebar tanpa overflow horizontal.
+- PASS visual: enam screenshot tema terang/gelap pada ketiga lebar diperiksa, dengan titik dan harakat terpisah serta tanpa pemotongan antarbaris. Screenshot lokal ada di `.taste-skill/arabic/`.
+- PASS teknis: build statis berhasil, detector Impeccable pada lingkup tipografi tidak memiliki temuan, dan browser tidak melaporkan exception JavaScript.
