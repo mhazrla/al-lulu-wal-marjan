@@ -48,3 +48,7 @@ Audit hadis nomor 5–133 terhadap PDF rujukan dicatat di [laporan Kitab Iman](r
 Perbandingan dengan berkas konsolidasi pengguna dan pemeriksaan tautan Dorar terpilih dicatat di [laporan konsolidasi](reports/kitab-iman-review-konsolidasi.md). Jalankan `python tools/compare-iman-consolidation.py` untuk memperbarui [daftar perbandingan](reports/kitab-iman-vs-konsolidasi.csv) setelah data aplikasi berubah.
 
 Untuk memperbarui daftar audit, pasang dependensi dari `tools/requirements-audit.txt` lalu jalankan `python tools/audit-iman-pdf.py`. Perintah `python tools/audit-iman-pdf.py --check` akan gagal sampai semua 129 hadis diperiksa secara visual, disertai nama pemeriksa dan catatan bukti visual. Status audit terikat pada SHA-256 teks aplikasi dan PDF; jika teks berubah, status hadis terkait akan kembali menjadi perlu diperiksa.
+
+## Verifikasi Kitab Musafir dan Qashar
+
+Pemeriksaan 87 hadis nomor 398–484 terhadap gambar PDF dan riwayat di Dorar tersedia pada [laporan Musafir](reports/musafir-audit-vs-pdf.md) dan [daftar per hadis](reports/musafir-verification.csv). Kesalahan sumber PDF tetap dicatat sesuai keputusan redaksi; label PDF tidak berarti semua makna terjemahannya benar atau semua harakat telah disahkan identik. Jalankan `node tools/audit-musafir.mjs` untuk memperbarui CSV setelah build. Sidik teks audit mendeteksi perubahan terjemahan/PDF yang memerlukan pemeriksaan ulang.

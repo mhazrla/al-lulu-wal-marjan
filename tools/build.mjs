@@ -11,6 +11,8 @@ const importedPdfTranslations = fs.existsSync(pdfTranslationsPath)
   ? JSON.parse(fs.readFileSync(pdfTranslationsPath, "utf8")).translations
   : {};
 const pdfArabicCorrections = JSON.parse(fs.readFileSync(path.join(projectRoot, "data", "mushala-pdf-arabic-corrections.json"), "utf8"));
+const musafirTranslations = JSON.parse(fs.readFileSync(path.join(projectRoot, "data", "musafir-pdf-translations.json"), "utf8"));
+const musafirArabicCorrections = JSON.parse(fs.readFileSync(path.join(projectRoot, "data", "musafir-pdf-arabic-corrections.json"), "utf8"));
 
 const corrections = [
   ["honorifik-saw", /\(?\b(?:saw|s\.a\.w)\.?\)?/giu, "ﷺ"],
@@ -59,6 +61,8 @@ const hadithNumberBySource = new Map([
   ["006.htm:108", 371],
   ["006.htm:110", 372],
   ["006.htm:134", 389],
+  ["007.htm:39", 423],
+  ["007.htm:74", 448],
 ]);
 
 const reviewPatterns = [
@@ -450,7 +454,8 @@ export function build(sourceDir = defaultSource, outputDir = projectRoot) {
       if (!entry.translation) return entry;
       const originalTranslation = entry.translation;
       const importedPdfTranslation = importedPdfTranslations[entry.number]?.translation;
-      const pdfTranslation = (entry.sourceFile === "002.htm" && (draftImanTranslations.get(entry.number) || reviewedImanTranslations.get(entry.number)))
+      const pdfTranslation = (entry.sourceFile === "007.htm" && musafirTranslations[entry.number])
+        || (entry.sourceFile === "002.htm" && (draftImanTranslations.get(entry.number) || reviewedImanTranslations.get(entry.number)))
         || pdfPilotTranslations.get(entry.number)
         || importedPdfTranslation;
       const corrected = pdfTranslation
@@ -482,6 +487,12 @@ export function build(sourceDir = defaultSource, outputDir = projectRoot) {
       }
 
       let correctedArabic = pdfArabicCorrections[entry.number] ?? entry.arabic;
+      if (entry.sourceFile === "007.htm") {
+        for (const [before, after] of musafirArabicCorrections[entry.number] || []) {
+          if (!correctedArabic.includes(before)) throw new Error(`Teks Arab hadis ${entry.number} tidak sesuai sumber koreksi PDF.`);
+          correctedArabic = correctedArabic.replace(before, after);
+        }
+      }
       if (entry.sourceFile === "002.htm") {
         const reviewed = reviewedImanArabic.get(entry.number);
         if (reviewed) {

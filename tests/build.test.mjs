@@ -129,3 +129,22 @@ test("hadis 304 sampai 400 cocok dengan blok terjemahan PDF", () => {
   assert.match(byNumber.get(394).translation, /qunut sebelum rukuk/u);
   assert.match(byNumber.get(399).translation, /shalat sunah dalam safarnya/u);
 });
+
+test("Kitab Musafir memiliki 87 nomor utuh dan batas narasi yang benar", () => {
+  const context = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, "data", "content.js"), "utf8"), context);
+  const hadith = context.window.AL_LULU_DATA.chapters.find((chapter) => chapter.id === "007")
+    .entries.filter((entry) => entry.kind === "hadith");
+  assert.deepEqual(Array.from(hadith, (entry) => entry.number), Array.from({ length: 87 }, (_, index) => index + 398));
+  assert.ok(hadith.every((entry) => entry.translationSource === "Muttafaqun Alaih Shahih Bukhari Muslim_text.pdf"));
+  assert.ok(hadith.every((entry) => /\(HR\. Bukhari,/u.test(entry.translation)));
+  const byNumber = new Map(hadith.map((entry) => [entry.number, entry]));
+  assert.match(byNumber.get(423).translation, /Ibnu Umar/u);
+  assert.match(byNumber.get(448).translation, /tali/u);
+  assert.match(byNumber.get(458).translation, /Al-Bara'/u);
+  assert.doesNotMatch(byNumber.get(458).translation, /Mughaf|Fathu Mekah|Al-Fath\b/u);
+  assert.doesNotMatch(byNumber.get(462).translation, /belajar padamu/u);
+  assert.match(byNumber.get(430).arabic, /السَّحَرُ/u);
+  assert.match(byNumber.get(447).arabic, /حُجْرَةً/u);
+  assert.match(byNumber.get(457).arabic, /نَاقَتِهِ/u);
+});
