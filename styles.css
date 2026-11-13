@@ -1,14 +1,14 @@
 @font-face {
-  font-family: Gelasio;
-  src: url("assets/fonts/gelasio-regular.ttf") format("truetype");
+  font-family: "Crimson Text";
+  src: url("assets/fonts/crimson-text-regular.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: Gelasio;
-  src: url("assets/fonts/gelasio-bold.ttf") format("truetype");
+  font-family: "Crimson Text";
+  src: url("assets/fonts/crimson-text-bold.ttf") format("truetype");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -26,7 +26,7 @@
   --surface-soft: color-mix(in srgb, var(--accent) 7%, var(--surface));
   --line: color-mix(in srgb, var(--fg) 13%, var(--bg));
   --muted: color-mix(in srgb, var(--fg) 72%, var(--bg));
-  --font: Gelasio, Georgia, serif;
+  --font: "Crimson Text", Georgia, serif;
   --arabic-font: Tahoma, Arial, sans-serif;
   --reading-arabic: calc(clamp(1.85rem, 2.4vw, 3.5rem) * var(--arabic-scale));
   --reading-translation: calc(clamp(1.22rem, 2.3vw, 3rem) * var(--translation-scale));
@@ -70,8 +70,8 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   background: transparent;
   border: 0;
@@ -86,11 +86,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 #app { min-width: 0; padding: 0 16px 84px; }
 .catalog-view, .presentation-view { width: min(100%, 1240px); margin: 0 auto; }
 .catalog-view { padding-top: 22px; }
-.catalog-header { display: grid; gap: 18px; }
-.arabic-brand { display: none; }
-.catalog-header h2 { margin: 0; font-size: clamp(25px, 2.2vw, 32px); line-height: 1.15; letter-spacing: -.03em; }
-.catalog-intro { max-width: 62ch; margin: 10px 0 0; font-size: 15px; line-height: 1.55; }
-.catalog-byline { margin: 12px 0 0; color: var(--accent); font-size: 13px; font-weight: 700; }
+.catalog-header { display: flex; align-items: center; }
 .catalog-stats { display: flex; gap: 24px; align-items: baseline; padding: 14px 0 16px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .catalog-stats strong { font-size: 24px; line-height: 1; }
 .catalog-stats span { margin-left: -18px; color: var(--muted); font-size: 13px; }
@@ -135,7 +131,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .passage-label { margin: 0 0 20px; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.4; }
 .arabic-passage .passage-label { font-family: var(--arabic-font); font-size: 18px; text-align: right; }
 .translation-text, .arabic-text { max-width: none; margin: 0; overflow-wrap: break-word; }
-.translation-text { font-size: var(--reading-translation); font-weight: 700; line-height: 1.52; }
+.translation-text { font-size: var(--reading-translation); font-weight: 400; line-height: 1.65; }
 .translation-text p { margin: 0; }
 .translation-text p + p { margin-top: 1.52em; }
 .translation-report { display: grid; justify-items: start; gap: 12px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
@@ -201,8 +197,6 @@ body[data-view="presentation"] .catalog-bottom-nav, body:not([data-view="present
   body:not([data-view="presentation"]) .bar-actions > #hadithSearchButton { display: none; }
   #app { padding: 0 28px 64px; }
   .catalog-view, .presentation-view { padding-top: 32px; }
-  .catalog-header { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 36px; }
-  .catalog-intro { font-size: 16px; }
   .catalog-credit { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
   .catalog-stats { gap: 10px 16px; padding: 0 0 4px; border: 0; }
   .catalog-stats span { margin-left: -12px; }
@@ -262,7 +256,6 @@ body[data-view="presentation"] .catalog-bottom-nav, body:not([data-view="present
   body.nav-hidden .presentation-controls { bottom: 0; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
   .catalog-tools .text-button { display: none; }
   .catalog-tools { grid-template-columns: minmax(0, 1fr); }
-  .catalog-header h2 { max-width: 25ch; }
   .contact-link, .report-link { width: 100%; }
   .translation-report { justify-items: stretch; }
   .chapter-button { grid-template-columns: minmax(0, 1fr); gap: 3px; }

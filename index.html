@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>Al-Lu'lu' wal Marjan</title>
-  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="stylesheet" href="styles.css?v=27">
   <script defer src="data/content.js"></script>
-  <script defer src="app.js?v=11"></script>
+  <script defer src="app.js?v=12"></script>
 </head>
 <body>
   <div class="app-shell">
     <aside id="appSidebar" class="app-sidebar" aria-label="Navigasi aplikasi">
-      <a class="app-brand" href="#catalogTitle" data-action="catalog" aria-label="Al-Lu'lu' wal Marjan, buka perpustakaan">
+      <a class="app-brand" href="#topbarViewTitle" data-action="catalog" aria-label="Al-Lu'lu' wal Marjan, buka perpustakaan">
         <span class="brand-script" lang="ar" dir="rtl">اللؤلؤ والمرجان</span>
       </a>
       <nav class="sidebar-nav" aria-label="Menu utama">
@@ -38,7 +38,7 @@
         <button id="sidebarToggleButton" class="icon-button sidebar-toggle" type="button" aria-controls="appSidebar" aria-expanded="true" aria-label="Tutup sidebar" title="Tutup sidebar">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
         </button>
-        <h1 id="topbarViewTitle" class="topbar-view-title">Perpustakaan hadis</h1>
+        <h1 id="topbarViewTitle" class="topbar-view-title">Al-Lu’lu’ wal Marjan</h1>
         <div class="presentation-bar" aria-label="Peralatan baca">
           <button id="backButton" class="icon-button" type="button" aria-label="Kembali ke daftar kitab" title="Kembali ke daftar kitab (Esc)">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7M9 12h11"/></svg>
@@ -60,13 +60,8 @@
       </header>
 
       <main id="app">
-    <section id="catalogView" class="catalog-view" aria-labelledby="catalogTitle">
+    <section id="catalogView" class="catalog-view" aria-labelledby="topbarViewTitle">
       <header class="catalog-header">
-        <div class="brand-block">
-          <p class="arabic-brand" lang="ar" dir="rtl">اللؤلؤ والمرجان</p>
-          <p class="catalog-intro">Perpustakaan hadis sahih. Pilih kitab untuk membaca teks Arab dan terjemahan Indonesia.</p>
-          <p class="catalog-byline">At-Tadzkirah Media</p>
-        </div>
         <div class="catalog-stats" aria-label="Ringkasan koleksi">
           <strong id="chapterCount">56</strong><span>kitab</span>
           <strong id="hadithCount">1.905</strong><span>hadis</span>

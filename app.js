@@ -179,7 +179,7 @@
     elements.catalog.hidden = false;
     document.body.dataset.view = "catalog";
     document.body.classList.remove("nav-hidden");
-    $("topbarViewTitle").textContent = "Perpustakaan hadis";
+    $("topbarViewTitle").textContent = "Al-Lu’lu’ wal Marjan";
     closeHadithSearch();
     closeSettings();
     saveNavigation("catalog");

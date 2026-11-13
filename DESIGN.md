@@ -7,7 +7,7 @@ colors:
   ink: "#1a2a30"
   accent: "#24636a"
 typography:
-  interface: "Gelasio, Georgia, serif"
+  interface: "Crimson Text, Georgia, serif"
   arabic: "Tahoma, Arial, sans-serif"
 ---
 
@@ -15,7 +15,9 @@ typography:
 
 ## Direction
 
-The catalogue and reader share one quiet application shell. Teal from the original presentation palette marks a few controls; pale tints separate reading areas. The interface stays small so the hadith remains the dominant content. Gelasio is bundled for offline use.
+The catalogue and reader share one quiet application shell. Teal from the original presentation palette marks a few controls; pale tints separate reading areas. The interface stays small so the hadith remains the dominant content. Crimson Text is bundled for offline use: its book typography connects the catalogue to the printed collection. Bold names and controls establish hierarchy; regular-weight translations and generous leading support sustained reading. Arabic keeps its existing font and independent size controls.
+
+Typography refinement: ENERGY 1 / RHYTHM 1 / MOTION 1. The catalogue header names Al-Lu’lu’ wal Marjan directly, followed by collection totals and search. Credit and translation reporting belong in the existing footer and reader contact section.
 
 ## Shell and navigation
 
