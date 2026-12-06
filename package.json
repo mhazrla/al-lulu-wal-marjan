@@ -1,6 +1,7 @@
 {
   "name": "al-lulu-wal-marjan-presentasi",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "import:pdf": "node tools/import-pdf-translations.mjs",
