@@ -1087,7 +1087,7 @@ test("styles.css, index.html, dan app.js menerapkan tipografi sans-serif modern 
   assert.equal(wrangler.name, "tadzkirah");
   assert.deepEqual(fontFiles, ["noto-naskh-arabic-variable.ttf"]);
   assert.match(html, /href="styles\.css\?v=34"/u);
-  assert.match(html, /src="app\.js\?v=17"/u);
+  assert.match(html, /src="app\.js\?v=18"/u);
   assert.match(html, /<a class="skip-link" href="#app">/u);
   assert.match(html, /id="hadithCount">1\.906<\/strong>/u);
   assert.equal((html.match(/role="dialog" aria-modal="true"/gu) || []).length, 2);
@@ -1147,9 +1147,9 @@ test("Seluruh 4 preset tema baca memenuhi kontras WCAG AA (>= 4.5:1) pada bg dan
   }
 });
 
-test("buildFawaid memvalidasi seluruh 29 pasal Bab 1 dan mendaftarkan multi-kitab secara offline", () => {
+test("buildFawaid memvalidasi seluruh 60 pasal Bab 1 dan Bab 2 dan mendaftarkan multi-kitab secara offline", () => {
   const stats = buildFawaid(root);
-  assert.deepEqual(stats, { chapters: 1, totalPlannedChapters: 14, entries: 29 });
+  assert.deepEqual(stats, { chapters: 2, totalPlannedChapters: 14, entries: 60 });
 
   const sandbox = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(root, "data", "content.js"), "utf8"), sandbox);
@@ -1157,11 +1157,15 @@ test("buildFawaid memvalidasi seluruh 29 pasal Bab 1 dan mendaftarkan multi-kita
   vm.runInNewContext(fs.readFileSync(path.join(root, "data", "library.js"), "utf8"), sandbox);
 
   const fawaid = sandbox.window.FAWAID_DATA;
-  assert.equal(fawaid.chapters.length, 1);
+  assert.equal(fawaid.chapters.length, 2);
   assert.equal(fawaid.chapters[0].id, "01");
   assert.equal(fawaid.chapters[0].title, "Bab 1: Aqidah dan Tauhid");
+  assert.equal(fawaid.chapters[1].id, "02");
+  assert.equal(fawaid.chapters[1].title, "Bab 2: Al-Qur'an dan Tafsir");
   const pasals = fawaid.chapters[0].entries;
+  const pasals2 = fawaid.chapters[1].entries;
   assert.equal(pasals.length, 29);
+  assert.equal(pasals2.length, 31);
 
   pasals.forEach((pasal, index) => {
     assert.equal(pasal.kind, "pasal");
@@ -1171,6 +1175,17 @@ test("buildFawaid memvalidasi seluruh 29 pasal Bab 1 dan mendaftarkan multi-kita
     assert.ok(pasal.arabic.length >= 100, `Pasal ${pasal.number} arabic terlalu pendek`);
     assert.ok(pasal.translation.length >= 300, `Pasal ${pasal.number} translation terlalu pendek`);
     assert.ok(pasal.sourceCitation.includes(`Pasal ${pasal.number}`), `Pasal ${pasal.number} sitasi tidak valid`);
+  });
+
+  pasals2.forEach((pasal, index) => {
+    assert.equal(pasal.kind, "pasal");
+    assert.equal(pasal.number, index + 1);
+    assert.ok(pasal.title.length >= 4, `Bab 2 Pasal ${pasal.number} title kosong`);
+    assert.ok(pasal.titleArabic.length >= 4, `Bab 2 Pasal ${pasal.number} titleArabic kosong`);
+    assert.doesNotMatch(pasal.arabic, /[A-Za-z]/u, `Bab 2 Pasal ${pasal.number} arabic mengandung huruf Latin`);
+    assert.ok(pasal.arabic.length >= 100, `Bab 2 Pasal ${pasal.number} arabic terlalu pendek`);
+    assert.ok(pasal.translation.length >= 300, `Bab 2 Pasal ${pasal.number} translation terlalu pendek`);
+    assert.ok(pasal.sourceCitation.includes("Bab 2") && pasal.sourceCitation.includes(`Pasal ${pasal.number}`), `Bab 2 Pasal ${pasal.number} sitasi tidak valid`);
   });
 
   // Verifikasi titik kritis hasil pemurnian Bab 1 (bocor catatan kaki, callout box, OCR)
@@ -1187,11 +1202,18 @@ test("buildFawaid memvalidasi seluruh 29 pasal Bab 1 dan mendaftarkan multi-kita
   assert.match(pasals[28].translation, /^8\)\s/mu);
   assert.match(pasals[28].translation, /^9\)\s/mu);
 
+  // Verifikasi titik kritis hasil pemurnian Bab 2 (callout box, catatan kaki, OCR)
+  assert.doesNotMatch(pasals2[18].translation, /Setidaknya, ada empat sifat calon penghuni Surga/u);
+  assert.doesNotMatch(pasals2[21].translation, /Kehidupan yang hakiki dan bermanfaat|penampilan lahir dan batin mereka/u);
+  assert.match(pasals2[28].translation, /اللَّهْوُ/u);
+  assert.doesNotMatch(pasals2[28].translation, /tl6i|Nubalaa/u);
+  assert.doesNotMatch(pasals2[29].translation, /Manusia adalah makhluk yang banyak ketidaktahuannya|bct;J\.lte/u);
+
   const library = sandbox.window.KITAB_LIBRARY;
   assert.equal(library.defaultKitabId, "al-lulu");
   assert.equal(library.kitabs.map((item) => item.id).join(","), "al-lulu,fawaid");
   assert.equal(library.kitabs[0].data.stats.hadith, 1906);
-  assert.equal(library.kitabs[1].data.stats.entries, 29);
+  assert.equal(library.kitabs[1].data.stats.entries, 60);
   assert.equal(library.kitabs[0].publisher, "Beirut Publishing");
   assert.equal(library.kitabs[1].publisher, "Pustaka Imam Asy-Syafi'i");
   assert.equal(library.kitabs[1].tahqiq, "Syaikh 'Ali bin Hasan al-Halabi");
@@ -1231,10 +1253,11 @@ test("Antarmuka multi-kitab menjaga kompatibilitas file:// dan bebas em dash ser
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   const js = fs.readFileSync(path.join(root, "app.js"), "utf8");
   const fawaidJson = fs.readFileSync(path.join(root, "data", "fawaid", "bab01.json"), "utf8");
+  const fawaidBab2Json = fs.readFileSync(path.join(root, "data", "fawaid", "bab02.json"), "utf8");
   const fawaidJs = fs.readFileSync(path.join(root, "data", "fawaid.js"), "utf8");
   const libraryJs = fs.readFileSync(path.join(root, "data", "library.js"), "utf8");
 
-  assert.match(html, /<script defer src="data\/content\.js"><\/script>\s*<script defer src="data\/fawaid\.js"><\/script>\s*<script defer src="data\/library\.js"><\/script>\s*<script defer src="app\.js\?v=17"><\/script>/u);
+  assert.match(html, /<script defer src="data\/content\.js"><\/script>\s*<script defer src="data\/fawaid\.js"><\/script>\s*<script defer src="data\/library\.js"><\/script>\s*<script defer src="app\.js\?v=18"><\/script>/u);
   assert.doesNotMatch(js, /\bfetch\s*\(/u);
   assert.match(html, /id="libraryView"/u);
   assert.match(html, /id="libraryBookList"/u);
@@ -1253,6 +1276,7 @@ test("Antarmuka multi-kitab menjaga kompatibilitas file:// dan bebas em dash ser
     ["styles.css", css],
     ["app.js", js],
     ["data/fawaid/bab01.json", fawaidJson],
+    ["data/fawaid/bab02.json", fawaidBab2Json],
     ["data/fawaid.js", fawaidJs],
     ["data/library.js", libraryJs],
   ]) {

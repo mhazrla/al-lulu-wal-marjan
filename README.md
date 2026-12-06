@@ -7,7 +7,7 @@ Live site: [tadzkirah.mhazrla.workers.dev](https://tadzkirah.mhazrla.workers.dev
 ## Included Kitabs
 
 - **Al-Lu'lu' wal Marjan** (*Muttafaqun 'Alaih*, Sahih al-Bukhari and Sahih Muslim), by **Muhammad Fuad Abdul Baqi** (Publisher: Beirut Publishing): Complete 56 books and 1,906 hadiths.
-- **Fawaidul Fawaid**, by **Ibnu Qayyim al-Jauziyyah**, tahqiq **Syaikh 'Ali bin Hasan al-Halabi** (Indonesian edition: Pustaka Imam Asy-Syafi'i; Arabic edition: Dar Ibn al-Jauzi): Incremental release starting with Bab 1 (*Aqidah dan Tauhid*, 29 pasals).
+- **Fawaidul Fawaid**, by **Ibnu Qayyim al-Jauziyyah**, tahqiq **Syaikh 'Ali bin Hasan al-Halabi** (Indonesian edition: Pustaka Imam Asy-Syafi'i; Arabic edition: Dar Ibn al-Jauzi): Incremental release covering Bab 1–2 (60 pasals total: Bab 1 *Aqidah dan Tauhid* with 29 pasals; Bab 2 *Al-Qur'an dan Tafsir* with 31 pasals).
 
 ## Features
 

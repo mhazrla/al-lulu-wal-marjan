@@ -192,7 +192,10 @@
         titleEl.textContent = kitab.title;
         const subEl = document.createElement("span");
         subEl.className = "sidebar-kitab-sub";
-        subEl.textContent = kitab.id === "fawaid" ? "Bab 1 (29 pasal)" : "56 kitab · 1.906 hadis";
+        const fStats = kitab.data?.stats;
+        subEl.textContent = kitab.id === "fawaid"
+          ? `${fStats?.chapters || 1} bab · ${(fStats?.entries || 0).toLocaleString("id-ID")} pasal`
+          : `${fStats.chapters} kitab · ${fStats.hadith.toLocaleString("id-ID")} hadis`;
         button.append(titleEl, subEl);
         return button;
       }));
@@ -399,8 +402,9 @@
 
     if (elements.kitabNotice) {
       if (kitab.id === "fawaid") {
+        const stats = kitabData.stats || { chapters: 1, totalPlannedChapters: 14, entries: 29 };
         elements.kitabNotice.hidden = false;
-        elements.kitabNotice.textContent = "Bab 1: Aqidah dan Tauhid (29 pasal lengkap dengan teks Arab dan terjemahan). Bab 2 sampai 14 akan ditambahkan secara bertahap.";
+        elements.kitabNotice.textContent = `Tersedia Bab 1 sampai ${stats.chapters} (${stats.entries.toLocaleString("id-ID")} pasal lengkap teks Arab dan terjemahan). Bab ${stats.chapters + 1} sampai ${stats.totalPlannedChapters} akan ditambahkan secara bertahap.`;
       } else {
         elements.kitabNotice.hidden = true;
         elements.kitabNotice.textContent = "";
@@ -651,7 +655,11 @@
         elements.arabicTitle.hidden = true;
       }
     }
-    const entryText = entry.number ? `${kitab.entryNoun} ${entry.number}` : `Entri ${state.entryIndex + 1}`;
+    const entryText = entry.kind === "pasal" && entry.number
+      ? `Bab ${Number(chapter.id) || state.chapterIndex + 1} · ${kitab.entryNoun} ${entry.number}`
+      : entry.number
+        ? `${kitab.entryNoun} ${entry.number}`
+        : `Entri ${state.entryIndex + 1}`;
     elements.entryLabel.textContent = entryText;
     elements.mobileHadithLabel.textContent = entryText;
     const reportReference = entry.number ? `${kitab.entryPlural} nomor ${entry.number}` : `entri ${state.entryIndex + 1}`;
@@ -872,21 +880,21 @@
   function renderHadithSearch() {
     const kitab = currentKitab();
     const indexList = buildEntryIndex();
-    const maxNumber = indexList.length ? indexList[indexList.length - 1].number : "0";
+    const maxNumber = String(indexList.reduce((max, item) => Math.max(max, Number(item.number) || 0), 0));
     const query = elements.hadithNumberSearch.value.replace(/\D/gu, "");
     elements.hadithNumberSearch.value = query;
     elements.hadithSearchResults.replaceChildren();
     if (!query) {
       elements.hadithSearchHint.textContent = `Ketik nomor ${kitab.entryPlural} (1 sampai ${maxNumber}) untuk melihat hasil.`;
       if (kitab.id === "fawaid") {
-        elements.hadithSearchResults.replaceChildren(...indexList.slice(0, 30).map((match) => {
+        elements.hadithSearchResults.replaceChildren(...indexList.slice(0, 60).map((match) => {
           const button = document.createElement("button");
           button.type = "button";
           button.className = "hadith-search-result";
           button.dataset.chapter = match.chapterIndex;
           button.dataset.entry = match.entryIndex;
           const strong = document.createElement("strong");
-          strong.textContent = `${kitab.entryNoun} ${match.number}`;
+          strong.textContent = `Bab ${match.chapterIndex + 1} · ${kitab.entryNoun} ${match.number}`;
           const span = document.createElement("span");
           span.textContent = match.title || match.chapter;
           button.append(strong, span);
@@ -912,7 +920,9 @@
       button.dataset.chapter = match.chapterIndex;
       button.dataset.entry = match.entryIndex;
       const strong = document.createElement("strong");
-      strong.textContent = `${kitab.entryNoun} ${match.number}`;
+      strong.textContent = kitab.id === "fawaid"
+        ? `Bab ${match.chapterIndex + 1} · ${kitab.entryNoun} ${match.number}`
+        : `${kitab.entryNoun} ${match.number}`;
       const span = document.createElement("span");
       span.textContent = match.title ? `${match.title} · ${match.chapter}` : match.chapter;
       button.append(strong, span);
