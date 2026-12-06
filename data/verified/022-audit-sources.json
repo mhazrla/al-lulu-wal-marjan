@@ -1,0 +1,284 @@
+{
+  "chapter_id": "022",
+  "chapter_title": "Kitab Jual Beli",
+  "report_slug": "bab-22-jual-beli",
+  "start_number": 965,
+  "end_number": 998,
+  "pdf_file": "Muttafaqun Alaih Shahih Bukhari Muslim_text.pdf",
+  "pdf_sha256": "ed754131b9ee6ca7fd60dcde913f8c7c38748a9fc1fa50fbe200ea00083cebbf",
+  "verified_at": "2026-12-05",
+  "hadith": {
+    "965": {
+      "pdf_start_page": 585,
+      "pdf_end_page": 585,
+      "arabic_corrected": false,
+      "translation_sha256": "0305456d4f9938ea099c16a7150b2a4b4ac0949318cf266e1903e7630e695687",
+      "arabic_sha256": "fa9267bf2b1bfaed4e29a42493d180adb493913b49dd36ed76a541682e40244d",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "966": {
+      "pdf_start_page": 585,
+      "pdf_end_page": 585,
+      "arabic_corrected": false,
+      "translation_sha256": "9ddc42d3b3029a6ce88e4bcc1743a92817868c7ec7355dd75f9d11709ac9c7cb",
+      "arabic_sha256": "65f412720303d1ae1d4d44b844a2d0c8b1b3ba2d1a52f79912d2c83015ea60f7",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "967": {
+      "pdf_start_page": 586,
+      "pdf_end_page": 586,
+      "arabic_corrected": false,
+      "translation_sha256": "715c59f4c6f86c7c43ca175e19c940998e27f60902c3062fec25b2974b643fab",
+      "arabic_sha256": "edff82ac4378a02155dbe8e2ab2ce7c2abb269f850f16b7afd8ee15bf8730f1f",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "968": {
+      "pdf_start_page": 586,
+      "pdf_end_page": 587,
+      "arabic_corrected": false,
+      "translation_sha256": "43dae556dd411173406725f82659d14ca745b28dc75a4f8e01e6784ce2299af2",
+      "arabic_sha256": "8857a5707f3a9cd4b9cfc015c1b85490cbdd7bd3dc6a560b8b2a5d207a1cb818",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "969": {
+      "pdf_start_page": 587,
+      "pdf_end_page": 588,
+      "arabic_corrected": false,
+      "translation_sha256": "cd41dbb62034a8bf8ea1253747c4702db56239ed9129cc7359a57ed07bff11fd",
+      "arabic_sha256": "f7c3fa20da8dc0651663aeb273f046c8b6850c2aef052525a2d02037cfa473d3",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "970": {
+      "pdf_start_page": 588,
+      "pdf_end_page": 588,
+      "arabic_corrected": false,
+      "translation_sha256": "9b67d5e15c59c8284b05622bdc0ec1c2d9fc2089de5d9385bdcb982f3533dc41",
+      "arabic_sha256": "92e583f3f1f0af6553c14ed860de33f170275cddcb771a6f104ca14a152418ab",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "971": {
+      "pdf_start_page": 589,
+      "pdf_end_page": 589,
+      "arabic_corrected": false,
+      "translation_sha256": "21c94903b0280fcbe042e20321093ec67aa9a65dfd714f591be09250658c39e8",
+      "arabic_sha256": "7cb33d91cbd6d987eec9c197ccdea52ebbeae082047d3090e87ef76fa06fce0b",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "972": {
+      "pdf_start_page": 589,
+      "pdf_end_page": 590,
+      "arabic_corrected": false,
+      "translation_sha256": "8b32783c6b81bf787c36628ee9d134570cdecb2843efe2eb7ae3640396cc1aa4",
+      "arabic_sha256": "0300a281e4c96f49d331b2f1c02f578cb3cf1f10262e0b03c66603859e9fa7b8",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "973": {
+      "pdf_start_page": 590,
+      "pdf_end_page": 590,
+      "arabic_corrected": false,
+      "translation_sha256": "337affdfb71bfc1b56df1efe56e6986e44d37e9f97632e34f30b28d6bde5825a",
+      "arabic_sha256": "f3ce61ae5e04bf25885055fa2cc933a1b05d02ed63fb236d256659189ba93ecd",
+      "notes": "PDF hlm. 590 mencetak \"Rasulullah bersabda\" tanpa ﷺ; sitasi Arab bab 68 vs Indonesia bab 70 dicatat."
+    },
+    "974": {
+      "pdf_start_page": 590,
+      "pdf_end_page": 590,
+      "arabic_corrected": true,
+      "translation_sha256": "17f2aec69274ea6a8074a06cbb1565d874cd227154cd18f210ddba0057f0bdb7",
+      "arabic_sha256": "1887cb0b9d14f66b40a39ca403f5cdda524a6a3a25d773d4b0b0759557599795",
+      "notes": "Koreksi Arab HTML مَالَكٍ -> مَالِكٍ sesuai PDF hlm. 590."
+    },
+    "975": {
+      "pdf_start_page": 590,
+      "pdf_end_page": 590,
+      "arabic_corrected": false,
+      "translation_sha256": "261f85aa1e7d6b7f77ae5f1f7fadd7f1b8a180cc470e92f3eed402a3dda5434c",
+      "arabic_sha256": "05c2ec923da0a831fe2aaa2f89c090671c4d89e9b4bf3dd6bbfa833dd59dd873",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "976": {
+      "pdf_start_page": 591,
+      "pdf_end_page": 591,
+      "arabic_corrected": false,
+      "translation_sha256": "bfdee9801b5a48da365dde3484ee90ae740eba9976a7796ba4399e23c90bf2b8",
+      "arabic_sha256": "cd57b7c9f5e917858a6fbe2226094ce114cba47c0926984263e24d035bf4c127",
+      "notes": "PDF Arab mencetak Abdullah bin Umar sedangkan terjemahan PDF hlm. 591 mencetak Ibnu Abbas (dicatat)."
+    },
+    "977": {
+      "pdf_start_page": 591,
+      "pdf_end_page": 591,
+      "arabic_corrected": false,
+      "translation_sha256": "c25c68d456cf282f9348e697011a0bc9a8fcd21294192c4c4439bed039546dc0",
+      "arabic_sha256": "ae202937648d20c023ba89ede87ff3748018f4620b9daefcdcb322bcab46052c",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "978": {
+      "pdf_start_page": 591,
+      "pdf_end_page": 591,
+      "arabic_corrected": false,
+      "translation_sha256": "e22dc3ddc617a229c005a6b46cd64afd51b763178cecd85318c8b5d7965951c1",
+      "arabic_sha256": "e71b47ce93dd1b2cc73d421af663b551eca9a20dab98c203dc5a30908ff8ddd1",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "979": {
+      "pdf_start_page": 592,
+      "pdf_end_page": 592,
+      "arabic_corrected": false,
+      "translation_sha256": "013177cb61f2ff4e793f65962871dcda9671334d5d42d14e11bbccabd30fdc34",
+      "arabic_sha256": "e0f53e3cadcff420f62a085e3447a535c50315749093ef66325df2b59325a2fb",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "980": {
+      "pdf_start_page": 592,
+      "pdf_end_page": 592,
+      "arabic_corrected": false,
+      "translation_sha256": "0ca727905dbaedb66ea23710d60fdd5bcbaddcc16e16f350f643c4534e75efde",
+      "arabic_sha256": "2a7962c98d759e23697730f444e6a955479adf926058f112d878c92368047861",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "981": {
+      "pdf_start_page": 593,
+      "pdf_end_page": 593,
+      "arabic_corrected": false,
+      "translation_sha256": "e7ba8b2d0647b44720b4f70ec6f6ba0465116107706c8a2e07cad073478f4379",
+      "arabic_sha256": "49c35dae3b7cc1c2ef020160dfa6f06646828c7ef3a11e955cea56d3e7595715",
+      "notes": "Override nomor kosong 022.htm:26 -> 981."
+    },
+    "982": {
+      "pdf_start_page": 593,
+      "pdf_end_page": 593,
+      "arabic_corrected": false,
+      "translation_sha256": "321d8dc4f87f0cf3a0695bb22d6956fed4cd5d46b00256a887498732f9c2d807",
+      "arabic_sha256": "a219a1a01e2a233ee0a1c75ec3dfdf72fdd958b91ca02d0bd3488c5446a12ad0",
+      "notes": "Override nomor duplikat 022.htm:28 (965 -> 982)."
+    },
+    "983": {
+      "pdf_start_page": 593,
+      "pdf_end_page": 594,
+      "arabic_corrected": false,
+      "translation_sha256": "054d26ddc874f10b511791cb7e220621eee4ca10ed5e4da910be624e95454675",
+      "arabic_sha256": "3c6526c9befb3accd752d61d81891b41198a54c9f60dfb7ee0638264664a32dd",
+      "notes": "Override nomor duplikat 022.htm:29 (966 -> 983); penanda catatan kaki 3 pada arâya dibersihkan."
+    },
+    "984": {
+      "pdf_start_page": 594,
+      "pdf_end_page": 594,
+      "arabic_corrected": false,
+      "translation_sha256": "e0bc566fa9964d5b385518d2761f17101a6802e8f4096ea6890ef08f6096a50a",
+      "arabic_sha256": "fce3379a309741ab34cef43ad264ef42daeb30c43c91accb99f2d2712b9fd6df",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "985": {
+      "pdf_start_page": 594,
+      "pdf_end_page": 595,
+      "arabic_corrected": false,
+      "translation_sha256": "155cf25377650ec5d22ec2206433443d5c033f497687b996dcdbd905032cff66",
+      "arabic_sha256": "4d4c1a00c5d2104c9b0517a90088864460b81cb7d294b14aeb68c98fb1214ee1",
+      "notes": "Sitasi Arab bab 82 vs Indonesia bab 72 dicatat."
+    },
+    "986": {
+      "pdf_start_page": 595,
+      "pdf_end_page": 595,
+      "arabic_corrected": false,
+      "translation_sha256": "6af43fdf080a7ab2cac5ca8fed68aabc68bbe2d56592fe55232889ab63151247",
+      "arabic_sha256": "d7964a56009d3f5204b0d432010288d9b81931bb0f2f8a661ff7ecff496e3b8c",
+      "notes": "Terjemahan PDF hlm. 595 mencetak \"Sahl bin Abi Hatmah\" (dipertahankan & dicatat)."
+    },
+    "987": {
+      "pdf_start_page": 595,
+      "pdf_end_page": 595,
+      "arabic_corrected": false,
+      "translation_sha256": "26a93e3b488f8d3fdd5d6ebc972fb02fa3435aa52534e023bddff1314f005b26",
+      "arabic_sha256": "5e100c240d48cdc0d025c2a3aa7b98db10bfc09748f369adf2d575866d4f809c",
+      "notes": "Sitasi PDF hlm. 595 mencetak \"menum\" (dipertahankan & dicatat)."
+    },
+    "988": {
+      "pdf_start_page": 595,
+      "pdf_end_page": 596,
+      "arabic_corrected": false,
+      "translation_sha256": "7ff37445592ad793fe5e136932a55b158fc945896819587ba6282ca6bde89827",
+      "arabic_sha256": "21e63640cdbf255bdd66a53684f3b1c272662e595fdf238afd6008b0d81dfa2a",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "989": {
+      "pdf_start_page": 596,
+      "pdf_end_page": 596,
+      "arabic_corrected": false,
+      "translation_sha256": "5b6f0b093e040e943388361b44b95daf270094e8cf0c907a9cbe33ebed4d8369",
+      "arabic_sha256": "7b630b4ac9cfdbcfb1ee86de142d8b8b83ea38b1d879222937c0a34728cb3c3e",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "990": {
+      "pdf_start_page": 596,
+      "pdf_end_page": 596,
+      "arabic_corrected": true,
+      "translation_sha256": "f939dd234d85ba353c5a1a379bb64c8074929b660c79bb5f0cef97342182a287",
+      "arabic_sha256": "906af0b8c31cc2ebb8595bc4c30efbc4a0916afb50908ee2e37f43b9f1825337",
+      "notes": "Koreksi Arab HTML طَعَامِ -> طَعَامٍ sesuai PDF hlm. 596."
+    },
+    "991": {
+      "pdf_start_page": 597,
+      "pdf_end_page": 597,
+      "arabic_corrected": false,
+      "translation_sha256": "651c3e52e50b28dae43cce61ae4217491d383d66e3c55b81cf301c2298eda97e",
+      "arabic_sha256": "e55d8965ce13d3ec1c42c2d458fa3ed5ca4e99eb5fa046667abcfca17e25ff3e",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "992": {
+      "pdf_start_page": 599,
+      "pdf_end_page": 599,
+      "arabic_corrected": false,
+      "translation_sha256": "24b28744ebc5fc5872c20b666b81dd060de6cac1c60bffdcffdb5ddcb19b0100",
+      "arabic_sha256": "8c502571c5209d6c6029013095cd09245b480b3c00d4cbc64e0353157ed1cc90",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "993": {
+      "pdf_start_page": 599,
+      "pdf_end_page": 600,
+      "arabic_corrected": false,
+      "translation_sha256": "6d3ba48baf09d3612dec4db461e85bc6c09ba30d4035ed226e86167e08115671",
+      "arabic_sha256": "fc58ae8071b1b8b92bf86cd9cdf5756ab93893d7fb9239912743ef700dd7a993",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "994": {
+      "pdf_start_page": 600,
+      "pdf_end_page": 600,
+      "arabic_corrected": false,
+      "translation_sha256": "5abb2111454bf26bbaeff171c782f86a63f564d20065d0c10fea19540c79f517",
+      "arabic_sha256": "1b2dbf88ee542ec6280376f445aac74a72d090e8e9e318f571280840714e0944",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "995": {
+      "pdf_start_page": 600,
+      "pdf_end_page": 600,
+      "arabic_corrected": false,
+      "translation_sha256": "22332feb8eb5017c7e0c38b3918533d55c27d964997a35928f5b5d37662aea6a",
+      "arabic_sha256": "5af2415c0d69be80fbdafafe2a963b56289b7b507ab450c90e14936fe4adde2c",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "996": {
+      "pdf_start_page": 600,
+      "pdf_end_page": 601,
+      "arabic_corrected": false,
+      "translation_sha256": "27f7d167f6e4eb56db17d58c39f2d660090434d8c84a0aad7689282457e7c140",
+      "arabic_sha256": "36159f389bb0e67fcb4299802dea9b4e0c0103ce5eb649361ced5ea3183a57f3",
+      "notes": "Perbaikan regex honorifik-saw memulihkan kata \"sawah\"; cetak PDF menerjemahkan التبن menjadi \"tepung\" (dicatat)."
+    },
+    "997": {
+      "pdf_start_page": 601,
+      "pdf_end_page": 601,
+      "arabic_corrected": true,
+      "translation_sha256": "b335074b76118f5b772bd590a02cf0783041c50beebf24a2d1067b316f56f728",
+      "arabic_sha256": "400086ccd84ed3f5d70e1fdb9359d5f2260b78d034d313484c4dfef25a96e473",
+      "notes": "Koreksi Arab HTML أَزْرِعُوهَاَ -> أَزْرِعُوهَا sesuai PDF hlm. 601; PDF mencetak \"Rafi' bin Hudaij\"."
+    },
+    "998": {
+      "pdf_start_page": 602,
+      "pdf_end_page": 602,
+      "arabic_corrected": false,
+      "translation_sha256": "8aa551302213e84a627ffcc919bcd0e551ba7c5f4238a1dc889b43602c834423",
+      "arabic_sha256": "3ec633afc55fa02198d0e076b8c2f22e0f11320a3a81685f4ff24850d2e150b4",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    }
+  }
+}

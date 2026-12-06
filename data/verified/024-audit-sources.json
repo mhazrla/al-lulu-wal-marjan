@@ -1,0 +1,44 @@
+{
+  "chapter_id": "024",
+  "chapter_title": "Kitab Al-Faraid (Pembagian Waris)",
+  "report_slug": "bab-24-faraid",
+  "start_number": 1041,
+  "end_number": 1044,
+  "pdf_file": "Muttafaqun Alaih Shahih Bukhari Muslim_text.pdf",
+  "pdf_sha256": "ed754131b9ee6ca7fd60dcde913f8c7c38748a9fc1fa50fbe200ea00083cebbf",
+  "verified_at": "2026-12-05",
+  "hadith": {
+    "1041": {
+      "pdf_start_page": 625,
+      "pdf_end_page": 625,
+      "arabic_corrected": false,
+      "translation_sha256": "89687ee6f6fd5c1149f84fe033fa2ac157d496d63934e6b741cc81163b33f27e",
+      "arabic_sha256": "79ed264b005ab28fad4551c035f37e6234c3aedb9faf064911faa030b64c9e4b",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1042": {
+      "pdf_start_page": 625,
+      "pdf_end_page": 626,
+      "arabic_corrected": false,
+      "translation_sha256": "7dbc5c1e276ca38495462d174abb92d5ae9a2eda4b07cd25a01bb03d3fa2bcc9",
+      "arabic_sha256": "b976fbc1f525039497ed5a1598b71643f8d2e9e9ea71637e4910e78195db6a0b",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1043": {
+      "pdf_start_page": 626,
+      "pdf_end_page": 626,
+      "arabic_corrected": false,
+      "translation_sha256": "4053be12916650c2fad453e21846d8994d120b756107492fda0cf96a454004ac",
+      "arabic_sha256": "369a03827fccb783fddf8bc30953db34ca0f25c57add19cd16fc6c641c13a6d1",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1044": {
+      "pdf_start_page": 626,
+      "pdf_end_page": 627,
+      "arabic_corrected": true,
+      "translation_sha256": "428d99daebf486d7b79a6485f9227d1a4d658e59e1ee37b2d7dc1fa52bc29384",
+      "arabic_sha256": "f39309b1092f743a62df32ed920e3896284a4c690bb6685a289ffb307c2fbb9c",
+      "notes": "Koreksi Arab HTML فَعَلَىَّ -> فَعَلَيَّ sesuai PDF hlm. 626; perbaikan judul seksi baris 5/7 pada 024.htm."
+    }
+  }
+}

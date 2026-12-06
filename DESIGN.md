@@ -1,13 +1,13 @@
 ---
 name: Al-Lu'lu' wal Marjan
-description: Offline bilingual hadith reader with a mobile-first application shell.
+description: Offline bilingual hadith reader with a clean minimalist mobile reading experience and projector presentation shell.
 colors:
-  ground: "#f5f7f8"
-  surface: "#fdfefe"
-  ink: "#1a2a30"
-  accent: "#24636a"
+  ground: "#ffffff"
+  surface: "#ffffff"
+  ink: "#111827"
+  accent: "#0f766e"
 typography:
-  interface: "Crimson Text, Georgia, serif"
+  interface: "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Honorific Arabic, Noto Naskh Arabic, sans-serif"
   arabic: "Noto Naskh Arabic, Tahoma, serif"
 ---
 
@@ -15,26 +15,22 @@ typography:
 
 ## Direction
 
-The catalogue and reader share one quiet application shell. Teal from the original presentation palette marks a few controls; pale tints separate reading areas. The interface stays small so the hadith remains the dominant content. Crimson Text is bundled for offline use: its book typography connects the catalogue to the printed collection. Bold names and controls establish hierarchy; regular-weight translations and generous leading support sustained reading. Arabic uses locally bundled Noto Naskh Arabic at weight 500, with larger text and 1.9 line height to give dots and vowel marks breathing room. Its independent size controls remain available.
+The catalogue and reader share one clean, calm application shell inspired by modern bilingual reading apps. On phones, the entire page sits on a single pure white canvas (`#ffffff`, with `#111827` text and restrained `#0f766e` accents) with zero tinted boxes or decorative dividers so Arabic and Indonesian text breathe naturally. Indonesian UI and reading text uses clean native sans-serif (`-apple-system`, `Segoe UI`, `Roboto`), paired with locally bundled `Noto Naskh Arabic` (`assets/fonts/noto-naskh-arabic-variable.ttf`) at generous line height (`2.1` on mobile, `1.95` on desktop) and `Honorific Arabic` (`U+FDFA`, `U+FDFB`, `size-adjust: 120%`) so `ﷺ` renders reliably offline across all phones.
 
-Typography refinement: ENERGY 1 / RHYTHM 1 / MOTION 1. The catalogue header names Al-Lu’lu’ wal Marjan directly, followed by collection totals and search. Credit and translation reporting belong in the existing footer and reader contact section.
+Dials: ENERGY 1 / RHYTHM 1 / MOTION 1.
 
 ## Shell and navigation
 
-At desktop width, a 230px labelled sidebar carries the product name, catalogue, hadith search, and settings. The top bar can collapse and reopen the sidebar; its state is saved, and the main content expands into the available width when the sidebar is closed. Below 1081px the sidebar folds away. At 760px and below, a fixed bottom bar supplies catalogue, search, and settings. In the reader, larger previous and next buttons sit in a separate strip above that bar. The bottom bar hides while scrolling down, and the reading controls move to the screen edge so they remain easy to reach.
+At desktop width (`>= 1081px`), a collapsible `232px` sidebar carries the brand header, Perpustakaan, Cari hadis, and Pengaturan. On mobile (`<= 760px`), the catalogue uses a single 3-item bottom bar (`Kitab`, `Cari`, `Tampilan`), while the reader uses a compact `52px` top bar (Back, title, search, settings, plus hairline progress) paired with a flat bottom reading dock (`Sebelumnya`, center `Hadis N` quick jump, `Berikutnya`).
 
 ## Catalogue
 
-The catalogue presents the collection totals, a live kitab search, and a simple list of all 56 kitab. A list row shows its full title and hadith count. Filtering changes the list immediately and displays the existing empty state when no title matches.
+The catalogue displays the Arabic title, a single-line collection summary (`56` kitab, `1.906` hadis), a soft clearable search input (`16px` input size to avoid iOS zoom), and hairline-separated numbered rows (`01` to `56`).
 
 ## Reader
 
-One complete hadith fills a reading surface. On desktop, the Indonesian translation remains on the left and Arabic on the right. On narrow screens the Arabic comes first, followed by the Indonesian translation, in a single document that scrolls vertically. Neither passage is truncated or divided into smaller slides. The current kitab and hadith number stay visible near the top of the reader.
+On mobile (`<= 760px`), the reader presents one continuous surface: Arabic matan first, followed by a single clean hairline and Indonesian translation (`max-width: 65ch`, quiet muted `(HR. ...)` citation and WhatsApp report link). Portrait tablets (`761px` to `899px`) center the single column at `720px`; wide tablets and desktops (`>= 900px`) open into the two-column open-book spread (Indonesian left, Arabic right).
 
-Long translations in Kitab Mushala break at sentence boundaries into readable paragraphs. The source citation forms its own paragraph, with one blank line of space between paragraphs. The stored wording stays intact apart from documented source errata.
+## Settings and themes
 
-The Arabic and translation have separate size settings. The large desktop type supports projection; the phone uses smaller type with generous line spacing. The page transition setting controls a short horizontal change between hadis. Reduced-motion preference disables the transition.
-
-## Settings and behavior
-
-Hadith number search and settings open as floating panels on desktop and bottom sheets on phones. The existing presets, custom colours, independent text sizes, fullscreen control, keyboard shortcuts, direct chapter URL, and saved reading position remain available. Theme colours are applied to the shell as well as the reader while keeping the reading text legible.
+Hadith number search and reading settings open as scrim-backed bottom sheets on phones and floating panels on desktop. Settings prioritize independent Arabic and translation size sliders alongside four WCAG AA/AAA-verified reading themes (`Putih`, `Hangat`, `Gelap`, `Kontras Tinggi`), an optional custom-color drawer, and a transition toggle.

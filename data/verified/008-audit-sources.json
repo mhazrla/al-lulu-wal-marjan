@@ -1,0 +1,172 @@
+{
+  "chapter_id": "008",
+  "chapter_title": "Kitab Al-Jum'ah (Jumat)",
+  "report_slug": "bab-08-jumah",
+  "start_number": 485,
+  "end_number": 504,
+  "pdf_file": "../Muttafaqun Alaih Shahih Bukhari Muslim_text.pdf",
+  "pdf_sha256": "ed754131b9ee6ca7fd60dcde913f8c7c38748a9fc1fa50fbe200ea00083cebbf",
+  "verified_at": "2026-12-05",
+  "hadith": {
+    "485": {
+      "pdf_start_page": 289,
+      "pdf_end_page": 289,
+      "arabic_corrected": false,
+      "translation_sha256": "76ded8b74d16aa2d51775692dfb0f033f8ec4a1c6029cf997f784352e5c676d3",
+      "arabic_sha256": "20203e2787c21c98321292ad0b61996b56726f3ef2a42ae9592c646500a4e458",
+      "notes": "Diperiksa ulang secara visual penuh terhadap cetak PDF."
+    },
+    "486": {
+      "pdf_start_page": 289,
+      "pdf_end_page": 289,
+      "arabic_corrected": true,
+      "translation_sha256": "7c5cd875d8d2dc739ac8ef4576832174b80790856448ddb1138978e67efc10ef",
+      "arabic_sha256": "5e1caeca5156c66c62db547c27130b711dd5097df7d8781fbffb7945af763ebe",
+      "notes": "Pemisahan catatan kaki 1–2; koreksi harakat Arab الأَوَّلَينَ -> الأَوَّلِينَ sesuai cetak PDF."
+    },
+    "487": {
+      "pdf_start_page": 290,
+      "pdf_end_page": 290,
+      "arabic_corrected": false,
+      "translation_sha256": "e74c9af5e7c94530468dd0121cac03a9dff1c395a97a7d7f69f1132640e48b79",
+      "arabic_sha256": "00cd09fff41e547f7496dab4e4bae714357a635b7bc9ffe84638bab440b214da",
+      "notes": "Sitasi Indonesia mencetak Kitab Azan (5) sedangkan Arab mencetak 10 (dicatat)."
+    },
+    "488": {
+      "pdf_start_page": 290,
+      "pdf_end_page": 290,
+      "arabic_corrected": true,
+      "translation_sha256": "da97ead406497d356a214f871168df7f65dfdd42de01dd2ca509cc733f48b5fe",
+      "arabic_sha256": "33c8e1ba4ea173c8ad748deced1a4a8b448ab89bfcdc70ebb590014aec3527fd",
+      "notes": "Pemisahan catatan kaki 3; koreksi harakat Arab الْعَرَقَ -> الْعَرَقُ sesuai cetak PDF."
+    },
+    "489": {
+      "pdf_start_page": 291,
+      "pdf_end_page": 291,
+      "arabic_corrected": false,
+      "translation_sha256": "dc2076c5aeb4abc70785fb5cb0a5c8dfbe8efb81fa93428337c991182d20b34e",
+      "arabic_sha256": "5a4493919ff083af57b58d961fd3c314eb687d4095c701d6ea6d71552c57d9e6",
+      "notes": "Pemisahan catatan kaki 4; sitasi Arab mencetak kitab 10 sedangkan Indonesia (11) (dicatat)."
+    },
+    "490": {
+      "pdf_start_page": 291,
+      "pdf_end_page": 291,
+      "arabic_corrected": true,
+      "translation_sha256": "c3ad1e6dad0f48245d8641d78f817c0f50f7998adaffd2534381376ba6d516de",
+      "arabic_sha256": "fb6a65f464537a22b6e30282bbb636f240d1084eac93c6523fdcece968b02c38",
+      "notes": "Koreksi Arab memulihkan kata أَنَّهُ sebelum قَالَ sesuai cetak PDF."
+    },
+    "491": {
+      "pdf_start_page": 291,
+      "pdf_end_page": 292,
+      "arabic_corrected": false,
+      "translation_sha256": "6526c33bc06308240756512eb1778c06c0625d6f69bb22aba22c0e0c26434703",
+      "arabic_sha256": "630900f300cfd486b67d3e1eaaa53dcaee8fad2ccac070e6a2d4c6565f67d540",
+      "notes": "Erratum cetak 'miyak wangi' tetap dibetulkan menjadi 'minyak wangi' sesuai tes regresi; catatan makna terdahulu tetap berlaku."
+    },
+    "492": {
+      "pdf_start_page": 292,
+      "pdf_end_page": 292,
+      "arabic_corrected": false,
+      "translation_sha256": "41a2c38a8b33c7bca0aac376a0ebe1204891e456c69c46d2c88efd1166f7bdb0",
+      "arabic_sha256": "1b381b9b5cb25829b8a63da94fa7d39e36388aff6a96f9030c2ecdda73af7be7",
+      "notes": "Diperiksa ulang secara visual penuh terhadap cetak PDF."
+    },
+    "493": {
+      "pdf_start_page": 292,
+      "pdf_end_page": 292,
+      "arabic_corrected": false,
+      "translation_sha256": "4a4b51424d82b4b557527d98692f4c8888dfe2215aa1c545a596f557f8bbe8e0",
+      "arabic_sha256": "d9357afa56070d8ea8f7c5ca930619383aa21df3edef993eb533380ac91bd899",
+      "notes": "Diperiksa ulang secara visual penuh terhadap cetak PDF."
+    },
+    "494": {
+      "pdf_start_page": 293,
+      "pdf_end_page": 293,
+      "arabic_corrected": false,
+      "translation_sha256": "1c224b4334631e7e85e7c518a42b09ef387f043bb1d912febb09b588b4723fd8",
+      "arabic_sha256": "74775c3bb91d72feeea89a25f2539ed66acccf66229a253f4382a7de9b86c553",
+      "notes": "Diperiksa ulang secara visual penuh terhadap cetak PDF."
+    },
+    "495": {
+      "pdf_start_page": 293,
+      "pdf_end_page": 293,
+      "arabic_corrected": false,
+      "translation_sha256": "da7886109bbee4433931a99076ce4e8b13000fef6384d9bc77df68dff077cd4b",
+      "arabic_sha256": "72c42f8c64092da0e1e53b15c35bd7596a046193fe0c57beabe79429d33f7554",
+      "notes": "Diperiksa ulang secara visual penuh terhadap cetak PDF."
+    },
+    "496": {
+      "pdf_start_page": 294,
+      "pdf_end_page": 294,
+      "arabic_corrected": false,
+      "translation_sha256": "fd9f584a22b9e5456a3366a3cb487bfb9c2c7ff9733f465bde452c4d4b82ea9e",
+      "arabic_sha256": "37fd9933db7f8d6ec5b655b3615d7244c7e167f34f5f0aa2a85e334c2575bf4b",
+      "notes": "Diperiksa ulang secara visual penuh terhadap cetak PDF."
+    },
+    "497": {
+      "pdf_start_page": 294,
+      "pdf_end_page": 294,
+      "arabic_corrected": false,
+      "translation_sha256": "6bf9d1629ee00535710126ecd02f2623684f736f9d8e89c15de78196f9a0e265",
+      "arabic_sha256": "fc1a53b574e3bcb30c03461f34a330c629db7c6183b57de0e773eae76ae6b26a",
+      "notes": "Diperiksa ulang secara visual penuh terhadap cetak PDF."
+    },
+    "498": {
+      "pdf_start_page": 294,
+      "pdf_end_page": 295,
+      "arabic_corrected": false,
+      "translation_sha256": "d1a191ca73ecf784d563957d1e096a25d718be7ebda4165e99dc87a3e0cbddd7",
+      "arabic_sha256": "eeef00520fb95b4155c9ae2a6191b45ff39f371d2b2ab5cafbc99bc52f0a4dcb",
+      "notes": "Memperbaiki nomor bab sitasi (55) -> (35) sesuai cetak PDF hlm. 295; sitasi Indonesia mencetak Kitab (6) sedangkan Arab 64 (dicatat)."
+    },
+    "499": {
+      "pdf_start_page": 295,
+      "pdf_end_page": 295,
+      "arabic_corrected": false,
+      "translation_sha256": "a621ec11e1af8aa531e00393458a122c08e7d0536899f9db4dde33e44014cf92",
+      "arabic_sha256": "7474dfd1badc3dc394f824b118053239a80c00a6fed72bd7270bdc00dd2b9828",
+      "notes": "Diperiksa ulang secara visual penuh terhadap cetak PDF."
+    },
+    "500": {
+      "pdf_start_page": 295,
+      "pdf_end_page": 295,
+      "arabic_corrected": false,
+      "translation_sha256": "b217431a7a69ab195a4d5f70aefafe35b410cb65817ea6ca66aafebe40f401e3",
+      "arabic_sha256": "bdd611e8d9a55467215911fde2bf0a102bdbcc7d71905ea3fc78676f5215b80c",
+      "notes": "Pemisahan catatan kaki 5."
+    },
+    "501": {
+      "pdf_start_page": 295,
+      "pdf_end_page": 296,
+      "arabic_corrected": false,
+      "translation_sha256": "71f71c3a2a884093a9f1f623aaf35cffc53d4612140cc980ef0ad17a32522979",
+      "arabic_sha256": "1a80403a988c9a0e43930c7084bf44849f6132e8bccbe0a413abc8e6cec6752f",
+      "notes": "Pemisahan catatan kaki 6."
+    },
+    "502": {
+      "pdf_start_page": 296,
+      "pdf_end_page": 296,
+      "arabic_corrected": false,
+      "translation_sha256": "5afc63d8f65d7c6b7b0ac64320cc0e6ca30aced8924de1f06c1b4d84c58cea6c",
+      "arabic_sha256": "728a04f52bf50cfa97b8eb554206e1b3e71c25de1405703be26cba50cdee8263",
+      "notes": "Menyesuaikan tanda seru akhir 'Shalatlah dua rakaat!' sesuai cetak PDF."
+    },
+    "503": {
+      "pdf_start_page": 296,
+      "pdf_end_page": 296,
+      "arabic_corrected": false,
+      "translation_sha256": "3c7f04193e601fb6eb8c82b0c91741103eb609e508c95e4abb6e1cd4eb8bb17b",
+      "arabic_sha256": "c11e4af4c45fef754442886398284cddf72d28c6cf038e1e1c03f3cdcbc99a41",
+      "notes": "Diperiksa ulang secara visual penuh terhadap cetak PDF."
+    },
+    "504": {
+      "pdf_start_page": 296,
+      "pdf_end_page": 296,
+      "arabic_corrected": true,
+      "translation_sha256": "b92be1e502e7a3fc56665a965041ac5525059d124488c07219f2c22d62440f90",
+      "arabic_sha256": "2dc262f7962662eaae4677036ef27913329a8c3c0b53214ae17a23bbc02f5d91",
+      "notes": "Erratum cetak 'Alif lâm mâm' tetap dibetulkan 'Alif lam mim' sesuai tes regresi; koreksi Arab آلَم -> آلم dan spasi وَ هَلْ -> وَهَلْ."
+    }
+  }
+}

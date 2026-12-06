@@ -7,15 +7,18 @@
     return;
   }
 
-  const defaults = { bg: "#f5f7f8", fg: "#1a2a30", accent: "#24636a", arabicScale: 100, translationScale: 100, pageAnimation: true };
+  const defaults = { bg: "#ffffff", fg: "#111827", accent: "#0f766e", arabicScale: 100, translationScale: 100, pageAnimation: true };
+  const legacyDefaultSets = [
+    { bg: "#f5f7f8", fg: "#1a2a30", accent: "#24636a" },
+    { bg: "#f4f1ea", fg: "#1b282c", accent: "#1f5c63" },
+  ];
   const storageKey = "al-lulu-presentasi-settings-v2";
   const navigationKey = "al-lulu-presentasi-navigation-v1";
   const sidebarStorageKey = "al-lulu-sidebar-collapsed-v1";
+  let lastDialogTrigger = null;
   const state = {
     chapterIndex: 0,
     entryIndex: 0,
-    pageIndex: 0,
-    pages: [{ arabic: "", translation: "" }],
     transitionToken: 0,
     transitionAnimation: null,
     isTransitioning: false,
@@ -31,14 +34,16 @@
     .map(({ entry, entryIndex }) => ({ number: String(entry.number), chapter: chapter.title, chapterIndex, entryIndex })));
   const elements = {
     catalog: $("catalogView"), presentation: $("presentationView"), chapterList: $("chapterList"),
-    search: $("chapterSearch"), emptySearch: $("emptySearch"), chapterCount: $("chapterCount"),
+    search: $("chapterSearch"), clearCatalogSearch: $("clearCatalogSearch"), resetCatalogSearch: $("resetCatalogSearch"),
+    emptySearch: $("emptySearch"), chapterCount: $("chapterCount"),
     hadithCount: $("hadithCount"), pageChapterTitle: $("pageChapterTitle"),
     sectionSlide: $("sectionSlide"), sectionArabic: $("sectionArabic"), sectionTranslation: $("sectionTranslation"),
     hadithSlide: $("hadithSlide"), arabicBody: $("arabicBody"), translationBody: $("translationBody"),
     reportTranslationLink: $("reportTranslationLink"),
-    sourceCitation: $("sourceCitation"), entryLabel: $("entryLabel"), continuation: $("continuationLabel"),
-    progressBar: $("progressBar"), previous: $("previousButton"), next: $("nextButton"), slide: $("slide"),
-    bookSpread: $("bookSpread"), pageTurner: $("pageTurner"),
+    sourceCitation: $("sourceCitation"), entryLabel: $("entryLabel"), mobileHadithLabel: $("mobileHadithLabel"),
+    continuation: $("continuationLabel"), progressBar: $("progressBar"), topbarProgressBar: $("topbarProgressBar"),
+    previous: $("previousButton"), next: $("nextButton"), slide: $("slide"),
+    bookSpread: $("bookSpread"), sheetBackdrop: $("sheetBackdrop"),
     settingsPanel: $("settingsPanel"), bg: $("backgroundColor"), fg: $("foregroundColor"),
     accent: $("accentColor"), contrastWarning: $("contrastWarning"), arabicFontRange: $("arabicFontRange"),
     arabicFontOutput: $("arabicFontOutput"), translationFontRange: $("translationFontRange"),
@@ -54,9 +59,16 @@
       const stored = JSON.parse(localStorage.getItem(storageKey)) || {};
       const legacyScale = Number(stored.fontScale);
       const migratedScale = Number.isFinite(legacyScale) ? legacyScale : defaults.arabicScale;
+      const isLegacyDefaultColors = legacyDefaultSets.some((preset) =>
+        String(stored.bg || "").toLowerCase() === preset.bg &&
+        String(stored.fg || "").toLowerCase() === preset.fg &&
+        String(stored.accent || "").toLowerCase() === preset.accent);
       return {
         ...defaults,
         ...stored,
+        bg: isLegacyDefaultColors ? defaults.bg : (stored.bg || defaults.bg),
+        fg: isLegacyDefaultColors ? defaults.fg : (stored.fg || defaults.fg),
+        accent: isLegacyDefaultColors ? defaults.accent : (stored.accent || defaults.accent),
         arabicScale: Number.isFinite(Number(stored.arabicScale)) ? Number(stored.arabicScale) : migratedScale,
         translationScale: Number.isFinite(Number(stored.translationScale)) ? Number(stored.translationScale) : migratedScale,
       };
@@ -68,16 +80,16 @@
     try { localStorage.setItem(storageKey, JSON.stringify(state.settings)); } catch { /* file mode may block storage */ }
   }
 
-  function applySettings(repaginate = true) {
+  function applySettings() {
     const { bg, fg, accent, arabicScale, translationScale, pageAnimation } = state.settings;
+    const isLight = luminance(bg) > .18;
     const root = document.documentElement.style;
+    document.documentElement.dataset.theme = isLight ? "light" : "dark";
     root.setProperty("--bg", bg);
     root.setProperty("--fg", fg);
     root.setProperty("--accent", accent);
     root.setProperty("--accent-ink", bestContrastText(accent));
-    root.setProperty("--surface", luminance(bg) > .18
-      ? `color-mix(in srgb, ${bg} 16%, white)`
-      : `color-mix(in srgb, ${bg} 92%, ${fg})`);
+    root.setProperty("--surface", bg);
     root.setProperty("--arabic-scale", arabicScale / 100);
     root.setProperty("--translation-scale", translationScale / 100);
     elements.bg.value = bg;
@@ -89,8 +101,14 @@
     elements.translationFontOutput.value = `${translationScale}%`;
     elements.pageAnimationToggle.checked = pageAnimation !== false;
     elements.contrastWarning.hidden = contrastRatio(bg, fg) >= 4.5;
+    document.querySelectorAll(".preset-button").forEach((button) => {
+      const active =
+        button.dataset.bg.toLowerCase() === bg.toLowerCase() &&
+        button.dataset.fg.toLowerCase() === fg.toLowerCase() &&
+        button.dataset.accent.toLowerCase() === accent.toLowerCase();
+      button.setAttribute("aria-pressed", String(active));
+    });
     saveSettings();
-    if (repaginate && !elements.presentation.hidden) schedulePagination();
   }
 
   function hexRgb(hex) {
@@ -116,15 +134,18 @@
 
   function renderCatalog(filter = "") {
     const needle = filter.trim().toLocaleLowerCase("id");
+    elements.clearCatalogSearch.hidden = !filter.trim();
     const chapters = data.chapters.filter((chapter) => chapter.title.toLocaleLowerCase("id").includes(needle));
     elements.chapterList.replaceChildren(...chapters.map((chapter) => {
       const item = document.createElement("li");
       const button = document.createElement("button");
+      const originalIndex = data.chapters.indexOf(chapter);
       const hadith = chapter.entries.filter((entry) => entry.kind === "hadith").length;
       button.type = "button";
       button.className = "chapter-button";
-      button.dataset.chapter = data.chapters.indexOf(chapter);
-      button.innerHTML = `<span class="chapter-name"></span><span class="chapter-total">${hadith.toLocaleString("id-ID")} hadis</span>`;
+      button.dataset.chapter = originalIndex;
+      button.innerHTML = `<span class="chapter-number"></span><span class="chapter-name"></span><span class="chapter-total">${hadith.toLocaleString("id-ID")} hadis</span>`;
+      button.querySelector(".chapter-number").textContent = String(originalIndex + 1).padStart(2, "0");
       button.querySelector(".chapter-name").textContent = chapter.title;
       item.append(button);
       return item;
@@ -139,7 +160,6 @@
       return {
         chapterIndex: Math.max(0, Math.min(data.chapters.length - 1, Number(stored.chapterIndex) || 0)),
         entryIndex: Math.max(0, Number(stored.entryIndex) || 0),
-        pageIndex: Math.max(0, Number(stored.pageIndex) || 0),
       };
     } catch { return null; }
   }
@@ -150,12 +170,11 @@
         view,
         chapterIndex: state.chapterIndex,
         entryIndex: state.entryIndex,
-        pageIndex: state.pageIndex,
       }));
     } catch { /* file mode may block storage */ }
   }
 
-  function openChapter(chapterIndex, entryIndex = 0, pageIndex = 0) {
+  function openChapter(chapterIndex, entryIndex = 0) {
     cancelSlideTransition();
     state.chapterIndex = Number(chapterIndex);
     const entries = currentChapter().entries;
@@ -163,13 +182,12 @@
     const nextHadith = entries.findIndex((entry, index) => index >= requestedIndex && entry.kind === "hadith");
     const firstHadith = entries.findIndex((entry) => entry.kind === "hadith");
     state.entryIndex = nextHadith >= 0 ? nextHadith : Math.max(0, firstHadith);
-    state.pageIndex = 0;
     elements.catalog.hidden = true;
     elements.presentation.hidden = false;
     document.body.dataset.view = "presentation";
     document.body.classList.remove("nav-hidden");
     $("topbarViewTitle").textContent = currentChapter().title;
-    renderEntry(0);
+    renderEntry();
     window.scrollTo(0, 0);
   }
 
@@ -199,19 +217,17 @@
     return currentChapter().title;
   }
 
-  function renderEntry(pageIndex = 0, direction = 1) {
+  function renderEntry() {
     const chapter = currentChapter();
     const entry = currentEntry();
     $("topbarViewTitle").textContent = chapter.title;
-    state.pageIndex = pageIndex;
 
     if (entry.kind === "section") {
-      state.pages = [{ arabic: entry.arabic, translation: entry.translation }];
       elements.hadithSlide.hidden = true;
       elements.sectionSlide.hidden = false;
       elements.sectionArabic.textContent = entry.arabic;
       elements.sectionTranslation.textContent = entry.translation || chapter.title;
-      renderPage(direction);
+      renderPage();
       return;
     }
 
@@ -219,7 +235,9 @@
     elements.hadithSlide.hidden = false;
     elements.sourceCitation.textContent = entry.sourceCitation;
     elements.sourceCitation.title = entry.sourceCitation;
-    elements.entryLabel.textContent = entry.number ? `Hadis ${entry.number}` : `Entri ${state.entryIndex + 1}`;
+    const entryText = entry.number ? `Hadis ${entry.number}` : `Entri ${state.entryIndex + 1}`;
+    elements.entryLabel.textContent = entryText;
+    elements.mobileHadithLabel.textContent = entryText;
     const reportReference = entry.number ? `hadis nomor ${entry.number}` : `entri ${state.entryIndex + 1}`;
     const reportMessage = `Assalamu'alaikum At-Tadzkirah Media. Saya menemukan kemungkinan kesalahan terjemahan pada ${chapter.title}, ${reportReference}.\n\nBagian yang perlu ditinjau: `;
     elements.reportTranslationLink.href = `https://wa.me/6282144444585?text=${encodeURIComponent(reportMessage)}`;
@@ -227,16 +245,6 @@
     const hadithPosition = chapter.entries.slice(0, state.entryIndex + 1).filter((item) => item.kind === "hadith").length;
     elements.leftPageNumber.textContent = String(hadithPosition * 2 - 1);
     elements.rightPageNumber.textContent = String(hadithPosition * 2);
-    state.pages = [{ arabic: entry.arabic, translation: entry.translation }];
-    renderPage(direction);
-    schedulePagination();
-  }
-
-  function schedulePagination() {
-    if (currentEntry().kind !== "hadith") return;
-    const entry = currentEntry();
-    state.pageIndex = 0;
-    state.pages = [{ arabic: entry.arabic, translation: entry.translation }];
     renderPage();
   }
 
@@ -245,9 +253,6 @@
     state.transitionAnimation?.cancel();
     state.transitionAnimation = null;
     state.isTransitioning = false;
-    elements.pageTurner.hidden = true;
-    elements.pageTurner.className = "page-turner";
-    elements.pageTurner.querySelectorAll(".turn-face").forEach((face) => face.replaceChildren());
     elements.bookSpread.getAnimations().forEach((animation) => animation.cancel());
   }
 
@@ -268,27 +273,8 @@
     }
   }
 
-  function visiblePage(side) {
-    const spread = elements.sectionSlide.hidden ? elements.hadithSlide : elements.sectionSlide;
-    return spread.querySelector(`.book-page-${side}`);
-  }
-
-  function clonePageInto(source, target) {
-    const clone = source.cloneNode(true);
-    clone.removeAttribute("id");
-    clone.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
-    clone.querySelectorAll("[aria-labelledby]").forEach((node) => node.removeAttribute("aria-labelledby"));
-    target.replaceChildren(clone);
-  }
-
   function waitForLayout() {
     return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  }
-
-  async function runAnimation(keyframes, options) {
-    const animation = elements.pageTurner.animate(keyframes, options);
-    state.transitionAnimation = animation;
-    await animation.finished;
   }
 
   async function runCompactTransition(direction, updateContent, token) {
@@ -309,34 +295,6 @@
     await state.transitionAnimation.finished;
   }
 
-  async function runPageTurn(direction, updateContent, token) {
-    const forward = direction > 0;
-    const midpoint = forward ? -90 : 90;
-    const endpoint = forward ? -180 : 180;
-    const front = elements.pageTurner.querySelector(".turn-front");
-    const back = elements.pageTurner.querySelector(".turn-back");
-
-    elements.pageTurner.classList.add(forward ? "turn-forward" : "turn-backward");
-    clonePageInto(visiblePage(forward ? "right" : "left"), front);
-    elements.pageTurner.hidden = false;
-
-    await runAnimation([
-      { transform: "rotateY(0deg)", boxShadow: "0 10px 26px rgba(25, 15, 7, .18)" },
-      { transform: `rotateY(${midpoint}deg)`, boxShadow: `${forward ? "-" : ""}34px 12px 42px rgba(25, 15, 7, .34)` },
-    ], { duration: 280, easing: "cubic-bezier(.55, .06, .68, .19)", fill: "forwards" });
-    if (token !== state.transitionToken) return;
-
-    updateContent();
-    await waitForLayout();
-    if (token !== state.transitionToken) return;
-    clonePageInto(visiblePage(forward ? "left" : "right"), back);
-
-    await runAnimation([
-      { transform: `rotateY(${midpoint}deg)`, boxShadow: `${forward ? "-" : ""}34px 12px 42px rgba(25, 15, 7, .34)` },
-      { transform: `rotateY(${endpoint}deg)`, boxShadow: "0 10px 20px rgba(25, 15, 7, .08)" },
-    ], { duration: 370, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "forwards" });
-  }
-
   function commitSlideChange(direction, updateContent) {
     if (state.isTransitioning) return;
     if (state.settings.pageAnimation === false || !Element.prototype.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -353,9 +311,6 @@
       if (token !== state.transitionToken) return;
       state.transitionAnimation = null;
       state.isTransitioning = false;
-      elements.pageTurner.hidden = true;
-      elements.pageTurner.className = "page-turner";
-      elements.pageTurner.querySelectorAll(".turn-face").forEach((face) => face.replaceChildren());
       elements.bookSpread.getAnimations().forEach((animation) => animation.cancel());
       setNavigationEnabled(true);
     });
@@ -407,22 +362,26 @@
       if (index) elements.translationBody.append(document.createTextNode("\n\n"));
       const paragraph = document.createElement("p");
       paragraph.textContent = content;
+      if (/^\(HR\.?\s|^\(Bukhari,\s*Muslim\)\.?$/iu.test(content.trim())) {
+        paragraph.className = "translation-citation";
+      }
       elements.translationBody.append(paragraph);
     });
   }
 
-  function renderPage(direction = 1) {
+  function renderPage() {
     const entry = currentEntry();
     if (entry.kind === "hadith") {
-      const page = state.pages[state.pageIndex] || state.pages[0];
-      elements.arabicBody.textContent = page.arabic;
-      renderTranslation(page.translation);
+      elements.arabicBody.textContent = entry.arabic;
+      renderTranslation(entry.translation);
     }
-    const entryProgress = (state.entryIndex + (state.pageIndex + 1) / state.pages.length) / currentChapter().entries.length;
+    const entryProgress = (state.entryIndex + 1) / currentChapter().entries.length;
+    const scaleValue = `scaleX(${Math.max(.015, entryProgress)})`;
     elements.continuation.textContent = entry.kind === "section"
       ? `Bagian ${state.entryIndex + 1} dari ${currentChapter().entries.length}`
       : elements.entryLabel.textContent;
-    elements.progressBar.style.transform = `scaleX(${Math.max(.015, entryProgress)})`;
+    elements.progressBar.style.transform = scaleValue;
+    elements.topbarProgressBar.style.transform = scaleValue;
     setNavigationEnabled(!state.isTransitioning);
     saveNavigation();
   }
@@ -452,19 +411,35 @@
     commitSlideChange(direction, () => {
       state.chapterIndex = chapterIndex;
       state.entryIndex = entryIndex;
-      renderEntry(0, direction);
+      renderEntry();
       window.scrollTo(0, 0);
       document.body.classList.remove("nav-hidden");
     });
   }
 
-  function openSettings() {
-    closeHadithSearch();
-    elements.settingsPanel.hidden = false;
-    $("closeSettingsButton").focus();
+  function syncBackdrop() {
+    elements.sheetBackdrop.hidden = elements.settingsPanel.hidden && elements.hadithSearchPanel.hidden;
   }
 
-  function closeSettings() { elements.settingsPanel.hidden = true; }
+  function restoreDialogFocus(fallback) {
+    const target = lastDialogTrigger && lastDialogTrigger.isConnected ? lastDialogTrigger : fallback;
+    lastDialogTrigger = null;
+    target?.focus?.({ preventScroll: true });
+  }
+
+  function openSettings() {
+    lastDialogTrigger = document.activeElement;
+    closeHadithSearch();
+    elements.settingsPanel.hidden = false;
+    syncBackdrop();
+    $("closeSettingsButton").focus({ preventScroll: true });
+  }
+
+  function closeSettings({ restoreFocus = false } = {}) {
+    elements.settingsPanel.hidden = true;
+    syncBackdrop();
+    if (restoreFocus) restoreDialogFocus($("settingsButton"));
+  }
 
   function matchingHadithNumbers(query) {
     return hadithIndex.filter((item) => item.number.startsWith(query)).slice(0, 24);
@@ -475,13 +450,13 @@
     elements.hadithNumberSearch.value = query;
     elements.hadithSearchResults.replaceChildren();
     if (!query) {
-      elements.hadithSearchHint.textContent = "Ketik nomor hadis untuk melihat hasil.";
+      elements.hadithSearchHint.textContent = "Ketik nomor hadis (1 sampai 1906) untuk melihat hasil.";
       return [];
     }
 
     const matches = matchingHadithNumbers(query);
     if (!matches.length) {
-      elements.hadithSearchHint.textContent = `Hadis nomor ${query} tidak ditemukan.`;
+      elements.hadithSearchHint.textContent = `Hadis nomor ${query} tidak ditemukan. Rentang tersedia: 1 sampai 1906.`;
       return matches;
     }
 
@@ -503,18 +478,21 @@
 
   function closeHadithSearch({ restoreFocus = false } = {}) {
     elements.hadithSearchPanel.hidden = true;
+    syncBackdrop();
     if (restoreFocus) {
-      const trigger = window.matchMedia("(max-width: 760px)").matches
-        ? document.querySelector('.reader-bottom-nav [data-action="search-hadith"]')
+      const fallback = window.matchMedia("(max-width: 760px)").matches
+        ? $("mobileHadithJump")
         : elements.hadithSearchButton;
-      trigger.focus({ preventScroll: true });
+      restoreDialogFocus(fallback);
     }
   }
 
   function openHadithSearch() {
     if (elements.presentation.hidden) return;
+    lastDialogTrigger = document.activeElement;
     closeSettings();
     elements.hadithSearchPanel.hidden = false;
+    syncBackdrop();
     elements.hadithNumberSearch.select();
     elements.hadithNumberSearch.focus({ preventScroll: true });
     renderHadithSearch();
@@ -547,6 +525,17 @@
     if (button) openChapter(button.dataset.chapter);
   });
   elements.search.addEventListener("input", () => renderCatalog(elements.search.value));
+  function clearCatalogFilter() {
+    elements.search.value = "";
+    renderCatalog("");
+    elements.search.focus({ preventScroll: true });
+  }
+  elements.clearCatalogSearch.addEventListener("click", clearCatalogFilter);
+  elements.resetCatalogSearch.addEventListener("click", clearCatalogFilter);
+  elements.sheetBackdrop.addEventListener("click", () => {
+    if (!elements.hadithSearchPanel.hidden) closeHadithSearch({ restoreFocus: true });
+    if (!elements.settingsPanel.hidden) closeSettings({ restoreFocus: true });
+  });
   elements.previous.addEventListener("click", () => move(-1));
   elements.next.addEventListener("click", () => move(1));
   sidebarToggle.addEventListener("click", () => setSidebarCollapsed(!appShell.classList.contains("sidebar-collapsed")));
@@ -569,7 +558,7 @@
   });
   $("settingsButton").addEventListener("click", openSettings);
   $("catalogSettingsButton").addEventListener("click", openSettings);
-  $("closeSettingsButton").addEventListener("click", closeSettings);
+  $("closeSettingsButton").addEventListener("click", () => closeSettings({ restoreFocus: true }));
   $("fullscreenButton").addEventListener("click", toggleFullscreen);
   $("fontDownButton").addEventListener("click", () => setBothFontScale(-5));
   $("fontUpButton").addEventListener("click", () => setBothFontScale(5));
@@ -626,7 +615,7 @@
     }
     if (event.key === "Escape") {
       if (!elements.hadithSearchPanel.hidden) closeHadithSearch({ restoreFocus: true });
-      else if (!elements.settingsPanel.hidden) closeSettings();
+      else if (!elements.settingsPanel.hidden) closeSettings({ restoreFocus: true });
       else if (!elements.presentation.hidden) showCatalog();
       return;
     }
@@ -634,14 +623,6 @@
     if (["ArrowRight", "PageDown", " "].includes(event.key)) { event.preventDefault(); move(1); }
     if (["ArrowLeft", "PageUp"].includes(event.key)) { event.preventDefault(); move(-1); }
     if (event.key.toLowerCase() === "f") toggleFullscreen();
-  });
-
-  let resizeTimer;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      if (!elements.presentation.hidden) schedulePagination();
-    }, 120);
   });
 
   let lastScrollY = window.scrollY;
@@ -658,16 +639,16 @@
   elements.hadithCount.textContent = data.stats.hadith.toLocaleString("id-ID");
   try { setSidebarCollapsed(localStorage.getItem(sidebarStorageKey) === "true", false); }
   catch { setSidebarCollapsed(false, false); }
-  applySettings(false);
+  applySettings();
   renderCatalog();
   document.body.dataset.view = "catalog";
   const initial = new URLSearchParams(location.search);
   if (initial.has("chapter")) {
     const chapter = Math.min(data.chapters.length - 1, Math.max(0, Number(initial.get("chapter")) || 0));
     const entry = Math.min(data.chapters[chapter].entries.length - 1, Math.max(0, Number(initial.get("entry")) || 0));
-    openChapter(chapter, entry, Number(initial.get("page")) || 0);
+    openChapter(chapter, entry);
   } else {
     const navigation = loadNavigation();
-    if (navigation) openChapter(navigation.chapterIndex, navigation.entryIndex, navigation.pageIndex);
+    if (navigation) openChapter(navigation.chapterIndex, navigation.entryIndex);
   }
 })();

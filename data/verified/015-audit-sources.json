@@ -1,0 +1,44 @@
+{
+  "chapter_id": "015",
+  "chapter_title": "Kitab I'tikaf",
+  "report_slug": "bab-15-itikaf",
+  "start_number": 727,
+  "end_number": 730,
+  "pdf_file": "Muttafaqun Alaih Shahih Bukhari Muslim_text.pdf",
+  "pdf_sha256": "ed754131b9ee6ca7fd60dcde913f8c7c38748a9fc1fa50fbe200ea00083cebbf",
+  "verified_at": "2026-12-05",
+  "hadith": {
+    "727": {
+      "pdf_start_page": 431,
+      "pdf_end_page": 431,
+      "arabic_corrected": false,
+      "translation_sha256": "edf49ef13f02f86eb8f7578804276052ae4626ae7dafa0b947c4d36ad2f86c7b",
+      "arabic_sha256": "00a1b17fe42d4151ee750f0552e332dacd78ef1d411fb775cc7b362b243cb9ce",
+      "notes": "Diverifikasi visual halaman PDF penuh; merapikan spasi sitasi."
+    },
+    "728": {
+      "pdf_start_page": 431,
+      "pdf_end_page": 431,
+      "arabic_corrected": false,
+      "translation_sha256": "17d4dd675d82f65c7fb2f623e7425ba7d08d0bd0b24d486042ca853fdaef54ab",
+      "arabic_sha256": "6366ff5b09d36b3c1249ececc027f00f1b6d931422f00f0b793e55bedceb201b",
+      "notes": "Disalin visual penuh dari hlm. 431; kutip penutup tanpa kutip pembuka sesuai cetak PDF."
+    },
+    "729": {
+      "pdf_start_page": 431,
+      "pdf_end_page": 432,
+      "arabic_corrected": false,
+      "translation_sha256": "a7baa9b938341e3523531c89c829f0e89669c8ee62daa7553fb813bcd834ed31",
+      "arabic_sha256": "081c222cbd4ddd755235f1c16dd3edf88e5514e01cf7aa0d6e7f31f6c30e0af4",
+      "notes": "Pemisahan 2 paragraf, perbaikan OCR 'putri dan Jahsy' -> 'putri dari Jahsy'; perbedaan nomor bab sitasi (Arab 6 vs Indonesia 66) dicatat."
+    },
+    "730": {
+      "pdf_start_page": 432,
+      "pdf_end_page": 432,
+      "arabic_corrected": false,
+      "translation_sha256": "9aa35d1c8c56847d46c2562fd429765483df5f75f2b3fcd564d7732fc0145917",
+      "arabic_sha256": "9722878d0559882d359a94883fb08976380eeb2c08f0dc265dfc2664eaf1799d",
+      "notes": "Membuang penanda catatan kaki 1 ('sarung1' -> 'sarung')."
+    }
+  }
+}

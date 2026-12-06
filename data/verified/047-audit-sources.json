@@ -1,0 +1,92 @@
+{
+  "chapter_id": "047",
+  "chapter_title": "Kitab\nQadar (Takdir/Ketentuan Allah)",
+  "report_slug": "bab-47-qadar",
+  "start_number": 1695,
+  "end_number": 1704,
+  "pdf_file": "Muttafaqun Alaih Shahih Bukhari Muslim_text.pdf",
+  "pdf_sha256": "ed754131b9ee6ca7fd60dcde913f8c7c38748a9fc1fa50fbe200ea00083cebbf",
+  "verified_at": "2026-12-05",
+  "hadith": {
+    "1695": {
+      "pdf_start_page": 1087,
+      "pdf_end_page": 1087,
+      "arabic_corrected": false,
+      "translation_sha256": "e5aaefeecb92fa5806d6a41e2e65ae76e71dc3c20a4792946ea84d4c7352412e",
+      "arabic_sha256": "1301519f1eed1ae2dcb13a6fdabcb38c74b4de3f546576dafef9288aea40110b",
+      "notes": "Dua paragraf sesuai cetak PDF."
+    },
+    "1696": {
+      "pdf_start_page": 1088,
+      "pdf_end_page": 1089,
+      "arabic_corrected": false,
+      "translation_sha256": "13152016b9e245312d91c1a8e81f864f4374280d478675cc737fab209e145644",
+      "arabic_sha256": "e9c941fbc867bee91ad4047cd8b97154767a874fed8753005e0d7fcac073c4c0",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1697": {
+      "pdf_start_page": 1089,
+      "pdf_end_page": 1090,
+      "arabic_corrected": false,
+      "translation_sha256": "70e71797c6bf456cbcf4cfff54adef69097cbabccef48ee70a1a59423f0d9dcb",
+      "arabic_sha256": "36e34420f88e33cdb532c00d3e7b999b17c72197fa5cc704c5fba50414e9073b",
+      "notes": "Dua paragraf; superscript catatan kaki 1 dihapus."
+    },
+    "1698": {
+      "pdf_start_page": 1091,
+      "pdf_end_page": 1091,
+      "arabic_corrected": false,
+      "translation_sha256": "f5259414bcb1f9b1d9d3fcbb231b82a72337cb9e8d5e7647e134184be839a3cc",
+      "arabic_sha256": "f9dba9758c558f7f6c4b2e275ca72d2fdb40ff0c8fdc428a2d9f36fa99966946",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1699": {
+      "pdf_start_page": 1092,
+      "pdf_end_page": 1092,
+      "arabic_corrected": false,
+      "translation_sha256": "f2587f3ce870a4880fc01103756621e099664142f16c4650c2456a24a3edeaee",
+      "arabic_sha256": "b0064fa04c340bc32703c179dbb0113dca3ca41371c88a613f907378e4e30f0f",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1700": {
+      "pdf_start_page": 1092,
+      "pdf_end_page": 1093,
+      "arabic_corrected": false,
+      "translation_sha256": "79ae35a10d71bf8d440e2faa0619dcc3baf11121178a81448e196b2e7efaca0c",
+      "arabic_sha256": "551c2716d2c5809594e13b8092e0755805949f4b89cde7faf9cf8dc6bb803aeb",
+      "notes": "Superscript catatan kaki 2 dihapus; PDF mencetak \"bedebat disisi\" pada sitasi."
+    },
+    "1701": {
+      "pdf_start_page": 1094,
+      "pdf_end_page": 1094,
+      "arabic_corrected": false,
+      "translation_sha256": "5fa6518fc86b995e1d0cc5dfe7859b76101d7da8b24623da62ebdb9838cbc431",
+      "arabic_sha256": "85238df0f84f22dc31c056d734a74ccd7f71e2261c4cebfa15147232934b6aaf",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1702": {
+      "pdf_start_page": 1094,
+      "pdf_end_page": 1095,
+      "arabic_corrected": false,
+      "translation_sha256": "9ac49d853fb5188706b46052f8f92c8ab3974d1be11fec4e1cb336890035ccbe",
+      "arabic_sha256": "e5e8f31ec33b3abb5059f3c9b4520f4e729710557acf9146493a7830c3818544",
+      "notes": "Superscript catatan kaki 3 & teks kaki hlm. 1094 dihapus; PDF mencetak typo \"apaka\" pada sitasi."
+    },
+    "1703": {
+      "pdf_start_page": 1095,
+      "pdf_end_page": 1096,
+      "arabic_corrected": false,
+      "translation_sha256": "2fc9a55204ffc65aaa63c14f4f296f3ac89e0bf215b5721518cee32575e76e9f",
+      "arabic_sha256": "d02dabe17d24610d6e61c01c5661e5e7bdcc9da684d6870c9aff38583fb59b98",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1704": {
+      "pdf_start_page": 1096,
+      "pdf_end_page": 1096,
+      "arabic_corrected": false,
+      "translation_sha256": "20d876f1705bcc979e895a7a8d431134bb99a5274c4dcdb6b649f8f4f64a4a74",
+      "arabic_sha256": "ce1041f24eb3204c5067e617dae3dd51ade89fe20d7bfc26199a4dba9e9854d8",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    }
+  }
+}

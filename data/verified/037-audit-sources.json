@@ -1,0 +1,372 @@
+{
+  "chapter_id": "037",
+  "chapter_title": "Kitab Minuman",
+  "report_slug": "bab-37-minuman",
+  "start_number": 1292,
+  "end_number": 1336,
+  "pdf_file": "Muttafaqun Alaih Shahih Bukhari Muslim_text.pdf",
+  "pdf_sha256": "ed754131b9ee6ca7fd60dcde913f8c7c38748a9fc1fa50fbe200ea00083cebbf",
+  "verified_at": "2026-12-05",
+  "hadith": {
+    "1292": {
+      "pdf_start_page": 809,
+      "pdf_end_page": 810,
+      "arabic_corrected": false,
+      "translation_sha256": "e951a31329f2f1a065518a332a98626511b5d1da206335845acc933b1f88639d",
+      "arabic_sha256": "a517090896921abb1d978c361b241c1d6aeca72bcc75628a544d1f2042dc850b",
+      "notes": "PDF cetak 'Baitullah, tempat Hamzah berada' (Arab: الْبَيْتَ); dipertahankan sesuai cetak PDF."
+    },
+    "1293": {
+      "pdf_start_page": 811,
+      "pdf_end_page": 811,
+      "arabic_corrected": false,
+      "translation_sha256": "ba29686fd1505e929cf639133a6692aba1e49a24c49137d1d9dd971e8a11aa30",
+      "arabic_sha256": "c6679f802c2b7065b91aec667a04caee10abe034581c6393ed63bf93fa05a171",
+      "notes": "PDF sitasi Arab Kitab 46 vs Indonesia Kitab 36; kurung tutup ganda '(... kurma))'."
+    },
+    "1294": {
+      "pdf_start_page": 812,
+      "pdf_end_page": 812,
+      "arabic_corrected": false,
+      "translation_sha256": "aad9692f918f945e812fb8c3ec9f8236bb2899000e05202973a707b0b7e5993b",
+      "arabic_sha256": "3dd0e5e6839090d9744c640c179755b4a9675ceca8ce982632a9a58e5d5c27ee",
+      "notes": "PDF sitasi Arab bab 11 vs Indonesia bab 3; kurung tutup ganda '(kurma basah))'."
+    },
+    "1295": {
+      "pdf_start_page": 812,
+      "pdf_end_page": 812,
+      "arabic_corrected": false,
+      "translation_sha256": "8f4859a6f4b36314e836f8456ba1942b5d4f663f632addc10604e70d8c322769",
+      "arabic_sha256": "2658f5d8f85fdb5b3f6a550dfd0e8c107059905c60e55f6efe453435aa4328fe",
+      "notes": "PDF sitasi Arab bab 11 vs Indonesia bab 3; terjemahan cetak 'Abdullah bin Abu Qatadah' dan 'dalam satu wadah' (Arab: عَلَى حِدَةٍ)."
+    },
+    "1296": {
+      "pdf_start_page": 813,
+      "pdf_end_page": 813,
+      "arabic_corrected": false,
+      "translation_sha256": "639b4b2fb588c4ddad270d9e4326289091130892a7e3fa4c0e6d44c2ed1eff7a",
+      "arabic_sha256": "c849dd66f5dc35fa6471610046632514ad2e98dc906ffcefea204c5b19b6ef7c",
+      "notes": "PDF cetak kurung tutup ganda '(... ter))'."
+    },
+    "1297": {
+      "pdf_start_page": 813,
+      "pdf_end_page": 813,
+      "arabic_corrected": false,
+      "translation_sha256": "463f2ef7bf76e6ce8fc8e41c93ef2d42af6cfa2fea6c925d773304a3a82b3708",
+      "arabic_sha256": "34fefdea59dd0ca14d25cf3fe7d732b5f42bd281d3b7499ef93ce6ffb6c5b468",
+      "notes": "PDF cetak kurung tutup ganda '(... ter))'."
+    },
+    "1298": {
+      "pdf_start_page": 813,
+      "pdf_end_page": 814,
+      "arabic_corrected": false,
+      "translation_sha256": "dbfbd47961a6c8a1b75fb8ee65a3f55a60bf5fc97b1ab1fb3e525a8e3cd04c7f",
+      "arabic_sha256": "8cd382a27c547d9839692784bd9c86a52daf667e762b30f5ddcbd3f153b417d3",
+      "notes": "PDF cetak salah ketik 'brahim', 'angur', dan kurung tutup ganda '(... ter))'; dipertahankan sesuai cetak PDF."
+    },
+    "1299": {
+      "pdf_start_page": 814,
+      "pdf_end_page": 814,
+      "arabic_corrected": false,
+      "translation_sha256": "66ffff84b4e77bb8f46ffed9928a9343e4cc97e1fc6df5c488d414a3bda7b5da",
+      "arabic_sha256": "7b25d642e8ba290b4ed20f38527edb01b840d8f13524877bfe07205b3af011e2",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1300": {
+      "pdf_start_page": 814,
+      "pdf_end_page": 814,
+      "arabic_corrected": false,
+      "translation_sha256": "daf040ac9b27f89060b5ab58aa7ac78786852493b8e90002af06dce3f9be4c0d",
+      "arabic_sha256": "c4eaf58d8b29a21dd8839063f484300a1437a1cd9699d1c7ddeabeabdce72b6f",
+      "notes": "PDF cetak kurung tutup ganda '(... ter))'."
+    },
+    "1301": {
+      "pdf_start_page": 815,
+      "pdf_end_page": 815,
+      "arabic_corrected": false,
+      "translation_sha256": "9437c3c18b10a675cdeba9be4a81ee3da2e2c299c50c25f31b4b728cafeb4c94",
+      "arabic_sha256": "4fe74dae2ca790c9feb616e7b892540f3fe31d365cd1929f7741ba90171c0014",
+      "notes": "PDF sitasi Arab Kitab 4 vs Indonesia Kitab 71."
+    },
+    "1302": {
+      "pdf_start_page": 815,
+      "pdf_end_page": 815,
+      "arabic_corrected": false,
+      "translation_sha256": "f0861141d023efd458414f6e077d715495bf4c8af23a2c40d203fffd71b9cdf1",
+      "arabic_sha256": "9cfc74e8684181ab9d3c64594960b9038fb52f46bcee7b4c07c0414f34c16aba",
+      "notes": "PDF sitasi Arab bab 60 vs Indonesia bab 3; terjemahan cetak 'kurma' untuk الْعَسَلِ (madu)."
+    },
+    "1303": {
+      "pdf_start_page": 816,
+      "pdf_end_page": 816,
+      "arabic_corrected": false,
+      "translation_sha256": "de20dc2d67f84772a2f0f517aa51bd8c41d45d23ab3b993b9abed42ab3b01c5b",
+      "arabic_sha256": "633e8412e886b8ceb6c91e81b0412e42c3c989541f5eba02a5cbdd624df00c6b",
+      "notes": "PDF sitasi Arab Kitab 74 vs Indonesia Kitab 71."
+    },
+    "1304": {
+      "pdf_start_page": 816,
+      "pdf_end_page": 817,
+      "arabic_corrected": false,
+      "translation_sha256": "6e6cdc4edee7ba6809afa72cb7391bea5cd374e5b1ae6ac10d5a3cf6ac5a876c",
+      "arabic_sha256": "526aa7e70e8a8bb26d35afe4c812728bc996916170f26cd40e815ec2aff2741c",
+      "notes": "PDF sitasi Arab Kitab 67 vs Indonesia Kitab 74."
+    },
+    "1305": {
+      "pdf_start_page": 817,
+      "pdf_end_page": 817,
+      "arabic_corrected": false,
+      "translation_sha256": "863fd6b528276f2bb474208ce5c88141d0a7e4e51d2ef1fc3e31d60a1ecca4be",
+      "arabic_sha256": "07682d261ced0d59e71a84ee029df75c29ec5f35b80e0770cd6dd32913f832cb",
+      "notes": "PDF sitasi Arab Kitab 67 vs Indonesia Kitab 74."
+    },
+    "1306": {
+      "pdf_start_page": 817,
+      "pdf_end_page": 818,
+      "arabic_corrected": false,
+      "translation_sha256": "414423e4aa9748f6e1c3380e052d0846d1612649ee23f440835988110b3c448d",
+      "arabic_sha256": "b1c772b16ca4e0170e3caaf4a0fb5b04c425f640bf14501af0697c48381e3033",
+      "notes": "PDF sitasi Arab Kitab 74 vs Indonesia Kitab 71."
+    },
+    "1307": {
+      "pdf_start_page": 818,
+      "pdf_end_page": 819,
+      "arabic_corrected": false,
+      "translation_sha256": "365907d4feb8ca4241fec7715274f589c278e38882210049cd09262192dd25f7",
+      "arabic_sha256": "a70dd9b52b5e23da46e134482d55588cbd221da2453e24b6a419f34a078d7e04",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1308": {
+      "pdf_start_page": 819,
+      "pdf_end_page": 819,
+      "arabic_corrected": false,
+      "translation_sha256": "7f3f1ebf651a3c4eb72e3773ef688ab965f46e5d0c7abb5e64ee73b46e11bd29",
+      "arabic_sha256": "523977c975c0f4ae951fff17a247637da94c60a37f901749705894267f6e1695",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1309": {
+      "pdf_start_page": 820,
+      "pdf_end_page": 820,
+      "arabic_corrected": false,
+      "translation_sha256": "da29003a5508b980b1f23bb5e03ba178f3703ee053daa7d9288ae473c0f7d427",
+      "arabic_sha256": "940d15c92e1eb8623185b42523ebfde717bd569d9112deb7c62d760cd16de030",
+      "notes": "PDF sitasi Arab Kitab 74 vs Indonesia Kitab 71."
+    },
+    "1310": {
+      "pdf_start_page": 820,
+      "pdf_end_page": 820,
+      "arabic_corrected": false,
+      "translation_sha256": "2f633a4761f8131fe0c99126c507b42a42648e906a4c8230c31ed1a070856038",
+      "arabic_sha256": "257e9cd222d473619fd56740923b7f7504d7e3839d60384f8f1b8c555bcc3ae4",
+      "notes": "PDF cetak kurung tutup ganda '(dengan nama Allah))'."
+    },
+    "1311": {
+      "pdf_start_page": 821,
+      "pdf_end_page": 821,
+      "arabic_corrected": false,
+      "translation_sha256": "2f5e90399a287905c8d03bf88d99b8182e9c4523f4f5dffecbe5e72674cdfd21",
+      "arabic_sha256": "9c8624f842c892eed25bf332ded95e4c93d6e5aae02042f610d816cb1453e819",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1312": {
+      "pdf_start_page": 821,
+      "pdf_end_page": 821,
+      "arabic_corrected": false,
+      "translation_sha256": "8995bf3fddbab10bd352f2a10f24fb854192c583d8672c867858985534e89830",
+      "arabic_sha256": "c977c7c8340982a458cd0c0eafd118a2dbc8443584566e9d8e3248fa9855ed30",
+      "notes": "PDF sitasi Arab Kitab 79 bab 49 vs Indonesia Kitab 49 bab 79 (tertukar)."
+    },
+    "1313": {
+      "pdf_start_page": 821,
+      "pdf_end_page": 821,
+      "arabic_corrected": false,
+      "translation_sha256": "4877e066d766614b613dcd6ec265d9282d5a7c6ab7ac55d37ef4f4d932d2e747",
+      "arabic_sha256": "f4b1cd13280c60efa635b83d8c5900610c0c22d0f42599f8e77de55d320ef3ae",
+      "notes": "PDF cetak salah ketik 'bismilillah'; dipertahankan sesuai cetak PDF."
+    },
+    "1314": {
+      "pdf_start_page": 822,
+      "pdf_end_page": 822,
+      "arabic_corrected": false,
+      "translation_sha256": "0af6ae6f7ec3e4531ef484d536ff2e2c68e2689897570415dafbc13af7e958f0",
+      "arabic_sha256": "09a8966e59713c03318383165b5c27da1c1a2fb0f893887d63dd5f2f0b1c3ffb",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1315": {
+      "pdf_start_page": 822,
+      "pdf_end_page": 822,
+      "arabic_corrected": false,
+      "translation_sha256": "653c9de446c86e9b70ed5ad10bf4e68f19d16290eeb762c417c561e5808afb25",
+      "arabic_sha256": "419679b75cd6203017711a96304cfd1aeb0b32242252447b9fa543167f475ac8",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1316": {
+      "pdf_start_page": 823,
+      "pdf_end_page": 823,
+      "arabic_corrected": false,
+      "translation_sha256": "f25231a292b12da9cf567cdab5faa173eb504bd4ba635d679b23ece74247b532",
+      "arabic_sha256": "07b36e861b2cae8427482c086099c24a660378880cb8cb943c43537993321121",
+      "notes": "PDF sitasi tanpa nomor kitab (4) baik pada Arab maupun Indonesia."
+    },
+    "1317": {
+      "pdf_start_page": 823,
+      "pdf_end_page": 823,
+      "arabic_corrected": false,
+      "translation_sha256": "6aa9a140665b310ef1713478d81bdb34d13726ef21c46acc640219976e38cf26",
+      "arabic_sha256": "00a3c736f04e0ac658abe60838fc07115f388de18d1333048dc7b046be0519ae",
+      "notes": "PDF cetak kurung tutup ganda '(ketika minum))'."
+    },
+    "1318": {
+      "pdf_start_page": 823,
+      "pdf_end_page": 824,
+      "arabic_corrected": false,
+      "translation_sha256": "714606be13f0e2b329b2644a407f8e83d510cc0c15d50487612a7abe080c0125",
+      "arabic_sha256": "d6dbc7de071931589e755c3fb0aa440f01ee003839e578f7003cbce09235fedb",
+      "notes": "PDF sitasi Arab bab 4 vs Indonesia bab 26; kurung tutup ganda '(berikanlah kepadanya))'."
+    },
+    "1319": {
+      "pdf_start_page": 824,
+      "pdf_end_page": 824,
+      "arabic_corrected": false,
+      "translation_sha256": "2a39ab671941bde584edfc7e182027d7cacc126ab577d5fec9f6c1852cdcc6d7",
+      "arabic_sha256": "5208230ac76b908371be482efe3733d53c785eb4d0afd4ad2b39f75c4bfaad4c",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1320": {
+      "pdf_start_page": 824,
+      "pdf_end_page": 824,
+      "arabic_corrected": false,
+      "translation_sha256": "9d044ce27a8b4aad596fc3b325428802fd9a06acd6538f3ab7d522848e22635a",
+      "arabic_sha256": "28889419e9ee631306a18e498a7175e76fcffbc15917c99cb572fd20b381a481",
+      "notes": "PDF sitasi Arab Kitab 70 vs Indonesia Kitab 74."
+    },
+    "1321": {
+      "pdf_start_page": 825,
+      "pdf_end_page": 825,
+      "arabic_corrected": false,
+      "translation_sha256": "ad8acdc78f5ac3f4c6bb76dd9236bc41f106b457b1504952662f5390085c4ac3",
+      "arabic_sha256": "c0833f991d8b5d047cc9cdf65c28cb1d5ad5ff75f75289659c0000e9744c9316",
+      "notes": "PDF sitasi cetak salah ketik 'penjual danging'; dipertahankan sesuai cetak PDF."
+    },
+    "1322": {
+      "pdf_start_page": 825,
+      "pdf_end_page": 826,
+      "arabic_corrected": false,
+      "translation_sha256": "68f29f25e3167d4cdb5299af72a4915fb507aaaa9e0a53fb2b4a24b5645cca70",
+      "arabic_sha256": "61bdb3c49a32de6dc007e098ac19473db55bcaf076b71c193f319684449a15a8",
+      "notes": "PDF sitasi Arab Kitab 64 vs Indonesia Kitab 74; cetak 'Rasulullah datang' dan 'Nabi meludahi' tanpa ﷺ."
+    },
+    "1323": {
+      "pdf_start_page": 827,
+      "pdf_end_page": 828,
+      "arabic_corrected": false,
+      "translation_sha256": "c9eba51b750a0da14665e9bb0766977eb5b97e19055624cc6fefc24bb1bbe8ed",
+      "arabic_sha256": "e52becb04420719c2e0ce79a9fed6236b7f00560a01e4b69341aa10deabb8bf7",
+      "notes": "PDF cetak 'Rasulullah bertanya' dan 'menemui Rasulullah' tanpa ﷺ."
+    },
+    "1324": {
+      "pdf_start_page": 829,
+      "pdf_end_page": 829,
+      "arabic_corrected": false,
+      "translation_sha256": "d50bdd43ce2d8b80d4a515540894da33df548ea8ce90d73fd15dd4892ea1efc8",
+      "arabic_sha256": "5dcb127add850e0fc517f4a5f69bd83b1f897be859917ebc7042e0043d264313",
+      "notes": "PDF cetak 'Aku melihat Nabi mencari-cari' tanpa ﷺ."
+    },
+    "1325": {
+      "pdf_start_page": 829,
+      "pdf_end_page": 829,
+      "arabic_corrected": false,
+      "translation_sha256": "b991f44002b26f46917b7f80b5b84e2f1a4e3e8b0f734215fb1eda2f59549010",
+      "arabic_sha256": "31276ebdc548dd5ec17fa305c77f412c40b67e84799ffc4204bc51d60916d6ab",
+      "notes": "PDF cetak kurung tutup ganda '(semacam mentimun))'."
+    },
+    "1326": {
+      "pdf_start_page": 830,
+      "pdf_end_page": 830,
+      "arabic_corrected": false,
+      "translation_sha256": "9c91e594a3434744f466aeb253ee9c25b12258022d0d630cdd61aac6aa45a6d6",
+      "arabic_sha256": "113e2a8036ada5a36fc06ab7273fc4174e656030d388e8b9824decc2a69f0f81",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1327": {
+      "pdf_start_page": 830,
+      "pdf_end_page": 831,
+      "arabic_corrected": false,
+      "translation_sha256": "6bbdfe45b6d3de280c7962089520f9010d681716da62f4c6a3874b230fdae6f5",
+      "arabic_sha256": "6a5d0ac3874ba014cc150321ae3860637579a8872777a4b25daca91f87ce8009",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1328": {
+      "pdf_start_page": 831,
+      "pdf_end_page": 831,
+      "arabic_corrected": false,
+      "translation_sha256": "cac6d59a0b8f78d56c533d9eb6aedb4499547dbb38eead708108668c0a6fd8d1",
+      "arabic_sha256": "98aa2b1221f47176b4578c8e003e8e5c7177cf1668741fed14162c704e98901d",
+      "notes": "PDF sitasi Arab Kitab 65 Surat 2 Bab 4 vs Indonesia Kitab 74 Surat 3 Bab 26; kurung tutup ganda '(... Bani Israil))'."
+    },
+    "1329": {
+      "pdf_start_page": 832,
+      "pdf_end_page": 832,
+      "arabic_corrected": false,
+      "translation_sha256": "b27799589b98490ee90036f5c6ec9612ee969bf6dbfbf2c5e2b750cb1cb7fdda",
+      "arabic_sha256": "33b7edd9d28da88550cf8d9ed0d8dec0840228425baf251ee106bcd3c3c02429",
+      "notes": "PDF cetak 'saat itu Rasulullah bersabda' tanpa ﷺ dan sitasi tanpa tanda kurung buka '(' (dinormalkan ke '(HR.')."
+    },
+    "1330": {
+      "pdf_start_page": 832,
+      "pdf_end_page": 833,
+      "arabic_corrected": false,
+      "translation_sha256": "95ea15a744d432bbff89a1230e6d45f1ca597da74769c3364325a8dfca76a528",
+      "arabic_sha256": "c1b6ee713d60fda5b222eae558850e3e50c61f364183a205f40ac8a0731e5344",
+      "notes": "PDF cetak 'Rasulullah berkata' dan 'menemui Rasulullah.' tanpa ﷺ."
+    },
+    "1331": {
+      "pdf_start_page": 833,
+      "pdf_end_page": 834,
+      "arabic_corrected": false,
+      "translation_sha256": "2d4af3911b318fa4d3d6687c0953fa8ddb7efeb562e28bcaed002e8551625310",
+      "arabic_sha256": "9132f7f3ecc55b2e7c2832c50a9e00e7f4ce6f813390fbb091b484a18737350a",
+      "notes": "PDF sitasi Arab bab 28 vs Indonesia bab 38."
+    },
+    "1332": {
+      "pdf_start_page": 834,
+      "pdf_end_page": 836,
+      "arabic_corrected": false,
+      "translation_sha256": "d7f37af021c485712f54c34fec6a314bb5f68060dac677511bfd59a0fe05cc94",
+      "arabic_sha256": "90f150104cd106d638f725d7c0202b92657626cf54df9eb17e289a435e542caa",
+      "notes": "PDF cetak kurung tutup ganda '(aku))' dan '(hingga kenyang))'."
+    },
+    "1333": {
+      "pdf_start_page": 837,
+      "pdf_end_page": 837,
+      "arabic_corrected": false,
+      "translation_sha256": "75bf5b78a37f8441d6b7a56a91d86642e37e39821ee0b209612fb809c55d6908",
+      "arabic_sha256": "261790e65e9c637fad563c2ded73a020625d9fb4b88a6aa9ac20cfe1b1b81ed4",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1334": {
+      "pdf_start_page": 837,
+      "pdf_end_page": 837,
+      "arabic_corrected": false,
+      "translation_sha256": "b052067377220c817e9f618d43e178d4e1081831cb58d7f52a11199a8dbbb21c",
+      "arabic_sha256": "e5cff3dc4eb1c9028c166f30fe86bc961f5099180924c46710a38726ded3619e",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1335": {
+      "pdf_start_page": 838,
+      "pdf_end_page": 838,
+      "arabic_corrected": false,
+      "translation_sha256": "525a795cad14a130c6c045034405e3e8910aebe11caef14c45fe14d3c80b946a",
+      "arabic_sha256": "35e90f7e73afd8d553e7e6d91a9f2648c875c4d5e824095d7bb827e2c3c0c395",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1336": {
+      "pdf_start_page": 838,
+      "pdf_end_page": 838,
+      "arabic_corrected": false,
+      "translation_sha256": "88ca897568a090a5328fe91ffe109c128dededc4feb96f1a225a7c0ff8a563cf",
+      "arabic_sha256": "395f96d4cdf8b35c724cc6edc251592143ac7510be18b3740a8c0e31087c81c8",
+      "notes": "PDF cetak kurung tutup ganda '(tidak memakannya))'."
+    }
+  }
+}

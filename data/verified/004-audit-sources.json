@@ -1,0 +1,374 @@
+{
+  "chapter_id": "004",
+  "chapter_order": 4,
+  "chapter_title": "Kitab Haidh",
+  "report_slug": "bab-04-haidh",
+  "start_number": 168,
+  "end_number": 212,
+  "pdf_pages": "143-160",
+  "method": "visual-pdf-full-page",
+  "verified_date": "2026-12-05",
+  "pdf_sha256": "ed754131b9ee6ca7fd60dcde913f8c7c38748a9fc1fa50fbe200ea00083cebbf",
+  "hadith": {
+    "168": {
+      "pdf_start_page": 143,
+      "pdf_end_page": 143,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin 2 paragraf dari PDF.",
+      "translation_sha256": "2cb4530da96d7dc0ed8eebeb87bde2cb49cf7ab5c64ee73d8430f4139626d80e",
+      "arabic_sha256": "1e33551ce4ae3e7804ca5e1cb437c1beffe6a6490a50f240ec1c569bf76e1b7d"
+    },
+    "169": {
+      "pdf_start_page": 143,
+      "pdf_end_page": 143,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; catatan kaki 1 dipisahkan.",
+      "translation_sha256": "0192def92c70b539749d127a6fb0a443f0bd9c5fb1302ae9d98f8c8ea96b8e18",
+      "arabic_sha256": "247f0696d8e95ae2a588a5f97358241e9d4ba80d7963cfe4213b7fcfb32197f8"
+    },
+    "170": {
+      "pdf_start_page": 144,
+      "pdf_end_page": 144,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya awal \"Ummu\" terpotong + OCR \"jf£\"; paragraf dipulihkan (3 paragraf).",
+      "translation_sha256": "61b7a0d51b0ecea5f051eb214a11c192800cb86ebb848332c5ed86d1a5858fdb",
+      "arabic_sha256": "356a061c775c96e9b5c61826387a6a535767add4bd5f9b2a618fb226daf65c25"
+    },
+    "171": {
+      "pdf_start_page": 144,
+      "pdf_end_page": 144,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin bersih dari PDF.",
+      "translation_sha256": "4243fd4ee2edaea89437257bcb8f8981be8397e9875049df40762a967a44d98d",
+      "arabic_sha256": "77988c7dfc38450735c257723b01251f9459395cfd9e55b163c496f2dd643126"
+    },
+    "172": {
+      "pdf_start_page": 144,
+      "pdf_end_page": 144,
+      "arabic_corrected": false,
+      "notes": "Artefak \"jfe\" & kutip dibersihkan. Sitasi Indonesia Bab (59), Arab 3.",
+      "translation_sha256": "585a297d7940c14210c46895ae76c1cdcc9ff591eb68a828b4fafcc59d14cdb2",
+      "arabic_sha256": "cd381798ab1784f0b89af9c9228e795ffa39ef580352695316260e0a0d4346d4"
+    },
+    "173": {
+      "pdf_start_page": 145,
+      "pdf_end_page": 145,
+      "arabic_corrected": false,
+      "notes": "Terverifikasi visual terhadap hlm. 145.",
+      "translation_sha256": "83368c8a6e910445be16cd32f11d9db50c81a803a1f4b8a16ba371a493cdbed2",
+      "arabic_sha256": "93e691eb8efb5f16eeedf83b27b6b84ce2c3e05b678374f60258b019d5218fe7"
+    },
+    "174": {
+      "pdf_start_page": 145,
+      "pdf_end_page": 145,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin bersih dari PDF.",
+      "translation_sha256": "3b445c1ed77a4454f50f27097a9e1fd01c5ae680ad944fb996b78484146c1eab",
+      "arabic_sha256": "c98c956288b500facbffcb2c6c45b3fe6b3d4d09f9a5ce9c5fa36dd6a6e18523"
+    },
+    "175": {
+      "pdf_start_page": 145,
+      "pdf_end_page": 145,
+      "arabic_corrected": false,
+      "notes": "Artefak \"la\"/\"keluardari\" & honorifik diperbaiki.",
+      "translation_sha256": "339df1ca5fdc817a286d967592267cd52d20b6f7961952dfab8ab164b7630512",
+      "arabic_sha256": "43c83aa0b5d196e112c29c4118555bd2e261a8767a53da91c713733e6d0ab9e2"
+    },
+    "176": {
+      "pdf_start_page": 145,
+      "pdf_end_page": 145,
+      "arabic_corrected": false,
+      "notes": "Honorifik Nabi ﷺ dipulihkan.",
+      "translation_sha256": "7f54d6dd2d4fe993d1e948548a7c657385a4d9819d5217356ad73d21d1e58624",
+      "arabic_sha256": "5819c2ba863f87ce713ebb99ff79975f9e5e247a3352f4eab58d66e104968aa0"
+    },
+    "177": {
+      "pdf_start_page": 146,
+      "pdf_end_page": 146,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin 2 paragraf dari PDF.",
+      "translation_sha256": "d5f7e24841df6393eabab2ca90be745432c4ecf86463973b938a4ebf8aea9fe5",
+      "arabic_sha256": "5d6add219a6d4181cbaff6e23e644e02608644292c84423c87495750234849e9"
+    },
+    "178": {
+      "pdf_start_page": 146,
+      "pdf_end_page": 146,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin bersih dari PDF.",
+      "translation_sha256": "d4c5ab63f78ce2c7eb66dd129f50dd8c3329195612559b17dabab023c5706b2c",
+      "arabic_sha256": "bfa3fc90dbadfe347347025fec88e54cd08c8a895118119d27855ce562b3639a"
+    },
+    "179": {
+      "pdf_start_page": 146,
+      "pdf_end_page": 146,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; sitasi Indonesia Bab (24), Arab 34.",
+      "translation_sha256": "480aecdc4a1d85761b129862f40ea16d72b8f8a11f70073bd2316ca537ff8e43",
+      "arabic_sha256": "50a9365eda259e43c16592270b6eb04142f5d94008bfed3a81e5eb6e605a5090"
+    },
+    "180": {
+      "pdf_start_page": 146,
+      "pdf_end_page": 147,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya \"Ummu\" terpotong, \"llmu\", & paragraf hilang; dipulihkan 4 paragraf, catatan kaki 2 dipisahkan.",
+      "translation_sha256": "8a4662a2cb61d9bce42080d885e4ccb9c7d5611ad0819dd4d5743218a8d6635a",
+      "arabic_sha256": "6361e7186b71253c22bd56b199bcf1e6b949330fd2e72cbf5577b9d50c8f4388"
+    },
+    "181": {
+      "pdf_start_page": 147,
+      "pdf_end_page": 147,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin bersih dari PDF.",
+      "translation_sha256": "ef5b80b96791fd5814a36ed2428e0d2389123f9a97fdbbb0123507e3dd4a3d65",
+      "arabic_sha256": "ca67a30591cad9c42f912959e8ed8705306c4f817515972230da3a4e6ae4d470"
+    },
+    "182": {
+      "pdf_start_page": 147,
+      "pdf_end_page": 148,
+      "arabic_corrected": false,
+      "notes": "Terverifikasi visual terhadap hlm. 147-148.",
+      "translation_sha256": "7b8fc98b48eba0536dcbbb83a5da538173918c8313010758f612954725929c2e",
+      "arabic_sha256": "023005d7a9f2e581f9eddbdbe035fae7b4960148bb34463203ce27fe7118356e"
+    },
+    "183": {
+      "pdf_start_page": 148,
+      "pdf_end_page": 148,
+      "arabic_corrected": false,
+      "notes": "Artefak \"ialu\"/\"Ialu\"/\"wangi - wangian\" & kutip penutup diperbaiki.",
+      "translation_sha256": "75b2a75bf5aad18193803ffb965941207b066aa8818c53efb59f5af934111a07",
+      "arabic_sha256": "383cd923afa0ca46eb9397d9f05d45ef81f93d510a420b1d88043c5ebc9fbb9e"
+    },
+    "184": {
+      "pdf_start_page": 148,
+      "pdf_end_page": 148,
+      "arabic_corrected": false,
+      "notes": "Artefak \"^\" dihapus.",
+      "translation_sha256": "f80b8b4ceaca4646a2adc864b9a440e59644d2da28f984b83f33ebfe69241704",
+      "arabic_sha256": "c9b30156cf6a552dd774c729557b994075aa4ca690bbb4646e1bab7c8b734f84"
+    },
+    "185": {
+      "pdf_start_page": 148,
+      "pdf_end_page": 149,
+      "arabic_corrected": true,
+      "notes": "Sebelumnya awal terjemahan terpotong + OCR \"Ialu\"/\"sha/\". Koreksi Arab penting: memulihkan مِنَ الرَّضَاعَةِ sesuai cetak PDF hlm. 148.",
+      "translation_sha256": "43859b42208887614cdba221b50801684acc68339096c0b9f446a49d7c0ac3ca",
+      "arabic_sha256": "fa9fb78df03d04ade00065114d0f5eb6ededc68716196254e77702c0971c620a"
+    },
+    "186": {
+      "pdf_start_page": 149,
+      "pdf_end_page": 149,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin bersih dari PDF.",
+      "translation_sha256": "d746a40e7919bf36951c8e7913e38f3cf6287feaf232539b5bc7043e955bdcba",
+      "arabic_sha256": "e0b0c0302c899d4e0eeb4e4ab2c14d4ec619dcff5cca8620a46db7b63ec9b77d"
+    },
+    "187": {
+      "pdf_start_page": 149,
+      "pdf_end_page": 149,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin bersih dari PDF.",
+      "translation_sha256": "2c1dc5ef9c3f51b1af9c8bc36f1fa245917e62bc6123e75474c566c04e568c6f",
+      "arabic_sha256": "f3f5fec2db9b8667f4226865df5ed51aab64b09a8a2d9a28c4a48fc13401b9b2"
+    },
+    "188": {
+      "pdf_start_page": 149,
+      "pdf_end_page": 149,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin bersih dari PDF.",
+      "translation_sha256": "4842f9787202cf9f6f204dabed7c56f97c288fe43a04b9cf6f0ddd227f60f6a9",
+      "arabic_sha256": "288753c47fd2d83d225e4ff31d0329d3e2a79fcabc1ef08e08149ef3a37d3b26"
+    },
+    "189": {
+      "pdf_start_page": 149,
+      "pdf_end_page": 150,
+      "arabic_corrected": true,
+      "notes": "Sebelumnya HTML; disalin 3 paragraf dari PDF (cetak PDF memuat salah ketik ringan \"denganya\"/\"manarik\"). Koreksi Arab: تَتَبَعِي -> تَتَبَّعِي.",
+      "translation_sha256": "9d3179bbe8b6faba37ce19ad281d95b0d5b2799f3d9d462c9f371ffbf0395bb6",
+      "arabic_sha256": "26b78021a8cc8a54a6ee9e71ac6134f0ef62fbe3ea586026613edd7e72d780a4"
+    },
+    "190": {
+      "pdf_start_page": 150,
+      "pdf_end_page": 150,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin 3 paragraf dari PDF. Catatan makna PDF: عِرْق diterjemahkan \"keringat\".",
+      "translation_sha256": "6a555ca5e4bc81917207c97c5cf4454c2abceafe1f6d15116bc17b056840ef20",
+      "arabic_sha256": "b30b3ab950a0506e63b808f6859d98dbe4ec22d1af8cb05624e5e98ce7073197"
+    },
+    "191": {
+      "pdf_start_page": 150,
+      "pdf_end_page": 151,
+      "arabic_corrected": true,
+      "notes": "Sebelumnya HTML; catatan makna PDF: عِرْق diterjemahkan \"keringat\". Koreksi Arab: عَائَشَةَ -> عَائِشَةَ.",
+      "translation_sha256": "cc4330f935a101c96b5e7b1388681c8ddb37c0f68749c65722f82b2dd1dff8a7",
+      "arabic_sha256": "725b5613ea89ef7ca35a4b925cdc73b669f88e4a9c30b1c4b7daf6348833227b"
+    },
+    "192": {
+      "pdf_start_page": 151,
+      "pdf_end_page": 151,
+      "arabic_corrected": true,
+      "notes": "Terjemahan HTML diganti PDF; koreksi Arab أَتَجْزِي -> أَتُجْزِي sesuai cetak PDF; tanda baca diselaraskan dengan PDF.",
+      "translation_sha256": "c68d02de4bd99c27120c6f8f4036cac2d3c3de5f37fc964704f9827e285ca2d7",
+      "arabic_sha256": "a68a048f872e1cca5424a6ffaac462696874efd4e1b66b82d2ae2587866e9b07"
+    },
+    "193": {
+      "pdf_start_page": 151,
+      "pdf_end_page": 152,
+      "arabic_corrected": true,
+      "notes": "Terjemahan HTML diganti PDF; koreksi Arab طَالِبِ -> طَالِبٍ sesuai cetak PDF; catatan kesalahan makna cetak PDF ('memberi ganti rugi') dipertahankan dan didokumentasikan.",
+      "translation_sha256": "0d7509945393853dd556d414ff4a7516754783ed2f7b4874dadd01e5b7f8f0e7",
+      "arabic_sha256": "7b206731317e59e9fda24dbd557f5c0ba7c351597b8e5bbde5d30d03abef20dd"
+    },
+    "194": {
+      "pdf_start_page": 152,
+      "pdf_end_page": 152,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin 3 paragraf dari PDF.",
+      "translation_sha256": "f2f9ba89c1bad50a181c05cbba36d6406ced16c1186af3dc3708cc9d056a4e6b",
+      "arabic_sha256": "e8fe944fac0673740bd72bc5fe46ecc500ada24ef380512a4c78474b680bd650"
+    },
+    "195": {
+      "pdf_start_page": 153,
+      "pdf_end_page": 153,
+      "arabic_corrected": true,
+      "notes": "Sebelumnya HTML; disalin 2 paragraf dari PDF. Koreksi Arab: menghapus \"/\" nyasar pada عُرْيانًا/.",
+      "translation_sha256": "906148dcca4cded90a4feedb6b6d9682b3045664ac0d285d13df7a02fa2be5b1",
+      "arabic_sha256": "306a439a99c69eb51fb70188eedb00b7ab61df7a9cf607c751e76749e3593807"
+    },
+    "196": {
+      "pdf_start_page": 153,
+      "pdf_end_page": 153,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin 3 paragraf dari PDF, catatan kaki 4-6 dipisahkan.",
+      "translation_sha256": "76943cd9a2ba7a7a26b27ed0ea558361e89e7bc947f97072436d8424771dcc88",
+      "arabic_sha256": "c33646a8d09cc3ddaefeb203f4c31d160058ce772bdbce967c79c1d7efacd2f2"
+    },
+    "197": {
+      "pdf_start_page": 154,
+      "pdf_end_page": 154,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; catatan kaki 7 dipisahkan.",
+      "translation_sha256": "29fd43914090859211a92940ff8eb0e2aec4c95f2814e4ea7f750ab5fdffb45d",
+      "arabic_sha256": "71b1d295ec23c19124881a54fe89981ec2d0c5daf6784f391d00e1d49ca30557"
+    },
+    "198": {
+      "pdf_start_page": 154,
+      "pdf_end_page": 154,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin bersih dari PDF.",
+      "translation_sha256": "cf9a107e7e0ac8ece79c49624094ff573370e37338251c6c61fbc15104ad902c",
+      "arabic_sha256": "50ac3198d2b6dd9aa57c67c3df332aba98ff65eea9433b3f1829d6dbac790445"
+    },
+    "199": {
+      "pdf_start_page": 154,
+      "pdf_end_page": 154,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin bersih dari PDF.",
+      "translation_sha256": "8d483a142a6f99074857ae952be65761b787ee5734fbf52ac9ec191394806df1",
+      "arabic_sha256": "d3dbd760985174d5a48d623e52cc4c42f3a860ffb918ac9b3b4795e4e4a2377d"
+    },
+    "200": {
+      "pdf_start_page": 155,
+      "pdf_end_page": 155,
+      "arabic_corrected": false,
+      "notes": "Artefak \"$&\" & kutip dibersihkan. Catatan PDF: كَتِف (bahu) diterjemahkan \"paha\".",
+      "translation_sha256": "e825b7bac9f20fb571148adc328aa69d7b5f142590a90d754cd1de9cef3025e7",
+      "arabic_sha256": "6a64ebcf2a65230d5a70a52f597d24edcbf0b52a7d0ccd8f9c98ce4357324eae"
+    },
+    "201": {
+      "pdf_start_page": 155,
+      "pdf_end_page": 155,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; catatan PDF: كَتِف diterjemahkan \"paha\".",
+      "translation_sha256": "7e84c0986fb5c43928b647d671d66dcf75bbb7b9e27f6b6fc716fc3a0692d334",
+      "arabic_sha256": "f5bf9100edd646c8e689c965af04fa3a89d937cbe29478b2e8100e230c028997"
+    },
+    "202": {
+      "pdf_start_page": 155,
+      "pdf_end_page": 155,
+      "arabic_corrected": true,
+      "notes": "Artefak \"&\"/\"gandum i,\"/\"(51 ))\" dibersihkan. Koreksi Arab: يَتَوَّضَّأْ -> يَتَوَضَّأْ.",
+      "translation_sha256": "3d338b4871def231148180ed7ec3ea5deeac76c4ca3259fca73eec28f6f3532c",
+      "arabic_sha256": "444e9b7dc0692cb56e1ccc8979c8a993bf95ec0ff91c696594b0d70c12f42e4a"
+    },
+    "203": {
+      "pdf_start_page": 155,
+      "pdf_end_page": 155,
+      "arabic_corrected": false,
+      "notes": "Artefak \"m\"/\"[A)\" dibersihkan, catatan kaki 8 dipisahkan.",
+      "translation_sha256": "f4018d7c3e71dbedfa3908288f51a873d2b8a2f1dc08de5a0842bf3726993c23",
+      "arabic_sha256": "9e793e2562ad422b136da2e8f8f93d3c64b53dd7ab0a93990a1c15426aa73029"
+    },
+    "204": {
+      "pdf_start_page": 156,
+      "pdf_end_page": 156,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya nama perawi awal terpotong. Sitasi Indonesia Bab (59), Arab 4. Catatan kaki 9 dipisahkan.",
+      "translation_sha256": "739f474207e98c0506bb147a6a4bd31c05b82c6853c417e4686f75e1c39129b6",
+      "arabic_sha256": "c47bd803c5eea0ae5d6987d825d5db813b15dee6e7d55214501f475a1ed614b3"
+    },
+    "205": {
+      "pdf_start_page": 156,
+      "pdf_end_page": 156,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin bersih dari PDF.",
+      "translation_sha256": "696699fc7c08617317a4cfc69dda45cd04458705a149c22c6d39763811aa86f9",
+      "arabic_sha256": "458548f422dbd07350d89dce57d4ac2de80c8bddbc76cc1a9aec398bd1e5753b"
+    },
+    "206": {
+      "pdf_start_page": 156,
+      "pdf_end_page": 157,
+      "arabic_corrected": true,
+      "notes": "Sebelumnya HTML; disalin 6 paragraf dari PDF. Cetak PDF sitasi salah ketik \"Abdullah nin Yusuf telah bercertia\". Koreksi Arab: فَقَامَ ... حِينَ أَصْبَحَ -> فَنَامَ ... حَتَّى أَصْبَحَ sesuai cetak PDF hlm. 157.",
+      "translation_sha256": "da88eecbac6f284d62a5a5e6194b63a5aefce0c2881132d9b90042f3e415204d",
+      "arabic_sha256": "cf6a0835cdd591b786b9026b6824a65c25d58059b7fb2ac21fedb30011441487"
+    },
+    "207": {
+      "pdf_start_page": 157,
+      "pdf_end_page": 158,
+      "arabic_corrected": true,
+      "notes": "Sebelumnya HTML; disalin 5 paragraf dari PDF. Koreksi Arab: إِنَمَا -> إِنَّمَا.",
+      "translation_sha256": "60d3ad0fa1bcaaad0aa744112e6d9011d907d3f5368c791c3b54f5ecbe821eae",
+      "arabic_sha256": "8bf2f85bdded46db03e74c447ab857cbbae26b2cca34db3c65fefc50442460b1"
+    },
+    "208": {
+      "pdf_start_page": 158,
+      "pdf_end_page": 159,
+      "arabic_corrected": false,
+      "notes": "Terjemahan HTML diganti PDF; ejaan Umar bin Khaththab diselaraskan tepat dengan cetak PDF hlm. 158.",
+      "translation_sha256": "bdacded5fb1efa083d71ec41160a408d904f0525e5effdb421ed8c2067dd48f7",
+      "arabic_sha256": "796d59d1452e98db980a8c073651db82c6db0a0f5199c50bd896d16bc94e9302"
+    },
+    "209": {
+      "pdf_start_page": 159,
+      "pdf_end_page": 159,
+      "arabic_corrected": true,
+      "notes": "Sebelumnya catatan kaki 11 masuk ke tengah terjemahan + OCR \"3uhaim\"/\"3amal\". Koreksi Arab: الْحرِثِ -> الْحَارِثِ.",
+      "translation_sha256": "573373298bc1a35d2e6ceeaafe65ff7e5559fca2822ac5339e197394569d3622",
+      "arabic_sha256": "d81fe9f5040ccca513489dbdad9ae8db458da44a4e2148d2d9a15839efb7f17b"
+    },
+    "210": {
+      "pdf_start_page": 159,
+      "pdf_end_page": 160,
+      "arabic_corrected": false,
+      "notes": "Artefak \"Subhdnallahl\" dibersihkan, paragraf ke-2 dipulihkan.",
+      "translation_sha256": "1d2398d6855615c3d8258d3899f1440731743fbc0a883e2d476672dbe28b20bb",
+      "arabic_sha256": "0750c3cfb2a60ca6dc5b735ce8bc8971e2c5d14485051b9b51bacc0873f5be18"
+    },
+    "211": {
+      "pdf_start_page": 160,
+      "pdf_end_page": 160,
+      "arabic_corrected": false,
+      "notes": "Sebelumnya HTML; disalin bersih dari PDF.",
+      "translation_sha256": "0c10893fdacc6d48b2cb84c60983ee6ab9895cf0e9fcf44d43d2e7b28629aae1",
+      "arabic_sha256": "9d802376692098a51cabe4fbef4c47945980d4a333cd551f207e875c887541c8"
+    },
+    "212": {
+      "pdf_start_page": 160,
+      "pdf_end_page": 160,
+      "arabic_corrected": true,
+      "notes": "Sebelumnya HTML; catatan kaki 12 dipisahkan. Koreksi Arab: قَال: -> قَالَ:.",
+      "translation_sha256": "db9b2460693ba068c74ad65cd1ef66f20ff1eb90010d665beb55237d4cf6985f",
+      "arabic_sha256": "11b585de3203b97582229415400f1cdcabba304d0891ec91ddf7bf8759015c06"
+    }
+  }
+}

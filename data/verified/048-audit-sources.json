@@ -1,0 +1,76 @@
+{
+  "chapter_id": "048",
+  "chapter_title": "Kitab   Ilmu",
+  "report_slug": "bab-48-ilmu",
+  "start_number": 1705,
+  "end_number": 1712,
+  "pdf_file": "Muttafaqun Alaih Shahih Bukhari Muslim_text.pdf",
+  "pdf_sha256": "ed754131b9ee6ca7fd60dcde913f8c7c38748a9fc1fa50fbe200ea00083cebbf",
+  "verified_at": "2026-12-05",
+  "hadith": {
+    "1705": {
+      "pdf_start_page": 1097,
+      "pdf_end_page": 1097,
+      "arabic_corrected": false,
+      "translation_sha256": "a2c9899b4cec76ac120973257f9d04b87d8a105919d0805588728467af4cb47a",
+      "arabic_sha256": "ec43ace07cb4d45c2d9f8b1adc48a82e1a897273c6a89eb28df6745f2255d7db",
+      "notes": "Dua paragraf sesuai cetak PDF."
+    },
+    "1706": {
+      "pdf_start_page": 1099,
+      "pdf_end_page": 1099,
+      "arabic_corrected": false,
+      "translation_sha256": "3cb31129d50580ca0b0630408275abad3f209f0ee5b265c31ea5f4b645929463",
+      "arabic_sha256": "6fd698a3851e7f4a424e2aad7e1e0660dccdab0ecc1cf8df71293bb36acd3776",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1707": {
+      "pdf_start_page": 1099,
+      "pdf_end_page": 1099,
+      "arabic_corrected": false,
+      "translation_sha256": "87af84c8ad3056c96d4e7e484ec75c453aae7385a1e8badb4f9a58e4c5284d7b",
+      "arabic_sha256": "b892dfaba393dc887b065129c8f5e52fa5465e7de5e0778188b0f65f06da4f4a",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1708": {
+      "pdf_start_page": 1100,
+      "pdf_end_page": 1100,
+      "arabic_corrected": false,
+      "translation_sha256": "7c48983ccb65f9908ff42020a9eb29560e3a06ffa3dd85eb7e629bd08f458ac4",
+      "arabic_sha256": "27ca2776c55ce914e4793091c4c1c9ace4f0a6c32cdf23f606ba14c6e0174cca",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1709": {
+      "pdf_start_page": 1100,
+      "pdf_end_page": 1100,
+      "arabic_corrected": false,
+      "translation_sha256": "802c251e9b50052587612a681d386fd019a71fbe1f72a1e6ad4c121e0f05a14b",
+      "arabic_sha256": "17cd6cbaf6892360623a2963dc3efe74e9e4f9c96ca8925a557a04f3e9c2205d",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1710": {
+      "pdf_start_page": 1101,
+      "pdf_end_page": 1101,
+      "arabic_corrected": false,
+      "translation_sha256": "8b5926b820bccb384c87d5a16b303deea336f19574e6d59aeb9c24a71ecfc257",
+      "arabic_sha256": "625919904efba5e7c033daad72412cbd822b247e9bd2381c8decd6b0ad839abf",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    },
+    "1711": {
+      "pdf_start_page": 1101,
+      "pdf_end_page": 1102,
+      "arabic_corrected": false,
+      "translation_sha256": "6c00392d1090a23816ce855b60b56ea004c6746d199cb89d0265d09c4d723f7e",
+      "arabic_sha256": "1abb35a46f373010ab470b3a53025954cb45968a691eeb8d4942017723451e25",
+      "notes": "Superscript catatan kaki 1 & teks kaki hlm. 1101 dihapus."
+    },
+    "1712": {
+      "pdf_start_page": 1102,
+      "pdf_end_page": 1102,
+      "arabic_corrected": false,
+      "translation_sha256": "08e9dd60fc13b17c9fa296a9fb72f8c197cb9bdd4e3ea6026aecfd1d73d12bcd",
+      "arabic_sha256": "1073b6a45865ec1779a3ea277a9a5a4bf03422c93ab5d840c676c0f23c469260",
+      "notes": "Diverifikasi visual halaman PDF penuh; honorifik, tanda baca, sitasi, dan paragraf disalin bersih."
+    }
+  }
+}
