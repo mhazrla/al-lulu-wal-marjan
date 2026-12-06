@@ -17,7 +17,9 @@ for (const filename of ["index.html", "app.js", "styles.css"]) {
   fs.copyFileSync(path.join(projectRoot, filename), path.join(outputDir, filename));
 }
 
-fs.copyFileSync(path.join(projectRoot, "data", "content.js"), path.join(outputDir, "data", "content.js"));
+for (const filename of ["content.js", "fawaid.js", "library.js"]) {
+  fs.copyFileSync(path.join(projectRoot, "data", filename), path.join(outputDir, "data", filename));
+}
 fs.cpSync(path.join(projectRoot, "assets"), path.join(outputDir, "assets"), { recursive: true });
 fs.writeFileSync(path.join(outputDir, ".nojekyll"), "", "utf8");
 

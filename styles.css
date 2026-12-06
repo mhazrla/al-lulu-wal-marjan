@@ -150,7 +150,7 @@ summary:focus-visible {
   white-space: nowrap;
 }
 
-body:not([data-view="presentation"]) .topbar-view-title {
+body[data-view="library"] .topbar-view-title {
   padding-left: 6px;
   font-size: 16px;
 }
@@ -179,8 +179,9 @@ body:not([data-view="presentation"]) .topbar-view-title {
   display: none;
 }
 
-body:not([data-view="presentation"]) #backButton,
-body:not([data-view="presentation"]) .presentation-bar {
+body[data-view="library"] #backButton,
+body:not([data-view="presentation"]) .presentation-bar,
+body[data-view="presentation"] .topbar-settings-button {
   display: none;
 }
 
@@ -242,25 +243,282 @@ body:not([data-view="presentation"]) .topbar-progress { display: none; }
 
 #app {
   min-width: 0;
-  padding: 0 16px 88px;
+  padding: 0 16px calc(36px + env(safe-area-inset-bottom));
 }
 
 body[data-view="presentation"] #app {
-  padding: 0 0 calc(84px + env(safe-area-inset-bottom));
+  padding: 0 0 calc(96px + env(safe-area-inset-bottom));
 }
 
-.catalog-view, .presentation-view {
-  width: min(100%, 1240px);
+.library-view, .catalog-view, .presentation-view {
+  width: min(100%, 1040px);
   margin: 0 auto;
 }
 
-/* Catalog */
-.catalog-view { padding-top: 20px; }
+.presentation-view {
+  width: min(100%, 1240px);
+}
 
-.catalog-header {
+/* Library landing view */
+.library-view {
+  padding-top: 22px;
+}
+
+.library-header {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 18px;
+}
+
+.library-arabic-title {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--arabic-font);
+  font-size: clamp(1.4rem, 1.2rem + 1.1vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.library-heading {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.2rem + 0.9vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+.library-lead {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.resume-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.resume-card-info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.resume-card-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.resume-card-info strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.resume-card-action {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 140ms ease;
+}
+
+.resume-card-action:hover { opacity: .92; }
+
+.library-book-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library-book-list li {
+  min-width: 0;
+}
+
+.library-book-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: 16px;
+  text-align: left;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--control-border);
+  border-radius: 14px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.library-book-card:hover,
+.library-book-card:focus-visible {
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+}
+
+.library-book-body {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+}
+
+.library-book-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-subtle);
+  object-fit: cover;
+}
+
+.library-book-info {
   display: grid;
   gap: 4px;
+  min-width: 0;
+}
+
+.library-book-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+  width: 100%;
+}
+
+.library-book-status {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.library-book-arabic {
+  font-family: var(--arabic-font);
+  font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--fg);
+}
+
+.library-book-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -.01em;
+}
+
+.library-book-meta-list {
+  display: grid;
+  gap: 3px;
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.library-book-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 5px;
+}
+
+.library-book-meta-row dt {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.library-book-meta-row dd {
+  margin: 0;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.library-book-desc {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.library-book-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.library-book-stats {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.library-book-cta {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Catalog */
+.catalog-view { padding-top: 18px; }
+
+.catalog-header {
   padding-bottom: 16px;
+}
+
+.catalog-header-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.catalog-cover {
+  flex: none;
+  width: 58px;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface-subtle);
+}
+
+.catalog-header-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.catalog-meta {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .catalog-arabic-title {
@@ -395,12 +653,12 @@ body[data-view="presentation"] #app {
 
 .chapter-button {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 10px;
   width: 100%;
   min-height: 58px;
-  padding: 13px 4px;
+  padding: 14px 4px;
   text-align: left;
   background: transparent;
   border: 0;
@@ -414,6 +672,9 @@ body[data-view="presentation"] #app {
 }
 
 .chapter-number {
+  grid-column: 1;
+  grid-row: 1;
+  padding-top: 2px;
   color: var(--muted);
   font-size: 12.5px;
   font-weight: 500;
@@ -421,18 +682,45 @@ body[data-view="presentation"] #app {
 }
 
 .chapter-name {
+  grid-column: 2;
+  grid-row: 1;
   min-width: 0;
   font-size: 15.5px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.42;
 }
 
 .chapter-total {
+  grid-column: 2;
+  grid-row: 2;
   color: var(--muted);
   font-size: 12.5px;
   font-weight: 400;
-  white-space: nowrap;
+  line-height: 1.4;
   font-variant-numeric: tabular-nums;
+}
+
+.chapter-group-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 16px 4px 10px;
+  background: var(--surface-subtle);
+}
+
+.chapter-group-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.chapter-group-arabic {
+  font-family: var(--arabic-font);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .empty-search {
@@ -586,6 +874,42 @@ body[data-view="presentation"] #app {
 .translation-text p { margin: 0; }
 .translation-text p + p { margin-top: 1.05em; }
 
+.translation-text p.translation-subhead {
+  margin-top: 1.45em;
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.translation-text p.translation-subhead:first-child {
+  margin-top: 0;
+}
+
+.translation-text p.translation-list-item {
+  padding-left: 1.25em;
+  text-indent: -1.25em;
+}
+
+.arabic-entry-title {
+  margin: 0 0 16px;
+  color: var(--fg);
+  font-family: var(--arabic-font);
+  font-size: calc(1.12 * var(--reading-arabic));
+  font-weight: 600;
+  line-height: 1.7;
+  text-align: right;
+}
+
+.kitab-notice {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  color: var(--fg);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
 .translation-text p.translation-citation {
   margin-top: 1.25em;
   color: var(--muted);
@@ -691,60 +1015,6 @@ body.nav-hidden .presentation-controls {
 
 .presentation-controls button:disabled { opacity: .35; }
 .presentation-controls .progress-block { display: none; }
-
-/* Mobile catalog bottom nav */
-.bottom-nav {
-  position: fixed;
-  z-index: 18;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-  height: calc(60px + env(safe-area-inset-bottom));
-  padding: 4px 8px env(safe-area-inset-bottom);
-  color: var(--fg);
-  background: var(--bg);
-  border-top: 1px solid var(--line);
-  transition: transform 180ms ease;
-}
-
-body.nav-hidden .bottom-nav {
-  transform: translateY(110%);
-  pointer-events: none;
-}
-
-body[data-view="presentation"] .catalog-bottom-nav { display: none; }
-
-.bottom-nav button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  min-width: 0;
-  min-height: 48px;
-  margin: 2px;
-  padding: 4px;
-  color: var(--muted);
-  background: transparent;
-  border: 0;
-  border-radius: 8px;
-  font-size: 11.5px;
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.bottom-nav button:hover,
-.bottom-nav button:focus-visible,
-.bottom-nav [aria-current="page"] {
-  color: var(--fg);
-}
-
-.bottom-nav [aria-current="page"] { font-weight: 600; }
-.bottom-nav [aria-current="page"] svg { color: var(--accent); }
-.bottom-nav button:disabled { opacity: .35; }
 
 /* Backdrop & Bottom Sheets */
 .sheet-backdrop {
@@ -1002,19 +1272,61 @@ body[data-view="presentation"] .catalog-bottom-nav { display: none; }
 .hadith-search-result span { color: var(--muted); font-size: 13px; text-align: right; }
 
 /* Tablet & larger */
-@media (min-width: 601px) {
+@media (min-width: 600px) {
+  .chapter-button {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 10px;
+  }
+
+  .chapter-number {
+    padding-top: 0;
+  }
+
+  .chapter-total {
+    grid-column: 3;
+    grid-row: 1;
+    white-space: nowrap;
+  }
+
+  .chapter-group-heading {
+    padding: 16px 12px 10px;
+  }
+
   body[data-view="presentation"] { background: var(--desktop-bg); }
-  body[data-view="presentation"] #app { padding: 0 20px calc(84px + env(safe-area-inset-bottom)); }
+  body[data-view="presentation"] #app { padding: 0 20px calc(92px + env(safe-area-inset-bottom)); }
   .presentation-view { padding-top: 16px; }
   .open-book { border: 1px solid var(--line); border-radius: 12px; }
   .translation-report { justify-items: start; }
   .contact-link, .report-link { width: auto; }
 }
 
+@media (min-width: 520px) {
+  .library-book-body {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .library-book-card {
+    padding: 20px;
+  }
+
+  .catalog-cover {
+    width: 68px;
+  }
+}
+
+@media (min-width: 820px) {
+  .library-book-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 761px) {
   .app-topbar { height: 58px; padding: 0 24px; }
   .topbar-view-title { font-size: 18px; }
-  body:not([data-view="presentation"]) .topbar-view-title { padding-left: 0; font-size: 18px; }
+  body[data-view="library"] .topbar-view-title { padding-left: 0; font-size: 18px; }
 
   .bar-actions > .type-control,
   .bar-actions > #fullscreenButton {
@@ -1022,7 +1334,7 @@ body[data-view="presentation"] .catalog-bottom-nav { display: none; }
   }
 
   #app, body[data-view="presentation"] #app { padding: 0 28px 64px; }
-  .catalog-view, .presentation-view { padding-top: 28px; }
+  .library-view, .catalog-view, .presentation-view { padding-top: 28px; }
 
   .catalog-tools {
     grid-template-columns: minmax(0, 440px) auto;
@@ -1030,12 +1342,6 @@ body[data-view="presentation"] .catalog-bottom-nav { display: none; }
   }
 
   .catalog-tools .text-button { display: inline-flex; align-items: center; }
-
-  .chapter-button {
-    grid-template-columns: 32px minmax(0, 1fr) auto;
-    min-height: 60px;
-    padding: 13px 12px;
-  }
 
   .chapter-name { font-size: 16px; }
   .catalog-credit { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
@@ -1181,16 +1487,26 @@ body[data-view="presentation"] .catalog-bottom-nav { display: none; }
   .sidebar-link svg { flex: none; width: 18px; height: 18px; }
 
   .sidebar-link:hover,
-  body:not([data-view="presentation"]) .sidebar-link[data-action="catalog"] {
+  body[data-view="library"] .sidebar-link[data-action="library"],
+  body[data-view="catalog"] .sidebar-link[data-action="catalog"] {
     background: var(--surface-subtle);
   }
 
-  body:not([data-view="presentation"]) .sidebar-link[data-action="catalog"] {
+  body[data-view="library"] .sidebar-link[data-action="library"],
+  body[data-view="catalog"] .sidebar-link[data-action="catalog"] {
     color: var(--accent);
     font-weight: 600;
   }
 
+  body[data-view="library"] #sidebarCatalogButton,
   body:not([data-view="presentation"]) .sidebar-link[data-action="search-hadith"] { display: none; }
+  .sidebar-kitabs { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .sidebar-section-label { margin: 0 0 6px; padding: 0 12px; color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .sidebar-kitab-list { display: grid; gap: 2px; }
+  .sidebar-kitab-btn { display: grid; gap: 2px; width: 100%; min-height: 44px; padding: 8px 12px; text-align: left; color: var(--fg); background: transparent; border: 0; border-left: 3px solid transparent; border-radius: 8px; font-size: 13.5px; font-weight: 500; }
+  .sidebar-kitab-btn:hover { background: var(--surface-subtle); }
+  .sidebar-kitab-btn.is-active { background: var(--surface-subtle); border-left-color: var(--accent); font-weight: 600; }
+  .sidebar-kitab-sub { color: var(--muted); font-size: 11.5px; font-weight: 400; }
   .sidebar-bottom { display: grid; gap: 16px; margin-top: auto; }
   #app, body[data-view="presentation"] #app { padding-right: 30px; padding-left: 30px; }
 }

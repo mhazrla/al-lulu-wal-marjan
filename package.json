@@ -8,6 +8,7 @@
     "build": "node tools/prepare-static-site.mjs",
     "build:cloudflare": "npm run build",
     "build:data": "node tools/build.mjs",
+    "build:fawaid": "node tools/build-fawaid.mjs",
     "test": "node --test"
   }
 }

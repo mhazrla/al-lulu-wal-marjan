@@ -5,6 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import vm from "node:vm";
 import { alignBilingual, build, cleanText, correctTranslation, parseRows, segmentText } from "../tools/build.mjs";
+import { buildFawaid } from "../tools/build-fawaid.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 
@@ -1083,10 +1084,10 @@ test("styles.css, index.html, dan app.js menerapkan tipografi sans-serif modern 
   const wrangler = JSON.parse(fs.readFileSync(path.join(root, "wrangler.jsonc"), "utf8"));
   const fontFiles = fs.readdirSync(path.join(root, "assets", "fonts")).filter((f) => f.endsWith(".ttf"));
 
-  assert.equal(wrangler.name, "alluluwalmarjan");
+  assert.equal(wrangler.name, "tadzkirah");
   assert.deepEqual(fontFiles, ["noto-naskh-arabic-variable.ttf"]);
-  assert.match(html, /href="styles\.css\?v=32"/u);
-  assert.match(html, /src="app\.js\?v=15"/u);
+  assert.match(html, /href="styles\.css\?v=34"/u);
+  assert.match(html, /src="app\.js\?v=17"/u);
   assert.match(html, /<a class="skip-link" href="#app">/u);
   assert.match(html, /id="hadithCount">1\.906<\/strong>/u);
   assert.equal((html.match(/role="dialog" aria-modal="true"/gu) || []).length, 2);
@@ -1143,5 +1144,136 @@ test("Seluruh 4 preset tema baca memenuhi kontras WCAG AA (>= 4.5:1) pada bg dan
       const ratio = contrast(pairA, pairB);
       assert.ok(ratio >= 4.5, `${preset.name} ${label} contrast ${ratio.toFixed(2)} < 4.5`);
     }
+  }
+});
+
+test("buildFawaid memvalidasi seluruh 29 pasal Bab 1 dan mendaftarkan multi-kitab secara offline", () => {
+  const stats = buildFawaid(root);
+  assert.deepEqual(stats, { chapters: 1, totalPlannedChapters: 14, entries: 29 });
+
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, "data", "content.js"), "utf8"), sandbox);
+  vm.runInNewContext(fs.readFileSync(path.join(root, "data", "fawaid.js"), "utf8"), sandbox);
+  vm.runInNewContext(fs.readFileSync(path.join(root, "data", "library.js"), "utf8"), sandbox);
+
+  const fawaid = sandbox.window.FAWAID_DATA;
+  assert.equal(fawaid.chapters.length, 1);
+  assert.equal(fawaid.chapters[0].id, "01");
+  assert.equal(fawaid.chapters[0].title, "Bab 1: Aqidah dan Tauhid");
+  const pasals = fawaid.chapters[0].entries;
+  assert.equal(pasals.length, 29);
+
+  pasals.forEach((pasal, index) => {
+    assert.equal(pasal.kind, "pasal");
+    assert.equal(pasal.number, index + 1);
+    assert.ok(pasal.title.length >= 4, `Pasal ${pasal.number} title kosong`);
+    assert.ok(pasal.titleArabic.length >= 4, `Pasal ${pasal.number} titleArabic kosong`);
+    assert.ok(pasal.arabic.length >= 100, `Pasal ${pasal.number} arabic terlalu pendek`);
+    assert.ok(pasal.translation.length >= 300, `Pasal ${pasal.number} translation terlalu pendek`);
+    assert.ok(pasal.sourceCitation.includes(`Pasal ${pasal.number}`), `Pasal ${pasal.number} sitasi tidak valid`);
+  });
+
+  // Verifikasi titik kritis hasil pemurnian Bab 1 (bocor catatan kaki, callout box, OCR)
+  assert.doesNotMatch(pasals[3].translation, /ayat-\^y/u);
+  assert.doesNotMatch(pasals[4].translation, /Nibu-wah|ad-Darimi|Bisyr al-Muraysy/u);
+  assert.match(pasals[6].translation, /hanya Engkaulah yang mengetahui pujian yang pantas untuk diri-Mu\./u);
+  assert.match(pasals[9].arabic, /فعنده أمثالها/u);
+  assert.doesNotMatch(pasals[11].translation, /10 lbi\.d\./u);
+  assert.match(pasals[17].translation, /Dialah ﷻ yang mengatur kerajaan-Nya/u);
+  assert.doesNotMatch(pasals[20].translation, /Barangsiapa bertawakal kepada Allah, niscaya Dia akan mencukupinya/u);
+  assert.match(pasals[24].translation, /التَّوْقِيْر/u);
+  assert.doesNotMatch(pasals[24].translation, /Fokuskanlah diri Anda untuk bisa menunaikan segala perintah Allah/u);
+  assert.match(pasals[28].translation, /^7\)\s/mu);
+  assert.match(pasals[28].translation, /^8\)\s/mu);
+  assert.match(pasals[28].translation, /^9\)\s/mu);
+
+  const library = sandbox.window.KITAB_LIBRARY;
+  assert.equal(library.defaultKitabId, "al-lulu");
+  assert.equal(library.kitabs.map((item) => item.id).join(","), "al-lulu,fawaid");
+  assert.equal(library.kitabs[0].data.stats.hadith, 1906);
+  assert.equal(library.kitabs[1].data.stats.entries, 29);
+  assert.equal(library.kitabs[0].publisher, "Beirut Publishing");
+  assert.equal(library.kitabs[1].publisher, "Pustaka Imam Asy-Syafi'i");
+  assert.equal(library.kitabs[1].tahqiq, "Syaikh 'Ali bin Hasan al-Halabi");
+  for (const kitab of library.kitabs) {
+    assert.ok(kitab.author, `${kitab.id} harus memiliki penulis`);
+    assert.ok(kitab.cover && fs.existsSync(path.join(root, kitab.cover)), `Sampul ${kitab.cover} tidak ditemukan`);
+    assert.ok(kitab.coverWidth > 0 && kitab.coverHeight > 0, `Dimensi sampul ${kitab.id} harus terdefinisi`);
+  }
+});
+
+test("buildFawaid menolak em dash atau emoji pada data sumber", () => {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "fawaid-guard-"));
+  try {
+    const fawaidDir = path.join(tempDir, "data", "fawaid");
+    fs.mkdirSync(fawaidDir, { recursive: true });
+    const sample = {
+      kitabId: "fawaid",
+      babNumber: 1,
+      id: "01",
+      title: "Bab 1: Uji",
+      titleArabic: "المبحث الأول",
+      pasals: [{ number: 1, title: "Uji", titleArabic: "فصل", arabic: "نص عربي كافٍ", translation: "Teks dengan em dash \u2014 terlarang." }],
+    };
+    fs.writeFileSync(path.join(fawaidDir, "bab01.json"), JSON.stringify(sample), "utf8");
+    assert.throws(() => buildFawaid(tempDir), /Em dash terlarang/u);
+
+    sample.pasals[0].translation = "Teks dengan emoji 😊 terlarang.";
+    fs.writeFileSync(path.join(fawaidDir, "bab01.json"), JSON.stringify(sample), "utf8");
+    assert.throws(() => buildFawaid(tempDir), /Emoji terlarang/u);
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+});
+
+test("Antarmuka multi-kitab menjaga kompatibilitas file:// dan bebas em dash serta emoji", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  const js = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  const fawaidJson = fs.readFileSync(path.join(root, "data", "fawaid", "bab01.json"), "utf8");
+  const fawaidJs = fs.readFileSync(path.join(root, "data", "fawaid.js"), "utf8");
+  const libraryJs = fs.readFileSync(path.join(root, "data", "library.js"), "utf8");
+
+  assert.match(html, /<script defer src="data\/content\.js"><\/script>\s*<script defer src="data\/fawaid\.js"><\/script>\s*<script defer src="data\/library\.js"><\/script>\s*<script defer src="app\.js\?v=17"><\/script>/u);
+  assert.doesNotMatch(js, /\bfetch\s*\(/u);
+  assert.match(html, /id="libraryView"/u);
+  assert.match(html, /id="libraryBookList"/u);
+  assert.match(html, /id="resumeReadingCard"/u);
+  assert.match(html, /id="topbarSettingsButton"/u);
+  assert.match(html, /id="catalogCover"/u);
+  assert.match(html, /id="catalogMeta"/u);
+  assert.doesNotMatch(html, /catalog-bottom-nav|kitabSwitcher/u);
+  assert.match(css, /body\[data-view="library"\]/u);
+  assert.match(css, /\.chapter-button\s*\{[^}]*grid-template-columns:\s*28px minmax\(0,\s*1fr\);/su);
+  assert.match(css, /calc\(96px \+ env\(safe-area-inset-bottom\)\)/u);
+
+  const emojiRe = /[\u2600-\u27BF]|[\u{1F300}-\u{1FAFF}]/u;
+  for (const [name, content] of [
+    ["index.html", html],
+    ["styles.css", css],
+    ["app.js", js],
+    ["data/fawaid/bab01.json", fawaidJson],
+    ["data/fawaid.js", fawaidJs],
+    ["data/library.js", libraryJs],
+  ]) {
+    assert.equal(content.includes("\u2014"), false, `${name} mengandung em dash`);
+    assert.equal(emojiRe.test(content), false, `${name} mengandung emoji`);
+  }
+});
+
+test("dist hasil npm run build memuat seluruh berkas multi-kitab untuk hosting statis", () => {
+  for (const relPath of [
+    "index.html",
+    "app.js",
+    "styles.css",
+    ".nojekyll",
+    path.join("data", "content.js"),
+    path.join("data", "fawaid.js"),
+    path.join("data", "library.js"),
+    path.join("assets", "fonts", "noto-naskh-arabic-variable.ttf"),
+    path.join("assets", "covers", "al-lulu-wal-marjan.jpg"),
+    path.join("assets", "covers", "fawaidul-fawaid.jpg"),
+  ]) {
+    assert.ok(fs.existsSync(path.join(root, "dist", relPath)), `dist/${relPath} tidak ditemukan`);
   }
 });
