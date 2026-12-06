@@ -29,6 +29,8 @@
   ];
   const storageKey = "al-lulu-presentasi-settings-v2";
   const navigationKey = "al-lulu-presentasi-navigation-v1";
+  const lastReadKey = "tadzkirah-last-read-v1";
+  const bookmarksKey = "tadzkirah-bookmarks-v1";
   const sidebarStorageKey = "al-lulu-sidebar-collapsed-v1";
   let lastDialogTrigger = null;
   const state = {
@@ -38,6 +40,9 @@
       : kitabs[0].id,
     chapterIndex: 0,
     entryIndex: 0,
+    collapsedBabs: new Set(),
+    lastRead: { global: null, byKitab: {} },
+    bookmarks: [],
     transitionToken: 0,
     transitionAnimation: null,
     isTransitioning: false,
@@ -70,8 +75,11 @@
   const elements = {
     library: $("libraryView"), libraryBookList: $("libraryBookList"),
     resumeReadingCard: $("resumeReadingCard"), resumeReadingTitle: $("resumeReadingTitle"), resumeReadingButton: $("resumeReadingButton"),
+    libraryBookmarksCard: $("libraryBookmarksCard"), libraryBookmarksTitle: $("libraryBookmarksTitle"),
+    catalogResumeCard: $("catalogResumeCard"), catalogResumeTitle: $("catalogResumeTitle"), catalogResumeButton: $("catalogResumeButton"),
     catalog: $("catalogView"), presentation: $("presentationView"), chapterList: $("chapterList"),
     sidebarKitabList: $("sidebarKitabList"), sidebarCatalogButton: $("sidebarCatalogButton"),
+    sidebarBookmarkCount: $("sidebarBookmarkCount"),
     sidebarBrandArabic: $("sidebarBrandArabic"), sidebarBrandTitle: $("sidebarBrandTitle"),
     sidebarSearchEntryLabel: $("sidebarSearchEntryLabel"), kitabNotice: $("kitabNotice"),
     catalogCover: $("catalogCover"), catalogArabicTitle: $("catalogArabicTitle"),
@@ -97,6 +105,9 @@
     hadithSearchTitle: $("hadithSearchTitle"), hadithNumberSearchLabel: $("hadithNumberSearchLabel"),
     closeHadithSearchButton: $("closeHadithSearchButton"), hadithNumberSearch: $("hadithNumberSearch"),
     hadithSearchHint: $("hadithSearchHint"), hadithSearchResults: $("hadithSearchResults"),
+    bookmarkToggleButton: $("bookmarkToggleButton"), bookmarkToggleLabel: $("bookmarkToggleLabel"),
+    bookmarksPanel: $("bookmarksPanel"), closeBookmarksButton: $("closeBookmarksButton"),
+    bookmarksList: $("bookmarksList"), bookmarksEmpty: $("bookmarksEmpty"),
   };
 
   function loadSettings() {
@@ -298,20 +309,16 @@
     }
 
     if (elements.resumeReadingCard && elements.resumeReadingTitle) {
-      const saved = loadNavigation();
+      const saved = state.lastRead.global || loadNavigation();
       if (saved) {
-        const kitab = getKitabById(saved.kitabId);
-        const chapter = kitab.data.chapters[saved.chapterIndex];
-        const entry = chapter?.entries?.[saved.entryIndex];
-        const label = entry?.number
-          ? `${kitab.entryNoun} ${entry.number}`
-          : chapter?.title || "";
-        elements.resumeReadingTitle.textContent = label ? `${kitab.title} · ${label}` : kitab.title;
+        const info = formatEntryLocation(saved);
+        elements.resumeReadingTitle.textContent = info.primaryLabel ? `${info.kitab.title} · ${info.primaryLabel}` : info.kitab.title;
         elements.resumeReadingCard.hidden = false;
       } else {
         elements.resumeReadingCard.hidden = true;
       }
     }
+    updateBookmarkUi();
   }
 
   function syncBackButtonLabel() {
@@ -433,6 +440,8 @@
     if (showList) {
       showCatalog();
       renderCatalog(elements.search.value);
+    } else {
+      renderCatalogResumeCard();
     }
   }
 
@@ -457,9 +466,18 @@
           });
         if (!chapterMatches.length) return;
         matchCount += chapterMatches.length;
+        const isCollapsed = !needle && state.collapsedBabs.has(chapter.id);
 
         const headingItem = document.createElement("li");
         headingItem.className = "chapter-group-heading";
+        const toggleButton = document.createElement("button");
+        toggleButton.type = "button";
+        toggleButton.className = "chapter-group-toggle";
+        toggleButton.dataset.babToggle = chapter.id;
+        toggleButton.setAttribute("aria-expanded", String(!isCollapsed));
+
+        const headingMeta = document.createElement("span");
+        headingMeta.className = "chapter-group-meta";
         const headingTitle = document.createElement("span");
         headingTitle.className = "chapter-group-title";
         headingTitle.textContent = `${chapter.title} (${chapterMatches.length} pasal)`;
@@ -468,8 +486,23 @@
         headingArabic.lang = "ar";
         headingArabic.dir = "rtl";
         headingArabic.textContent = chapter.titleArabic || "";
-        headingItem.append(headingTitle, headingArabic);
+        headingMeta.append(headingTitle, headingArabic);
+
+        const chevronWrap = document.createElement("span");
+        chevronWrap.className = "chapter-group-chevron";
+        chevronWrap.setAttribute("aria-hidden", "true");
+        const chevronSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        chevronSvg.setAttribute("viewBox", "0 0 24 24");
+        const chevronPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        chevronPath.setAttribute("d", "M6 9l6 6 6-6");
+        chevronSvg.append(chevronPath);
+        chevronWrap.append(chevronSvg);
+
+        toggleButton.append(headingMeta, chevronWrap);
+        headingItem.append(toggleButton);
         nodes.push(headingItem);
+
+        if (isCollapsed) return;
 
         chapterMatches.forEach(({ entry, entryIndex }) => {
           const item = document.createElement("li");
@@ -492,6 +525,10 @@
           totalEl.textContent = entry.indonesianPages
             ? `Pasal ${entry.number} · hlm. ${entry.indonesianPages}`
             : `Pasal ${entry.number}`;
+          const lastForKitab = state.lastRead.byKitab[kitab.id];
+          const isLast = Boolean(lastForKitab && lastForKitab.chapterIndex === chapterIndex && lastForKitab.entryIndex === entryIndex);
+          const isBookmarked = isEntryBookmarked(kitab.id, chapterIndex, entryIndex);
+          appendCatalogBadges(totalEl, { isLast, isBookmarked });
 
           button.append(numEl, nameEl, totalEl);
           item.append(button);
@@ -521,6 +558,10 @@
       const totalEl = document.createElement("span");
       totalEl.className = "chapter-total";
       totalEl.textContent = `${hadith.toLocaleString("id-ID")} hadis`;
+      const lastForKitab = state.lastRead.byKitab[kitab.id];
+      const isLast = Boolean(lastForKitab && lastForKitab.chapterIndex === originalIndex);
+      const isBookmarked = state.bookmarks.some((b) => b.kitabId === kitab.id && b.chapterIndex === originalIndex);
+      appendCatalogBadges(totalEl, { isLast, isBookmarked });
       button.append(numEl, nameEl, totalEl);
       item.append(button);
       return item;
@@ -528,20 +569,253 @@
     elements.emptySearch.hidden = chapters.length > 0;
   }
 
+  function sanitizePosition(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    if (!kitabs.some((item) => item.id === raw.kitabId)) return null;
+    const kitab = getKitabById(raw.kitabId);
+    const chapterIndex = Number(raw.chapterIndex);
+    const entryIndex = Number(raw.entryIndex);
+    if (!Number.isInteger(chapterIndex) || !Number.isInteger(entryIndex)) return null;
+    const chapter = kitab.data.chapters[chapterIndex];
+    const entry = chapter?.entries?.[entryIndex];
+    if (!entry) return null;
+    return {
+      kitabId: kitab.id,
+      chapterIndex,
+      entryIndex,
+      updatedAt: Number(raw.updatedAt) || Date.now(),
+    };
+  }
+
+  function formatEntryLocation(pos) {
+    const kitab = getKitabById(pos.kitabId);
+    const chapter = kitab.data.chapters[pos.chapterIndex];
+    const entry = chapter?.entries?.[pos.entryIndex];
+    const primaryLabel = entry?.kind === "pasal" && entry.number
+      ? `Bab ${Number(chapter.id) || pos.chapterIndex + 1} · ${kitab.entryNoun} ${entry.number}`
+      : entry?.number
+        ? `${kitab.entryNoun} ${entry.number}`
+        : chapter?.title || "";
+    const detailLabel = entry?.kind === "pasal" && entry.title
+      ? entry.title
+      : chapter?.title || "";
+    return { kitab, chapter, entry, primaryLabel, detailLabel };
+  }
+
+  function entryKey(kitabId, chapterIndex, entryIndex) {
+    return `${kitabId}:${chapterIndex}:${entryIndex}`;
+  }
+
+  function appendCatalogBadges(targetEl, { isLast, isBookmarked }) {
+    if (!isLast && !isBookmarked) return;
+    const wrap = document.createElement("span");
+    wrap.className = "entry-badges";
+    if (isLast) {
+      const badge = document.createElement("span");
+      badge.className = "entry-badge entry-badge-last";
+      badge.textContent = "Terakhir dibaca";
+      wrap.append(badge);
+    }
+    if (isBookmarked) {
+      const badge = document.createElement("span");
+      badge.className = "entry-badge entry-badge-bookmark";
+      badge.textContent = "Ditandai";
+      wrap.append(badge);
+    }
+    targetEl.append(wrap);
+  }
+
   function loadNavigation() {
     try {
       const stored = JSON.parse(localStorage.getItem(navigationKey));
       if (stored?.view !== "presentation") return null;
-      const kitab = getKitabById(stored.kitabId);
-      return {
-        kitabId: kitab.id,
-        chapterIndex: Math.max(0, Math.min(kitab.data.chapters.length - 1, Number(stored.chapterIndex) || 0)),
-        entryIndex: Math.max(0, Number(stored.entryIndex) || 0),
-      };
+      return sanitizePosition(stored);
     } catch { return null; }
   }
 
+  function loadLastRead() {
+    const fallback = loadNavigation();
+    const empty = { global: fallback, byKitab: fallback ? { [fallback.kitabId]: fallback } : {} };
+    try {
+      const raw = JSON.parse(localStorage.getItem(lastReadKey));
+      if (!raw || typeof raw !== "object") return empty;
+      const globalPos = sanitizePosition(raw.global) || fallback;
+      const byKitab = {};
+      if (raw.byKitab && typeof raw.byKitab === "object") {
+        Object.entries(raw.byKitab).forEach(([id, pos]) => {
+          const valid = sanitizePosition({ ...pos, kitabId: id });
+          if (valid) byKitab[id] = valid;
+        });
+      }
+      if (globalPos && !byKitab[globalPos.kitabId]) byKitab[globalPos.kitabId] = globalPos;
+      return { global: globalPos, byKitab };
+    } catch {
+      return empty;
+    }
+  }
+
+  function persistLastRead() {
+    try {
+      localStorage.setItem(lastReadKey, JSON.stringify(state.lastRead));
+    } catch { /* file mode may block storage */ }
+  }
+
+  function loadBookmarks() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(bookmarksKey));
+      if (!Array.isArray(raw)) return [];
+      const seen = new Set();
+      const result = [];
+      for (const item of raw) {
+        const valid = sanitizePosition(item);
+        if (!valid) continue;
+        const key = entryKey(valid.kitabId, valid.chapterIndex, valid.entryIndex);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        result.push({
+          kitabId: valid.kitabId,
+          chapterIndex: valid.chapterIndex,
+          entryIndex: valid.entryIndex,
+          createdAt: Number(item.createdAt) || Date.now(),
+        });
+      }
+      return result;
+    } catch {
+      return [];
+    }
+  }
+
+  function persistBookmarks() {
+    try {
+      localStorage.setItem(bookmarksKey, JSON.stringify(state.bookmarks));
+    } catch { /* file mode may block storage */ }
+  }
+
+  function isEntryBookmarked(kitabId, chapterIndex, entryIndex) {
+    return state.bookmarks.some((b) =>
+      b.kitabId === kitabId && b.chapterIndex === chapterIndex && b.entryIndex === entryIndex);
+  }
+
+  function renderCatalogResumeCard() {
+    if (!elements.catalogResumeCard || !elements.catalogResumeTitle) return;
+    const saved = state.lastRead.byKitab[state.kitabId];
+    if (!saved) {
+      elements.catalogResumeCard.hidden = true;
+      return;
+    }
+    const info = formatEntryLocation(saved);
+    elements.catalogResumeTitle.textContent = info.detailLabel && info.detailLabel !== info.primaryLabel
+      ? `${info.primaryLabel} · ${info.detailLabel}`
+      : info.primaryLabel;
+    elements.catalogResumeCard.hidden = false;
+  }
+
+  function updateBookmarkUi() {
+    const count = state.bookmarks.length;
+    if (elements.sidebarBookmarkCount) {
+      elements.sidebarBookmarkCount.textContent = String(count);
+      elements.sidebarBookmarkCount.hidden = count === 0;
+    }
+    if (elements.libraryBookmarksCard && elements.libraryBookmarksTitle) {
+      elements.libraryBookmarksCard.hidden = count === 0;
+      if (count > 0) {
+        elements.libraryBookmarksTitle.textContent = `${count} bacaan tersimpan`;
+      }
+    }
+    if (elements.bookmarkToggleButton && elements.bookmarkToggleLabel) {
+      const bookmarked = isEntryBookmarked(state.kitabId, state.chapterIndex, state.entryIndex);
+      elements.bookmarkToggleButton.setAttribute("aria-pressed", String(bookmarked));
+      elements.bookmarkToggleButton.setAttribute("aria-label", bookmarked ? "Hapus penanda bacaan ini" : "Tandai bacaan ini");
+      elements.bookmarkToggleLabel.textContent = bookmarked ? "Ditandai" : "Tandai";
+    }
+  }
+
+  function toggleCurrentBookmark() {
+    const idx = state.bookmarks.findIndex((b) =>
+      b.kitabId === state.kitabId && b.chapterIndex === state.chapterIndex && b.entryIndex === state.entryIndex);
+    if (idx >= 0) {
+      state.bookmarks.splice(idx, 1);
+    } else {
+      state.bookmarks.unshift({
+        kitabId: state.kitabId,
+        chapterIndex: state.chapterIndex,
+        entryIndex: state.entryIndex,
+        createdAt: Date.now(),
+      });
+    }
+    persistBookmarks();
+    updateBookmarkUi();
+    if (!elements.bookmarksPanel.hidden) renderBookmarksPanel();
+    if (!elements.catalog.hidden) renderCatalog(elements.search.value);
+  }
+
+  function removeBookmark(index) {
+    if (index < 0 || index >= state.bookmarks.length) return;
+    state.bookmarks.splice(index, 1);
+    persistBookmarks();
+    updateBookmarkUi();
+    renderBookmarksPanel();
+    if (!elements.catalog.hidden) renderCatalog(elements.search.value);
+  }
+
+  function openBookmarkTarget(bookmark) {
+    closeBookmarksPanel();
+    state.kitabId = bookmark.kitabId;
+    syncKitabChrome();
+    renderCatalog(elements.search.value);
+    openChapter(bookmark.chapterIndex, bookmark.entryIndex);
+  }
+
+  function renderBookmarksPanel() {
+    if (!elements.bookmarksList || !elements.bookmarksEmpty) return;
+    if (!state.bookmarks.length) {
+      elements.bookmarksList.replaceChildren();
+      elements.bookmarksEmpty.hidden = false;
+      return;
+    }
+    elements.bookmarksEmpty.hidden = true;
+    elements.bookmarksList.replaceChildren(...state.bookmarks.map((bookmark, index) => {
+      const row = document.createElement("div");
+      row.className = "bookmark-item";
+      row.setAttribute("role", "listitem");
+      const info = formatEntryLocation(bookmark);
+
+      const jumpBtn = document.createElement("button");
+      jumpBtn.type = "button";
+      jumpBtn.className = "bookmark-jump";
+      jumpBtn.dataset.bookmarkIndex = String(index);
+      const strong = document.createElement("strong");
+      strong.textContent = info.primaryLabel ? `${info.kitab.title} · ${info.primaryLabel}` : info.kitab.title;
+      const span = document.createElement("span");
+      span.textContent = info.detailLabel;
+      jumpBtn.append(strong, span);
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "bookmark-remove";
+      removeBtn.dataset.bookmarkRemove = String(index);
+      removeBtn.setAttribute("aria-label", `Hapus penanda ${info.primaryLabel || info.kitab.title}`);
+      removeBtn.textContent = "Hapus";
+
+      row.append(jumpBtn, removeBtn);
+      return row;
+    }));
+  }
+
   function saveNavigation(view = "presentation") {
+    const position = {
+      kitabId: state.kitabId,
+      chapterIndex: state.chapterIndex,
+      entryIndex: state.entryIndex,
+      updatedAt: Date.now(),
+    };
+    if (view === "presentation") {
+      state.lastRead = {
+        global: position,
+        byKitab: { ...state.lastRead.byKitab, [state.kitabId]: position },
+      };
+      persistLastRead();
+    }
     try {
       localStorage.setItem(navigationKey, JSON.stringify({
         view,
@@ -584,6 +858,7 @@
     $("topbarViewTitle").textContent = "Perpustakaan Kitab";
     document.title = "Perpustakaan Kitab · Al-Lu'lu' wal Marjan & Al-Fawaid";
     closeHadithSearch();
+    closeBookmarksPanel();
     closeSettings();
     renderLibrary();
     renderKitabSwitcher();
@@ -603,7 +878,11 @@
     syncBackButtonLabel();
     renderKitabSwitcher();
     closeHadithSearch();
+    closeBookmarksPanel();
     closeSettings();
+    renderCatalogResumeCard();
+    renderCatalog(elements.search.value);
+    updateBookmarkUi();
     window.scrollTo(0, 0);
   }
 
@@ -815,6 +1094,7 @@
     elements.topbarProgressBar.style.transform = scaleValue;
     setNavigationEnabled(!state.isTransitioning);
     saveNavigation();
+    updateBookmarkUi();
   }
 
   function move(direction) {
@@ -850,7 +1130,9 @@
   }
 
   function syncBackdrop() {
-    elements.sheetBackdrop.hidden = elements.settingsPanel.hidden && elements.hadithSearchPanel.hidden;
+    elements.sheetBackdrop.hidden = elements.settingsPanel.hidden
+      && elements.hadithSearchPanel.hidden
+      && elements.bookmarksPanel.hidden;
   }
 
   function restoreDialogFocus(fallback) {
@@ -859,9 +1141,27 @@
     target?.focus?.({ preventScroll: true });
   }
 
+  function openBookmarksPanel() {
+    lastDialogTrigger = document.activeElement;
+    closeHadithSearch();
+    closeSettings();
+    renderBookmarksPanel();
+    elements.bookmarksPanel.hidden = false;
+    syncBackdrop();
+    elements.closeBookmarksButton?.focus({ preventScroll: true });
+  }
+
+  function closeBookmarksPanel({ restoreFocus = false } = {}) {
+    if (!elements.bookmarksPanel) return;
+    elements.bookmarksPanel.hidden = true;
+    syncBackdrop();
+    if (restoreFocus) restoreDialogFocus($("topbarBookmarksButton"));
+  }
+
   function openSettings() {
     lastDialogTrigger = document.activeElement;
     closeHadithSearch();
+    closeBookmarksPanel();
     elements.settingsPanel.hidden = false;
     syncBackdrop();
     $("closeSettingsButton").focus({ preventScroll: true });
@@ -945,6 +1245,7 @@
   function openHadithSearch() {
     if (elements.presentation.hidden) return;
     lastDialogTrigger = document.activeElement;
+    closeBookmarksPanel();
     closeSettings();
     elements.hadithSearchPanel.hidden = false;
     syncBackdrop();
@@ -976,6 +1277,15 @@
   }
 
   elements.chapterList.addEventListener("click", (event) => {
+    const toggle = event.target.closest("[data-bab-toggle]");
+    if (toggle) {
+      const babId = toggle.dataset.babToggle;
+      if (state.collapsedBabs.has(babId)) state.collapsedBabs.delete(babId);
+      else state.collapsedBabs.add(babId);
+      renderCatalog(elements.search.value);
+      elements.chapterList.querySelector(`[data-bab-toggle="${CSS.escape(babId)}"]`)?.focus({ preventScroll: true });
+      return;
+    }
     const button = event.target.closest("[data-chapter]");
     if (button) openChapter(button.dataset.chapter, button.dataset.entry || 0);
   });
@@ -992,12 +1302,31 @@
     selectKitab(switchButton.dataset.kitabSwitch, { showList: true });
   });
   elements.resumeReadingButton?.addEventListener("click", () => {
-    const navigation = loadNavigation();
+    const navigation = state.lastRead.global || loadNavigation();
     if (!navigation) return;
     state.kitabId = navigation.kitabId;
     syncKitabChrome();
     renderCatalog();
     openChapter(navigation.chapterIndex, navigation.entryIndex);
+  });
+  elements.catalogResumeButton?.addEventListener("click", () => {
+    const navigation = state.lastRead.byKitab[state.kitabId];
+    if (!navigation) return;
+    openChapter(navigation.chapterIndex, navigation.entryIndex);
+  });
+  elements.bookmarkToggleButton?.addEventListener("click", toggleCurrentBookmark);
+  elements.closeBookmarksButton?.addEventListener("click", () => closeBookmarksPanel({ restoreFocus: true }));
+  elements.bookmarksList?.addEventListener("click", (event) => {
+    const removeBtn = event.target.closest("[data-bookmark-remove]");
+    if (removeBtn) {
+      removeBookmark(Number(removeBtn.dataset.bookmarkRemove));
+      return;
+    }
+    const jumpBtn = event.target.closest("[data-bookmark-index]");
+    if (jumpBtn) {
+      const item = state.bookmarks[Number(jumpBtn.dataset.bookmarkIndex)];
+      if (item) openBookmarkTarget(item);
+    }
   });
   elements.search.addEventListener("input", () => renderCatalog(elements.search.value));
   function clearCatalogFilter() {
@@ -1009,6 +1338,7 @@
   elements.resetCatalogSearch.addEventListener("click", clearCatalogFilter);
   elements.sheetBackdrop.addEventListener("click", () => {
     if (!elements.hadithSearchPanel.hidden) closeHadithSearch({ restoreFocus: true });
+    if (!elements.bookmarksPanel.hidden) closeBookmarksPanel({ restoreFocus: true });
     if (!elements.settingsPanel.hidden) closeSettings({ restoreFocus: true });
   });
   elements.previous.addEventListener("click", () => move(-1));
@@ -1056,6 +1386,9 @@
       case "search-hadith":
         openHadithSearch();
         break;
+      case "bookmarks":
+        openBookmarksPanel();
+        break;
       case "settings":
         openSettings();
         break;
@@ -1094,15 +1427,21 @@
     }
     if (event.key === "Escape") {
       if (!elements.hadithSearchPanel.hidden) closeHadithSearch({ restoreFocus: true });
+      else if (!elements.bookmarksPanel.hidden) closeBookmarksPanel({ restoreFocus: true });
       else if (!elements.settingsPanel.hidden) closeSettings({ restoreFocus: true });
       else if (state.view === "presentation") showCatalog();
       else if (state.view === "catalog") showLibrary();
       return;
     }
     if (typing || elements.presentation.hidden) return;
+    if (!elements.hadithSearchPanel.hidden || !elements.bookmarksPanel.hidden || !elements.settingsPanel.hidden) return;
     if (["ArrowRight", "PageDown", " "].includes(event.key)) { event.preventDefault(); move(1); }
     if (["ArrowLeft", "PageUp"].includes(event.key)) { event.preventDefault(); move(-1); }
     if (event.key.toLowerCase() === "f") toggleFullscreen();
+    if (!event.ctrlKey && !event.metaKey && !event.altKey && event.key.toLowerCase() === "b") {
+      event.preventDefault();
+      toggleCurrentBookmark();
+    }
   });
 
   let lastScrollY = window.scrollY;
@@ -1117,7 +1456,10 @@
 
   try { setSidebarCollapsed(localStorage.getItem(sidebarStorageKey) === "true", false); }
   catch { setSidebarCollapsed(false, false); }
+  state.lastRead = loadLastRead();
+  state.bookmarks = loadBookmarks();
   applySettings();
+  updateBookmarkUi();
   const initial = new URLSearchParams(location.search);
   if (initial.has("kitab")) {
     state.kitabId = getKitabById(initial.get("kitab")).id;

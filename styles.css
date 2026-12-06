@@ -181,7 +181,8 @@ body[data-view="library"] .topbar-view-title {
 
 body[data-view="library"] #backButton,
 body:not([data-view="presentation"]) .presentation-bar,
-body[data-view="presentation"] .topbar-settings-button {
+body[data-view="presentation"] .topbar-settings-button,
+body[data-view="presentation"] .topbar-bookmarks-button {
   display: none;
 }
 
@@ -340,6 +341,20 @@ body[data-view="presentation"] #app {
 }
 
 .resume-card-action:hover { opacity: .92; }
+
+.resume-card-secondary {
+  margin-top: 10px;
+}
+
+.resume-card-action-secondary {
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--control-border);
+}
+
+#catalogResumeCard {
+  margin-bottom: 14px;
+}
 
 .library-book-list {
   display: grid;
@@ -700,14 +715,69 @@ body[data-view="presentation"] #app {
   font-variant-numeric: tabular-nums;
 }
 
+.entry-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.entry-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.entry-badge-last {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.entry-badge-bookmark {
+  color: var(--fg);
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+}
+
 .chapter-group-heading {
+  padding: 0;
+  background: var(--surface-subtle);
+}
+
+.chapter-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 10px;
+  text-align: left;
+  color: var(--fg);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.chapter-group-toggle:hover,
+.chapter-group-toggle:focus-visible {
+  background: color-mix(in srgb, var(--surface-subtle) 65%, var(--line));
+}
+
+.chapter-group-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 6px 12px;
-  padding: 16px 4px 10px;
-  background: var(--surface-subtle);
+  gap: 4px 12px;
+  flex: 1;
+  min-width: 0;
 }
 
 .chapter-group-title {
@@ -721,6 +791,37 @@ body[data-view="presentation"] #app {
   font-size: 15px;
   font-weight: 500;
   color: var(--muted);
+}
+
+.chapter-group-chevron {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--muted);
+  transition: transform 160ms ease;
+}
+
+.chapter-group-chevron svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chapter-group-toggle[aria-expanded="false"] .chapter-group-chevron {
+  transform: rotate(-90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-group-toggle,
+  .chapter-group-chevron {
+    transition: none;
+  }
 }
 
 .empty-search {
@@ -795,6 +896,47 @@ body[data-view="presentation"] #app {
   font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+.bookmark-toggle-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  color: var(--muted);
+  background: var(--surface-subtle);
+  border: 1px solid var(--control-border);
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.bookmark-toggle-button svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bookmark-toggle-button:hover {
+  color: var(--fg);
+  border-color: var(--accent);
+}
+
+.bookmark-toggle-button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+.bookmark-toggle-button[aria-pressed="true"] svg {
+  fill: currentColor;
 }
 
 .open-book-article { min-width: 0; }
@@ -1025,7 +1167,8 @@ body.nav-hidden .presentation-controls {
 }
 
 .settings-panel,
-.hadith-search-panel {
+.hadith-search-panel,
+.bookmarks-panel {
   position: fixed;
   z-index: 30;
   right: 0;
@@ -1055,7 +1198,8 @@ body.nav-hidden .presentation-controls {
 }
 
 .settings-heading,
-.hadith-search-heading {
+.hadith-search-heading,
+.bookmarks-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1064,7 +1208,8 @@ body.nav-hidden .presentation-controls {
 }
 
 .settings-heading h2,
-.hadith-search-heading h2 {
+.hadith-search-heading h2,
+.bookmarks-heading h2 {
   margin: 0;
   font-size: 18px;
   font-weight: 600;
@@ -1271,6 +1416,86 @@ body.nav-hidden .presentation-controls {
 .hadith-search-result strong { flex: none; font-size: 14.5px; font-weight: 600; }
 .hadith-search-result span { color: var(--muted); font-size: 13px; text-align: right; }
 
+.bookmarks-list {
+  display: grid;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.bookmark-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.bookmark-jump {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 10px 4px;
+  text-align: left;
+  color: var(--fg);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.bookmark-jump:hover strong { color: var(--accent); }
+.bookmark-jump strong { font-size: 14px; font-weight: 600; }
+.bookmark-jump span {
+  color: var(--muted);
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bookmark-remove {
+  flex: none;
+  min-height: 36px;
+  padding: 0 10px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.bookmark-remove:hover {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+
+.bookmarks-empty {
+  margin: 12px 0 4px;
+  padding: 16px 12px;
+  color: var(--muted);
+  background: var(--surface-subtle);
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.sidebar-count {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Tablet & larger */
 @media (min-width: 600px) {
   .chapter-button {
@@ -1405,7 +1630,8 @@ body.nav-hidden .presentation-controls {
   .sheet-handle { display: none; }
 
   .settings-panel,
-  .hadith-search-panel {
+  .hadith-search-panel,
+  .bookmarks-panel {
     top: 68px;
     right: 20px;
     bottom: auto;

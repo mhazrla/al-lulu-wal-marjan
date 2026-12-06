@@ -1086,11 +1086,11 @@ test("styles.css, index.html, dan app.js menerapkan tipografi sans-serif modern 
 
   assert.equal(wrangler.name, "tadzkirah");
   assert.deepEqual(fontFiles, ["noto-naskh-arabic-variable.ttf"]);
-  assert.match(html, /href="styles\.css\?v=34"/u);
-  assert.match(html, /src="app\.js\?v=18"/u);
+  assert.match(html, /href="styles\.css\?v=36"/u);
+  assert.match(html, /src="app\.js\?v=20"/u);
   assert.match(html, /<a class="skip-link" href="#app">/u);
   assert.match(html, /id="hadithCount">1\.906<\/strong>/u);
-  assert.equal((html.match(/role="dialog" aria-modal="true"/gu) || []).length, 2);
+  assert.equal((html.match(/role="dialog" aria-modal="true"/gu) || []).length, 3);
   assert.doesNotMatch(html, /CodePen|❖|passage-divider|reader-bottom-nav|pageTurner|—/u);
   assert.doesNotMatch(css, /page-turner/u);
   assert.doesNotMatch(js, /pageTurner|runPageTurn|schedulePagination/u);
@@ -1209,6 +1209,30 @@ test("buildFawaid memvalidasi seluruh 60 pasal Bab 1 dan Bab 2 dan mendaftarkan 
   assert.doesNotMatch(pasals2[28].translation, /tl6i|Nubalaa/u);
   assert.doesNotMatch(pasals2[29].translation, /Manusia adalah makhluk yang banyak ketidaktahuannya|bct;J\.lte/u);
 
+  // Verifikasi perbaikan proofreading manual Bab 1 dan Bab 2 (Arab & Indonesia)
+  assert.match(pasals[0].arabic, /وهو أن كل شيء لا يطلب/u);
+  assert.match(pasals[4].arabic, /لأحرقت سبحاته/u);
+  assert.match(pasals[4].translation, /meningkat ke ma'rifat dzaat/u);
+  assert.match(pasals[14].arabic, /وأنه يجوز عليه أن يعذب/u);
+  assert.doesNotMatch(pasals[14].arabic, /وأحسوا حصيدا/u);
+  assert.match(pasals[20].translation, /kebahagiaannya\./u);
+  assert.match(pasals[24].arabic, /من سمع المثلات/u);
+  assert.match(pasals2[13].translation, /لَا يُكْذَبُ عِنْدِيْ/u);
+  assert.match(pasals2[14].translation, /1\. Awwab[\s\S]*2\. Hafizh/u);
+  assert.match(pasals2[18].arabic, /لأن الإيمان ينبني على الصبر والشكر/u);
+  assert.match(pasals2[19].arabic, /فإن كل ما دعا إليه/u);
+  assert.match(pasals2[21].translation, /cahaya yang sempurna[\s\S]*pedoman dan kejelasan hidup/u);
+  assert.match(pasals2[22].arabic, /فالإنسان كما وصفه/u);
+  assert.match(pasals2[22].translation, /Beliau رحمه الله menjawab/u);
+  assert.match(pasals2[28].arabic, /مالي مالي/u);
+  assert.match(pasals2[29].arabic, /مما يريدون إلا بموافقة/u);
+  assert.match(pasals2[30].arabic, /عند السماع/u);
+  for (const p of [...pasals, ...pasals2]) {
+    const openCount = (p.arabic.match(/﴿/gu) || []).length;
+    const closeCount = (p.arabic.match(/﴾/gu) || []).length;
+    assert.equal(openCount, closeCount, `Kurung ayat Arab tidak seimbang di pasal ${p.number}`);
+  }
+
   const library = sandbox.window.KITAB_LIBRARY;
   assert.equal(library.defaultKitabId, "al-lulu");
   assert.equal(library.kitabs.map((item) => item.id).join(","), "al-lulu,fawaid");
@@ -1257,12 +1281,23 @@ test("Antarmuka multi-kitab menjaga kompatibilitas file:// dan bebas em dash ser
   const fawaidJs = fs.readFileSync(path.join(root, "data", "fawaid.js"), "utf8");
   const libraryJs = fs.readFileSync(path.join(root, "data", "library.js"), "utf8");
 
-  assert.match(html, /<script defer src="data\/content\.js"><\/script>\s*<script defer src="data\/fawaid\.js"><\/script>\s*<script defer src="data\/library\.js"><\/script>\s*<script defer src="app\.js\?v=18"><\/script>/u);
+  assert.match(html, /<script defer src="data\/content\.js"><\/script>\s*<script defer src="data\/fawaid\.js"><\/script>\s*<script defer src="data\/library\.js"><\/script>\s*<script defer src="app\.js\?v=20"><\/script>/u);
   assert.doesNotMatch(js, /\bfetch\s*\(/u);
   assert.match(html, /id="libraryView"/u);
   assert.match(html, /id="libraryBookList"/u);
   assert.match(html, /id="resumeReadingCard"/u);
+  assert.match(html, /id="libraryBookmarksCard"/u);
+  assert.match(html, /id="catalogResumeCard"/u);
+  assert.match(html, /id="bookmarkToggleButton"/u);
+  assert.match(html, /id="bookmarksPanel"/u);
   assert.match(html, /id="topbarSettingsButton"/u);
+  assert.match(js, /tadzkirah-last-read-v1/u);
+  assert.match(js, /tadzkirah-bookmarks-v1/u);
+  assert.match(js, /collapsedBabs/u);
+  assert.match(js, /data-bab-toggle/u);
+  assert.match(css, /\.chapter-group-toggle/u);
+  assert.match(css, /\.bookmarks-panel/u);
+  assert.match(css, /\.bookmark-toggle-button/u);
   assert.match(html, /id="catalogCover"/u);
   assert.match(html, /id="catalogMeta"/u);
   assert.doesNotMatch(html, /catalog-bottom-nav|kitabSwitcher/u);

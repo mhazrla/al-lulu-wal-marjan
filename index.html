@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Perpustakaan Kitab · Al-Lu'lu' wal Marjan &amp; Al-Fawaid</title>
-  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="stylesheet" href="styles.css?v=36">
   <script defer src="data/content.js"></script>
   <script defer src="data/fawaid.js"></script>
   <script defer src="data/library.js"></script>
-  <script defer src="app.js?v=18"></script>
+  <script defer src="app.js?v=20"></script>
 </head>
 <body data-view="library">
   <a class="skip-link" href="#app">Langsung ke bacaan</a>
@@ -36,6 +36,11 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.2 4.2"/></svg>
           <span id="sidebarSearchEntryLabel">Cari hadis</span>
         </button>
+        <button id="sidebarBookmarksButton" class="sidebar-link" type="button" data-action="bookmarks">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a1 1 0 0 1 1 1v14.8l-6.5-4.3-6.5 4.3V5.5a1 1 0 0 1 1-1Z"/></svg>
+          <span>Penanda buku</span>
+          <span id="sidebarBookmarkCount" class="sidebar-count" hidden>0</span>
+        </button>
       </nav>
       <div class="sidebar-bottom">
         <button class="sidebar-link" type="button" data-action="settings">
@@ -54,6 +59,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7M9 12h11"/></svg>
         </button>
         <h1 id="topbarViewTitle" class="topbar-view-title">Perpustakaan Kitab</h1>
+        <button id="topbarBookmarksButton" class="icon-button topbar-bookmarks-button" type="button" data-action="bookmarks" aria-label="Buka daftar penanda buku" title="Penanda buku">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a1 1 0 0 1 1 1v14.8l-6.5-4.3-6.5 4.3V5.5a1 1 0 0 1 1-1Z"/></svg>
+        </button>
         <button id="topbarSettingsButton" class="icon-button topbar-settings-button" type="button" data-action="settings" aria-label="Atur tampilan" title="Atur tampilan">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M14 5v4M4 17h4m4 0h8M8 15v4M4 12h16"/></svg>
         </button>
@@ -63,6 +71,9 @@
             <button id="fontUpButton" class="icon-button type-control" type="button" aria-label="Perbesar font">A+</button>
             <button id="hadithSearchButton" class="icon-button" type="button" aria-label="Cari atau lompat ke nomor hadis" title="Cari hadis (Ctrl+K)">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+            </button>
+            <button id="bookmarksButton" class="icon-button" type="button" data-action="bookmarks" aria-label="Buka daftar penanda buku" title="Penanda buku">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a1 1 0 0 1 1 1v14.8l-6.5-4.3-6.5 4.3V5.5a1 1 0 0 1 1-1Z"/></svg>
             </button>
             <button id="settingsButton" class="icon-button" type="button" aria-label="Atur tampilan" title="Atur tampilan">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M14 5v4M4 17h4m4 0h8M8 15v4M4 12h16"/></svg>
@@ -89,6 +100,14 @@
               <strong id="resumeReadingTitle"></strong>
             </div>
             <button id="resumeReadingButton" class="resume-card-action" type="button">Lanjutkan</button>
+          </div>
+
+          <div id="libraryBookmarksCard" class="resume-card resume-card-secondary" hidden>
+            <div class="resume-card-info">
+              <span class="resume-card-label">Penanda tersimpan</span>
+              <strong id="libraryBookmarksTitle"></strong>
+            </div>
+            <button id="libraryBookmarksButton" class="resume-card-action resume-card-action-secondary" type="button" data-action="bookmarks">Lihat</button>
           </div>
 
           <ol id="libraryBookList" class="library-book-list" aria-label="Daftar kitab tersedia"></ol>
@@ -126,6 +145,13 @@
             </div>
             <button id="catalogSettingsButton" class="text-button" type="button">Tampilan</button>
           </div>
+          <div id="catalogResumeCard" class="resume-card" hidden>
+            <div class="resume-card-info">
+              <span class="resume-card-label">Terakhir dibaca di kitab ini</span>
+              <strong id="catalogResumeTitle"></strong>
+            </div>
+            <button id="catalogResumeButton" class="resume-card-action" type="button">Lanjutkan</button>
+          </div>
           <div id="kitabNotice" class="kitab-notice" hidden></div>
           <ol id="chapterList" class="chapter-list" aria-live="polite"></ol>
           <div id="emptySearch" class="empty-search" hidden>
@@ -147,6 +173,10 @@
             <section id="bookSpread" class="open-book">
               <header class="open-book-header">
                 <span id="entryLabel"></span>
+                <button id="bookmarkToggleButton" class="bookmark-toggle-button" type="button" aria-pressed="false" aria-label="Tandai bacaan ini" title="Tandai bacaan (B)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11a1 1 0 0 1 1 1v14.8l-6.5-4.3-6.5 4.3V5.5a1 1 0 0 1 1-1Z"/></svg>
+                  <span id="bookmarkToggleLabel">Tandai</span>
+                </button>
               </header>
 
               <article id="hadithSlide" class="open-book-article">
@@ -219,6 +249,19 @@
     <input id="hadithNumberSearch" type="search" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Contoh: 299">
     <p id="hadithSearchHint" class="hadith-search-hint">Ketik nomor hadis (1 sampai 1906) untuk melihat hasil.</p>
     <div id="hadithSearchResults" class="hadith-search-results" role="list" aria-live="polite"></div>
+  </aside>
+
+  <aside id="bookmarksPanel" class="bookmarks-panel" role="dialog" aria-modal="true" aria-labelledby="bookmarksTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="bookmarks-heading">
+      <h2 id="bookmarksTitle">Penanda Buku</h2>
+      <button id="closeBookmarksButton" class="icon-button" type="button" aria-label="Tutup penanda buku">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p id="bookmarksHint" class="hadith-search-hint">Tandai hadis atau pasal penting saat membaca agar mudah dibuka lagi.</p>
+    <div id="bookmarksList" class="bookmarks-list" role="list" aria-live="polite"></div>
+    <p id="bookmarksEmpty" class="bookmarks-empty" hidden>Belum ada penanda tersimpan. Tekan tombol Tandai atau huruf B saat membaca untuk menyimpan bacaan.</p>
   </aside>
 
   <aside id="settingsPanel" class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
