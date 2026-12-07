@@ -6,6 +6,7 @@ import test from "node:test";
 import vm from "node:vm";
 import { alignBilingual, build, cleanText, correctTranslation, parseRows, segmentText } from "../tools/build.mjs";
 import { buildFawaid } from "../tools/build-fawaid.mjs";
+import { buildTauhid } from "../tools/build-tauhid.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 
@@ -1087,7 +1088,7 @@ test("styles.css, index.html, dan app.js menerapkan tipografi sans-serif modern 
   assert.equal(wrangler.name, "tadzkirah");
   assert.deepEqual(fontFiles, ["noto-naskh-arabic-variable.ttf"]);
   assert.match(html, /href="styles\.css\?v=36"/u);
-  assert.match(html, /src="app\.js\?v=20"/u);
+  assert.match(html, /src="app\.js\?v=23"/u);
   assert.match(html, /<a class="skip-link" href="#app">/u);
   assert.match(html, /id="hadithCount">1\.906<\/strong>/u);
   assert.equal((html.match(/role="dialog" aria-modal="true"/gu) || []).length, 3);
@@ -1154,6 +1155,8 @@ test("buildFawaid memvalidasi seluruh 66 pasal Bab 1 sampai Bab 3 dan mendaftark
   const sandbox = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(root, "data", "content.js"), "utf8"), sandbox);
   vm.runInNewContext(fs.readFileSync(path.join(root, "data", "fawaid.js"), "utf8"), sandbox);
+  buildTauhid(root);
+  vm.runInNewContext(fs.readFileSync(path.join(root, "data", "tauhid.js"), "utf8"), sandbox);
   vm.runInNewContext(fs.readFileSync(path.join(root, "data", "library.js"), "utf8"), sandbox);
 
   const fawaid = sandbox.window.FAWAID_DATA;
@@ -1261,16 +1264,130 @@ test("buildFawaid memvalidasi seluruh 66 pasal Bab 1 sampai Bab 3 dan mendaftark
 
   const library = sandbox.window.KITAB_LIBRARY;
   assert.equal(library.defaultKitabId, "al-lulu");
-  assert.equal(library.kitabs.map((item) => item.id).join(","), "al-lulu,fawaid");
+  assert.equal(library.kitabs.map((item) => item.id).join(","), "al-lulu,fawaid,tauhid");
   assert.equal(library.kitabs[0].data.stats.hadith, 1906);
   assert.equal(library.kitabs[1].data.stats.entries, 66);
+  assert.equal(library.kitabs[2].data.stats.chapters, 67);
+  assert.equal(library.kitabs[2].data.stats.totalPlannedChapters, 67);
+  assert.equal(library.kitabs[2].statusText, "Lengkap · 67 bab");
   assert.equal(library.kitabs[0].publisher, "Beirut Publishing");
   assert.equal(library.kitabs[1].publisher, "Pustaka Imam Asy-Syafi'i");
   assert.equal(library.kitabs[1].tahqiq, "Syaikh 'Ali bin Hasan al-Halabi");
+  assert.equal(library.kitabs[2].author, "Syaikh Muhammad bin 'Abdul Wahhab");
+  assert.equal(library.kitabs[2].tahqiq, "Dr. Daghsy bin Syabib al-'Ajmi");
   for (const kitab of library.kitabs) {
     assert.ok(kitab.author, `${kitab.id} harus memiliki penulis`);
     assert.ok(kitab.cover && fs.existsSync(path.join(root, kitab.cover)), `Sampul ${kitab.cover} tidak ditemukan`);
     assert.ok(kitab.coverWidth > 0 && kitab.coverHeight > 0, `Dimensi sampul ${kitab.id} harus terdefinisi`);
+  }
+});
+
+test("buildTauhid memvalidasi seluruh 67 bab lengkap Arab tahqiq dan terjemahan", () => {
+  const stats = buildTauhid(root);
+  assert.deepEqual(stats, { chapters: 67, totalPlannedChapters: 67, entries: 67 });
+
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, "data", "tauhid.js"), "utf8"), sandbox);
+  const tauhid = sandbox.window.TAUHID_DATA;
+  assert.equal(tauhid.chapters.length, 67);
+
+  tauhid.chapters.forEach((chapter, index) => {
+    const babNum = index + 1;
+    assert.equal(chapter.id, String(babNum).padStart(2, "0"));
+    assert.equal(chapter.entries.length, 1);
+    const entry = chapter.entries[0];
+    assert.equal(entry.kind, "bab");
+    assert.equal(entry.number, babNum);
+    assert.ok(entry.title.length >= 8, `Tauhid Bab ${babNum} title terlalu pendek`);
+    assert.ok(entry.titleArabic.length >= 10, `Tauhid Bab ${babNum} titleArabic terlalu pendek`);
+    assert.doesNotMatch(entry.arabic, /[A-Za-z0-9;*]/u, `Tauhid Bab ${babNum} arabic mengandung ASCII/simbol terlarang`);
+    assert.doesNotMatch(entry.titleArabic, /[A-Za-z0-9;*]/u, `Tauhid Bab ${babNum} titleArabic mengandung ASCII/simbol terlarang`);
+    for (const [fld, txt] of [["arabic", entry.arabic], ["titleArabic", entry.titleArabic]]) {
+      const openCount = (txt.match(/﴿/gu) || []).length;
+      const closeCount = (txt.match(/﴾/gu) || []).length;
+      assert.equal(openCount, closeCount, `Kurung ayat Arab tidak seimbang di Kitab Tauhid Bab ${babNum} (${fld})`);
+      const openGuil = (txt.match(/«/gu) || []).length;
+      const closeGuil = (txt.match(/»/gu) || []).length;
+      assert.equal(openGuil, closeGuil, `Tanda kutip Arab tidak seimbang di Kitab Tauhid Bab ${babNum} (${fld})`);
+    }
+    assert.doesNotMatch(
+      entry.translation,
+      /\b(?:Ai-|khawashso|Sufyans\?|berilmu\.cs|JE|ST|EE|rlwayat|Diseoutkan|terSenyumlah|samnudra|sanudra|tiduak|karmu|galam|Wmar|suapa|bahuwa|At-Trmidzi|melctar|berkatu|meraka|Rcmawi|dikuasakn|merempas|berbuct|manfaut|ruemohon|Sesungguhrya|kebohcngan|uahai|meuahyukan|memilili|dizinkan|lIkhlas|lIkhlash|olehAllah|Radhiyallah|Rasuluilah|Shallaliahu|Diwayatkan|Diriwayaikan|At-Thaiaq|Jjika|segaia|berinan|Hiadits|teriarang|dinginkannya|Rasullullah|sesunguhnya|skuf|hukumnnya|melakaukan|kehendaknu|nereka|pangilan|Ormong|termpatnya|uyat|oloi|selaluberolok|Malikat|menjikkan|pertarma|keadaaan|perjalunan|kekayan|inentaatiku|Al-A'masyl|berasai|keselamatam|Aiasannya|bemyawa|utuk|Allai|kaubu|beriaku|Kkita|mengangkathu|iainnya)\b/u,
+      `Tauhid Bab ${babNum} masih mengandung salah ketik OCR`,
+    );
+    assert.ok(entry.arabic.length >= 200, `Tauhid Bab ${babNum} arabic terlalu pendek`);
+    assert.ok(entry.translation.length >= 400, `Tauhid Bab ${babNum} translation terlalu pendek`);
+    assert.ok(entry.arabicPages, `Tauhid Bab ${babNum} arabicPages kosong`);
+    assert.ok(entry.indonesianPages, `Tauhid Bab ${babNum} indonesianPages kosong`);
+    assert.equal(entry.sourceCitation, `Kitab Tauhid · Bab ${babNum}`);
+  });
+
+  // Spot checks across awal, tengah, dan bab akhir (Bab 1-67)
+  assert.match(tauhid.chapters[0].entries[0].arabic, /وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ/u);
+  assert.match(tauhid.chapters[1].entries[0].arabic, /الَّذِينَ آمَنُوا وَلَمْ يَلْبِسُوا/u);
+  assert.match(tauhid.chapters[2].entries[0].translation, /'Ukasyah bin Mihshan/u);
+  assert.match(tauhid.chapters[3].entries[0].arabic, /الشِّرْكُ الأَصْغَرُ/u);
+  assert.match(tauhid.chapters[4].entries[0].arabic, /لَأُعْطِيَنَّ الرَّايَةَ غَدًا/u);
+  assert.match(tauhid.chapters[5].entries[0].translation, /pengingkaran kepada segala sembahan selain Allah/u);
+  assert.match(tauhid.chapters[6].entries[0].arabic, /حَلْقَةٌ مِنْ صُفْرٍ/u);
+  assert.match(tauhid.chapters[19].entries[0].translation, /^Diriwayatkan dalam Shahih/u);
+  assert.match(tauhid.chapters[22].entries[0].translation, /mengaku sebagai nabi, seperti Al-Mukhtar/u);
+  assert.match(tauhid.chapters[25].entries[0].arabic, /الثالثة: ذكر من تكهن له/u);
+  assert.match(tauhid.chapters[25].entries[0].translation, /huruf-huruf "أبا جاد"/u);
+  assert.match(tauhid.chapters[32].entries[0].arabic, /السابعة: أنها قول إبراهيم ومحمد/u);
+  assert.match(tauhid.chapters[37].entries[0].translation, /menyalahi perintah-Nya takut akan ditimpa fitnah atau ditimpa siksa yang pedih/u);
+  assert.match(tauhid.chapters[38].entries[0].translation, /Janganlah kamu berbuat kerusakan di muka bumi/u);
+  assert.match(tauhid.chapters[43].entries[0].arabic, /يا أكرم الخلق ما لي من ألوذ به/u);
+  assert.match(tauhid.chapters[48].entries[0].translation, /"Sesungguhnya, ada tiga orang dari Bani Israil/u);
+  assert.match(tauhid.chapters[50].entries[0].translation, /"Hanya milik Allah-lah Al-Asma' Al-Husna \(Nama-Nama yang Maha Indah\)\./u);
+  assert.match(tauhid.chapters[59].entries[0].translation, /apa yang terjadi sampai hari Kiamat\."/u);
+  assert.match(tauhid.chapters[66].entries[0].arabic, /كثف كل سماء خمس مئة سنة/u);
+  assert.match(tauhid.chapters[66].entries[0].translation, /\(Hadits riwayat Abu Dawud dan Ahli Hadits lainnya\)\./u);
+  assert.match(tauhid.chapters[66].entries[0].translation, /Samudra yang berada di atas seluruh langit itu/u);
+  assert.equal(tauhid.chapters[66].arabicPages, "335-342");
+  assert.equal(tauhid.chapters[66].indonesianPages, "270-277");
+});
+
+test("buildTauhid menolak em dash, emoji, ASCII Arab, atau kurung ayat tak seimbang", () => {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "tauhid-guard-"));
+  try {
+    const tauhidDir = path.join(tempDir, "data", "tauhid");
+    fs.mkdirSync(tauhidDir, { recursive: true });
+    const makeSample = (overrides = {}) => ({
+      kitabId: "tauhid",
+      title: "Kitab Tauhid",
+      titleArabic: "كتاب التوحيد",
+      babs: [{
+        number: 1,
+        title: "Bab Uji Tauhid",
+        titleArabic: "بَابُ التَّوْحِيدِ",
+        arabic: "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+        translation: "Terjemahan uji coba bab tauhid.",
+        arabicPages: "111",
+        indonesianPages: "15",
+        ...overrides,
+      }],
+    });
+
+    fs.writeFileSync(path.join(tauhidDir, "bab01.json"), JSON.stringify(makeSample({ translation: "Ada em dash \u2014 terlarang." })), "utf8");
+    assert.throws(() => buildTauhid(tempDir), /Em dash terlarang/u);
+
+    fs.writeFileSync(path.join(tauhidDir, "bab01.json"), JSON.stringify(makeSample({ translation: "Ada emoji 😊 terlarang." })), "utf8");
+    assert.throws(() => buildTauhid(tempDir), /Emoji terlarang/u);
+
+    fs.writeFileSync(path.join(tauhidDir, "bab01.json"), JSON.stringify(makeSample({ arabic: "بِسْمِ اللَّهِ 123" })), "utf8");
+    assert.throws(() => buildTauhid(tempDir), /karakter Latin\/ASCII/u);
+
+    fs.writeFileSync(path.join(tauhidDir, "bab01.json"), JSON.stringify(makeSample({ arabic: "﴿ وَمَا خَلَقْتُ الْجِنَّ" })), "utf8");
+    assert.throws(() => buildTauhid(tempDir), /Kurung ayat Arab tidak seimbang/u);
+
+    fs.writeFileSync(path.join(tauhidDir, "bab01.json"), JSON.stringify(makeSample({ arabic: "قَالَ: «لَا إِلَهَ إِلَّا اللَّهُ" })), "utf8");
+    assert.throws(() => buildTauhid(tempDir), /Tanda kutip Arab tidak seimbang/u);
+
+    fs.writeFileSync(path.join(tauhidDir, "bab01.json"), JSON.stringify(makeSample({ arabic: "بِسْمِ اللَّهِ ; الرَّحْمَنِ" })), "utf8");
+    assert.throws(() => buildTauhid(tempDir), /karakter Latin\/ASCII/u);
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
   }
 });
 
@@ -1306,9 +1423,14 @@ test("Antarmuka multi-kitab menjaga kompatibilitas file:// dan bebas em dash ser
   const fawaidBab2Json = fs.readFileSync(path.join(root, "data", "fawaid", "bab02.json"), "utf8");
   const fawaidBab3Json = fs.readFileSync(path.join(root, "data", "fawaid", "bab03.json"), "utf8");
   const fawaidJs = fs.readFileSync(path.join(root, "data", "fawaid.js"), "utf8");
+  const tauhidFiles = fs.readdirSync(path.join(root, "data", "tauhid"))
+    .filter((name) => /^bab[\d-]+\.json$/u.test(name))
+    .sort()
+    .map((name) => [`data/tauhid/${name}`, fs.readFileSync(path.join(root, "data", "tauhid", name), "utf8")]);
+  const tauhidJs = fs.readFileSync(path.join(root, "data", "tauhid.js"), "utf8");
   const libraryJs = fs.readFileSync(path.join(root, "data", "library.js"), "utf8");
 
-  assert.match(html, /<script defer src="data\/content\.js"><\/script>\s*<script defer src="data\/fawaid\.js"><\/script>\s*<script defer src="data\/library\.js"><\/script>\s*<script defer src="app\.js\?v=20"><\/script>/u);
+  assert.match(html, /<script defer src="data\/content\.js"><\/script>\s*<script defer src="data\/fawaid\.js"><\/script>\s*<script defer src="data\/tauhid\.js"><\/script>\s*<script defer src="data\/library\.js"><\/script>\s*<script defer src="app\.js\?v=23"><\/script>/u);
   assert.doesNotMatch(js, /\bfetch\s*\(/u);
   assert.match(html, /id="libraryView"/u);
   assert.match(html, /id="libraryBookList"/u);
@@ -1341,6 +1463,8 @@ test("Antarmuka multi-kitab menjaga kompatibilitas file:// dan bebas em dash ser
     ["data/fawaid/bab02.json", fawaidBab2Json],
     ["data/fawaid/bab03.json", fawaidBab3Json],
     ["data/fawaid.js", fawaidJs],
+    ...tauhidFiles,
+    ["data/tauhid.js", tauhidJs],
     ["data/library.js", libraryJs],
   ]) {
     assert.equal(content.includes("\u2014"), false, `${name} mengandung em dash`);
@@ -1356,10 +1480,12 @@ test("dist hasil npm run build memuat seluruh berkas multi-kitab untuk hosting s
     ".nojekyll",
     path.join("data", "content.js"),
     path.join("data", "fawaid.js"),
+    path.join("data", "tauhid.js"),
     path.join("data", "library.js"),
     path.join("assets", "fonts", "noto-naskh-arabic-variable.ttf"),
     path.join("assets", "covers", "al-lulu-wal-marjan.jpg"),
     path.join("assets", "covers", "fawaidul-fawaid.jpg"),
+    path.join("assets", "covers", "kitab-tauhid.jpg"),
   ]) {
     assert.ok(fs.existsSync(path.join(root, "dist", relPath)), `dist/${relPath} tidak ditemukan`);
   }

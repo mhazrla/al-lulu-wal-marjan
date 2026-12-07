@@ -53,7 +53,64 @@
   const appShell = document.querySelector(".app-shell");
   const sidebarToggle = $("sidebarToggleButton");
   function isReadableEntry(entry) {
-    return entry?.kind === "hadith" || entry?.kind === "pasal";
+    return entry?.kind === "hadith" || entry?.kind === "pasal" || entry?.kind === "bab";
+  }
+  const KITAB_UI_CONFIG = {
+    fawaid: {
+      cta: "Buka daftar bab",
+      backLabel: "Kembali ke daftar pasal",
+      catalogBtn: "Daftar bab & pasal",
+      searchLabel: "Cari pasal",
+      jumpPlaceholder: "Contoh: 15",
+      searchPlaceholder: "Cari judul atau nomor pasal...",
+      emptySearch: "Tidak ada pasal yang cocok dengan kata kunci tersebut.",
+    },
+    tauhid: {
+      cta: "Buka daftar bab",
+      backLabel: "Kembali ke daftar bab",
+      catalogBtn: "Daftar bab",
+      searchLabel: "Cari bab",
+      jumpPlaceholder: "Contoh: 3",
+      searchPlaceholder: "Cari judul atau nomor bab...",
+      emptySearch: "Tidak ada bab yang cocok dengan kata kunci tersebut.",
+    },
+    default: {
+      cta: "Buka daftar kitab",
+      backLabel: "Kembali ke daftar kitab",
+      catalogBtn: "Daftar kitab",
+      searchLabel: "Cari kitab",
+      jumpPlaceholder: "Contoh: 299",
+      searchPlaceholder: "Cari judul kitab...",
+      emptySearch: "Tidak ada kitab yang cocok dengan kata kunci tersebut.",
+    },
+  };
+  function getKitabUi(kitab) {
+    return KITAB_UI_CONFIG[kitab?.id] || KITAB_UI_CONFIG.default;
+  }
+  function formatKitabStats(kitab) {
+    const stats = kitab?.data?.stats || {};
+    if (kitab?.id === "fawaid") {
+      return `${stats.chapters || 1} bab · ${(stats.entries || 0).toLocaleString("id-ID")} pasal`;
+    }
+    if (kitab?.id === "tauhid") {
+      const planned = stats.totalPlannedChapters || 67;
+      const count = stats.chapters || 0;
+      return count >= planned ? `${count} bab` : `Bab 1-${count} · ${planned} bab`;
+    }
+    return `${stats.chapters} kitab · ${(stats.hadith || 0).toLocaleString("id-ID")} hadis`;
+  }
+  function formatKitabStatus(kitab) {
+    const stats = kitab?.data?.stats || {};
+    if (kitab?.id === "fawaid") {
+      return `Bertahap · Bab ${stats.chapters} dari ${stats.totalPlannedChapters}`;
+    }
+    if (kitab?.id === "tauhid") {
+      const planned = stats.totalPlannedChapters || 67;
+      return stats.chapters >= planned
+        ? "Koleksi Lengkap"
+        : `Bertahap · Bab 1-${stats.chapters} dari ${planned}`;
+    }
+    return "Koleksi Lengkap";
   }
   function getKitabById(kitabId) {
     return kitabs.find((item) => item.id === kitabId) || kitabs[0];
@@ -203,10 +260,7 @@
         titleEl.textContent = kitab.title;
         const subEl = document.createElement("span");
         subEl.className = "sidebar-kitab-sub";
-        const fStats = kitab.data?.stats;
-        subEl.textContent = kitab.id === "fawaid"
-          ? `${fStats?.chapters || 1} bab · ${(fStats?.entries || 0).toLocaleString("id-ID")} pasal`
-          : `${fStats.chapters} kitab · ${fStats.hadith.toLocaleString("id-ID")} hadis`;
+        subEl.textContent = formatKitabStats(kitab);
         button.append(titleEl, subEl);
         return button;
       }));
@@ -260,9 +314,7 @@
         top.className = "library-book-top";
         const statusEl = document.createElement("span");
         statusEl.className = "library-book-status";
-        statusEl.textContent = kitab.id === "fawaid"
-          ? `Bertahap · Bab ${kitab.data.stats.chapters} dari ${kitab.data.stats.totalPlannedChapters}`
-          : "Koleksi Lengkap";
+        statusEl.textContent = formatKitabStatus(kitab);
         const arabicEl = document.createElement("span");
         arabicEl.className = "library-book-arabic";
         arabicEl.lang = "ar";
@@ -292,14 +344,10 @@
         footer.className = "library-book-footer";
         const statsEl = document.createElement("span");
         statsEl.className = "library-book-stats";
-        if (kitab.id === "fawaid") {
-          statsEl.textContent = `${kitab.data.stats.chapters} bab · ${kitab.data.stats.entries} pasal`;
-        } else {
-          statsEl.textContent = `${kitab.data.stats.chapters} kitab · ${kitab.data.stats.hadith.toLocaleString("id-ID")} hadis`;
-        }
+        statsEl.textContent = formatKitabStats(kitab);
         const ctaEl = document.createElement("span");
         ctaEl.className = "library-book-cta";
-        ctaEl.textContent = kitab.id === "fawaid" ? "Buka daftar bab" : "Buka daftar kitab";
+        ctaEl.textContent = getKitabUi(kitab).cta;
         footer.append(statsEl, ctaEl);
 
         button.append(body, footer);
@@ -323,12 +371,9 @@
 
   function syncBackButtonLabel() {
     if (!elements.backButton) return;
-    const kitab = currentKitab();
     const backLabel = state.view === "catalog"
       ? "Kembali ke pilih kitab"
-      : kitab.id === "fawaid"
-        ? "Kembali ke daftar pasal"
-        : "Kembali ke daftar kitab";
+      : getKitabUi(currentKitab()).backLabel;
     elements.backButton.setAttribute("aria-label", backLabel);
     elements.backButton.title = `${backLabel} (Esc)`;
   }
@@ -336,10 +381,11 @@
   function syncKitabChrome() {
     const kitab = currentKitab();
     const kitabData = kitab.data;
+    const ui = getKitabUi(kitab);
     if (elements.sidebarSearchEntryLabel) elements.sidebarSearchEntryLabel.textContent = `Cari ${kitab.entryPlural}`;
     if (elements.sidebarCatalogButton) {
       const textSpan = elements.sidebarCatalogButton.querySelector("span");
-      if (textSpan) textSpan.textContent = kitab.id === "fawaid" ? "Daftar bab & pasal" : "Daftar kitab";
+      if (textSpan) textSpan.textContent = ui.catalogBtn;
     }
     if (elements.catalogCover) {
       if (kitab.cover) {
@@ -363,11 +409,11 @@
       elements.catalogMeta.hidden = metaParts.length === 0;
     }
     if (elements.catalogArabicTitle) elements.catalogArabicTitle.textContent = kitab.titleArabic;
-    if (elements.chapterSearchLabel) elements.chapterSearchLabel.textContent = kitab.id === "fawaid" ? "Cari pasal" : "Cari kitab";
+    if (elements.chapterSearchLabel) elements.chapterSearchLabel.textContent = ui.searchLabel;
     if (elements.hadithSearchTitle) elements.hadithSearchTitle.textContent = `Lompat ke ${kitab.entryNoun}`;
     if (elements.hadithNumberSearchLabel) elements.hadithNumberSearchLabel.textContent = `Nomor ${kitab.entryPlural}`;
     if (elements.hadithNumberSearch) {
-      elements.hadithNumberSearch.placeholder = kitab.id === "fawaid" ? "Contoh: 15" : "Contoh: 299";
+      elements.hadithNumberSearch.placeholder = ui.jumpPlaceholder;
     }
     if (elements.hadithSearchButton) {
       elements.hadithSearchButton.setAttribute("aria-label", `Cari atau lompat ke nomor ${kitab.entryPlural}`);
@@ -391,6 +437,26 @@
           entriesStrong,
           document.createTextNode(" pasal"),
         );
+      } else if (kitab.id === "tauhid") {
+        const stats = kitabData.stats || { chapters: 67, totalPlannedChapters: 67, entries: 67 };
+        const isComplete = stats.chapters >= stats.totalPlannedChapters;
+        chaptersStrong.textContent = stats.chapters.toLocaleString("id-ID");
+        entriesStrong.textContent = stats.totalPlannedChapters.toLocaleString("id-ID");
+        if (isComplete) {
+          elements.catalogSubtitle.replaceChildren(
+            document.createTextNode(`${kitab.author} · `),
+            chaptersStrong,
+            document.createTextNode(" bab lengkap"),
+          );
+        } else {
+          elements.catalogSubtitle.replaceChildren(
+            document.createTextNode(`${kitab.author} · Tersedia `),
+            chaptersStrong,
+            document.createTextNode(" dari "),
+            entriesStrong,
+            document.createTextNode(" bab"),
+          );
+        }
       } else {
         const stats = kitabData.stats;
         chaptersStrong.textContent = stats.chapters.toLocaleString("id-ID");
@@ -412,17 +478,24 @@
         const stats = kitabData.stats || { chapters: 1, totalPlannedChapters: 14, entries: 29 };
         elements.kitabNotice.hidden = false;
         elements.kitabNotice.textContent = `Tersedia Bab 1 sampai ${stats.chapters} (${stats.entries.toLocaleString("id-ID")} pasal lengkap teks Arab dan terjemahan). Bab ${stats.chapters + 1} sampai ${stats.totalPlannedChapters} akan ditambahkan secara bertahap.`;
+      } else if (kitab.id === "tauhid") {
+        const stats = kitabData.stats || { chapters: 67, totalPlannedChapters: 67 };
+        if (stats.chapters >= stats.totalPlannedChapters) {
+          elements.kitabNotice.hidden = true;
+          elements.kitabNotice.textContent = "";
+        } else {
+          elements.kitabNotice.hidden = false;
+          elements.kitabNotice.textContent = `Tersedia Bab 1 sampai ${stats.chapters} dari ${stats.totalPlannedChapters} bab (lengkap teks Arab tahqiq dan terjemahan). Bab ${stats.chapters + 1} sampai ${stats.totalPlannedChapters} akan ditambahkan secara bertahap.`;
+        }
       } else {
         elements.kitabNotice.hidden = true;
         elements.kitabNotice.textContent = "";
       }
     }
 
-    elements.search.placeholder = kitab.id === "fawaid" ? "Cari judul atau nomor pasal..." : "Cari judul kitab...";
+    elements.search.placeholder = ui.searchPlaceholder;
     if (elements.emptySearchText) {
-      elements.emptySearchText.textContent = kitab.id === "fawaid"
-        ? "Tidak ada pasal yang cocok dengan kata kunci tersebut."
-        : "Tidak ada kitab yang cocok dengan kata kunci tersebut.";
+      elements.emptySearchText.textContent = ui.emptySearch;
     }
     renderKitabSwitcher();
   }
@@ -540,7 +613,12 @@
       return;
     }
 
-    const chapters = kitabData.chapters.filter((chapter) => chapter.title.toLocaleLowerCase("id").includes(needle));
+    const isTauhid = kitab.id === "tauhid";
+    const chapters = kitabData.chapters.filter((chapter) => {
+      if (!needle) return true;
+      return chapter.title.toLocaleLowerCase("id").includes(needle)
+        || (isTauhid && String(chapter.order || "").includes(needle));
+    });
     elements.chapterList.replaceChildren(...chapters.map((chapter) => {
       const item = document.createElement("li");
       const button = document.createElement("button");
@@ -551,13 +629,15 @@
       button.dataset.chapter = originalIndex;
       const numEl = document.createElement("span");
       numEl.className = "chapter-number";
-      numEl.textContent = String(originalIndex + 1).padStart(2, "0");
+      numEl.textContent = String(chapter.order || originalIndex + 1).padStart(2, "0");
       const nameEl = document.createElement("span");
       nameEl.className = "chapter-name";
       nameEl.textContent = chapter.title;
       const totalEl = document.createElement("span");
       totalEl.className = "chapter-total";
-      totalEl.textContent = `${hadith.toLocaleString("id-ID")} hadis`;
+      totalEl.textContent = isTauhid
+        ? (chapter.indonesianPages ? `Bab ${chapter.order || originalIndex + 1} · hlm. ${chapter.indonesianPages}` : `Bab ${chapter.order || originalIndex + 1}`)
+        : `${hadith.toLocaleString("id-ID")} hadis`;
       const lastForKitab = state.lastRead.byKitab[kitab.id];
       const isLast = Boolean(lastForKitab && lastForKitab.chapterIndex === originalIndex);
       const isBookmarked = state.bookmarks.some((b) => b.kitabId === kitab.id && b.chapterIndex === originalIndex);
@@ -856,7 +936,7 @@
     document.body.dataset.view = "library";
     document.body.classList.remove("nav-hidden");
     $("topbarViewTitle").textContent = "Perpustakaan Kitab";
-    document.title = "Perpustakaan Kitab · Al-Lu'lu' wal Marjan & Al-Fawaid";
+    document.title = "Perpustakaan Kitab · Al-Lu'lu' wal Marjan, Al-Fawaid & Kitab Tauhid";
     closeHadithSearch();
     closeBookmarksPanel();
     closeSettings();
@@ -903,7 +983,11 @@
     const kitab = currentKitab();
     const chapter = currentChapter();
     const entry = currentEntry();
-    $("topbarViewTitle").textContent = kitab.id === "fawaid" ? `${kitab.title} · ${chapter.title}` : chapter.title;
+    $("topbarViewTitle").textContent = kitab.id === "fawaid"
+      ? `${kitab.title} · ${chapter.title}`
+      : kitab.id === "tauhid"
+        ? `${kitab.title} · Bab ${entry.number || state.chapterIndex + 1}`
+        : chapter.title;
 
     if (entry.kind === "section") {
       elements.hadithSlide.hidden = true;
@@ -918,7 +1002,7 @@
     elements.hadithSlide.hidden = false;
     elements.sourceCitation.textContent = entry.sourceCitation;
     elements.sourceCitation.title = entry.sourceCitation;
-    if (entry.kind === "pasal") {
+    if (entry.kind === "pasal" || entry.kind === "bab") {
       elements.sourceCitation.dir = "ltr";
       elements.sourceCitation.lang = "id";
     } else {
@@ -944,8 +1028,10 @@
     const reportReference = entry.number ? `${kitab.entryPlural} nomor ${entry.number}` : `entri ${state.entryIndex + 1}`;
     const reportMessage = `Assalamu'alaikum At-Tadzkirah Media. Saya menemukan kemungkinan kesalahan terjemahan pada ${kitab.title}, ${chapter.title}, ${reportReference}.\n\nBagian yang perlu ditinjau: `;
     elements.reportTranslationLink.href = `https://wa.me/6282144444585?text=${encodeURIComponent(reportMessage)}`;
-    elements.pageChapterTitle.textContent = entry.kind === "pasal" && entry.title ? entry.title : currentBabTitle();
-    const readablePosition = chapter.entries.slice(0, state.entryIndex + 1).filter((item) => isReadableEntry(item)).length;
+    elements.pageChapterTitle.textContent = (entry.kind === "pasal" || entry.kind === "bab") && entry.title ? entry.title : currentBabTitle();
+    const readablePosition = entry.kind === "bab"
+      ? state.chapterIndex + 1
+      : chapter.entries.slice(0, state.entryIndex + 1).filter((item) => isReadableEntry(item)).length;
     elements.leftPageNumber.textContent = String(readablePosition * 2 - 1);
     elements.rightPageNumber.textContent = String(readablePosition * 2);
     renderPage();
@@ -1022,10 +1108,14 @@
 
   function renderTranslation(text, entry = currentEntry()) {
     const isPasal = entry?.kind === "pasal";
+    const isBab = entry?.kind === "bab";
+    const isStructured = isPasal || isBab;
     const chapterId = currentChapter().id;
-    const readable = !isPasal && (chapterId === "001" || chapterId === "002" || chapterId === "006");
-    const formatted = !isPasal && chapterId === "002" ? text.trim().replace(/^\d+\s*[.,]\s*/u, "") : text.trim();
-    const blocks = formatted.split(/\n\s*\n/u).map((block) => block.replace(/\s*\n\s*/gu, " ").trim()).filter(Boolean);
+    const readable = !isStructured && (chapterId === "001" || chapterId === "002" || chapterId === "006");
+    const formatted = !isStructured && chapterId === "002" ? text.trim().replace(/^\d+\s*[.,]\s*/u, "") : text.trim();
+    const blocks = isBab
+      ? formatted.split(/\n+/u).map((block) => block.trim()).filter(Boolean)
+      : formatted.split(/\n\s*\n/u).map((block) => block.replace(/\s*\n\s*/gu, " ").trim()).filter(Boolean);
     const paragraphs = [];
     const appendNarrative = (passage) => {
       if (!passage) return;
@@ -1072,7 +1162,9 @@
         paragraph.className = "translation-citation";
       } else if (isPasal && trimmed.length < 95 && /^\d+\.\s+[^.?!"]+$/u.test(trimmed)) {
         paragraph.className = "translation-subhead";
-      } else if (isPasal && /^\d+\)\s+/u.test(trimmed)) {
+      } else if (isBab && /^Kandungan Bab ini:/u.test(trimmed)) {
+        paragraph.className = "translation-subhead";
+      } else if ((isPasal && /^\d+\)\s+/u.test(trimmed)) || (isBab && /^\d+\.\s+/u.test(trimmed))) {
         paragraph.className = "translation-list-item";
       }
       elements.translationBody.append(paragraph);
@@ -1085,7 +1177,9 @@
       elements.arabicBody.textContent = entry.arabic;
       renderTranslation(entry.translation, entry);
     }
-    const entryProgress = (state.entryIndex + 1) / currentChapter().entries.length;
+    const entryProgress = entry.kind === "bab"
+      ? (state.chapterIndex + 1) / Math.max(1, currentData().chapters.length)
+      : (state.entryIndex + 1) / currentChapter().entries.length;
     const scaleValue = `scaleX(${Math.max(.015, entryProgress)})`;
     elements.continuation.textContent = entry.kind === "section"
       ? `Bagian ${state.entryIndex + 1} dari ${currentChapter().entries.length}`
@@ -1186,15 +1280,17 @@
     elements.hadithSearchResults.replaceChildren();
     if (!query) {
       elements.hadithSearchHint.textContent = `Ketik nomor ${kitab.entryPlural} (1 sampai ${maxNumber}) untuk melihat hasil.`;
-      if (kitab.id === "fawaid") {
-        elements.hadithSearchResults.replaceChildren(...indexList.slice(0, 60).map((match) => {
+      if (kitab.id === "fawaid" || kitab.id === "tauhid") {
+        elements.hadithSearchResults.replaceChildren(...indexList.slice(0, 100).map((match) => {
           const button = document.createElement("button");
           button.type = "button";
           button.className = "hadith-search-result";
           button.dataset.chapter = match.chapterIndex;
           button.dataset.entry = match.entryIndex;
           const strong = document.createElement("strong");
-          strong.textContent = `Bab ${match.chapterIndex + 1} · ${kitab.entryNoun} ${match.number}`;
+          strong.textContent = kitab.id === "fawaid"
+            ? `Bab ${match.chapterIndex + 1} · ${kitab.entryNoun} ${match.number}`
+            : `${kitab.entryNoun} ${match.number}`;
           const span = document.createElement("span");
           span.textContent = match.title || match.chapter;
           button.append(strong, span);
@@ -1224,7 +1320,7 @@
         ? `Bab ${match.chapterIndex + 1} · ${kitab.entryNoun} ${match.number}`
         : `${kitab.entryNoun} ${match.number}`;
       const span = document.createElement("span");
-      span.textContent = match.title ? `${match.title} · ${match.chapter}` : match.chapter;
+      span.textContent = match.title && match.title !== match.chapter ? `${match.title} · ${match.chapter}` : match.chapter;
       button.append(strong, span);
       return button;
     }));

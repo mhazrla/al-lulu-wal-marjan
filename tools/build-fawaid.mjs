@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { writeLibrary } from "./write-library.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -8,7 +9,7 @@ const projectRoot = path.resolve(__dirname, "..");
 
 const EMOJI_RE = /[\u2600-\u27BF]|[\u{1F300}-\u{1FAFF}]/u;
 
-function assertCleanText(label, value) {
+export function assertCleanText(label, value) {
   const text = String(value || "");
   if (text.includes("\u2014")) {
     throw new Error(`Em dash terlarang ditemukan pada ${label}.`);
@@ -100,55 +101,7 @@ export function buildFawaid(rootDir = projectRoot) {
     "utf8",
   );
 
-  const libraryScript = `(function () {
-  var kitabs = [];
-  if (window.AL_LULU_DATA) {
-    kitabs.push({
-      id: "al-lulu",
-      title: "Al-Lu'lu' wal Marjan",
-      titleArabic: "اللؤلؤ والمرجان",
-      cover: "assets/covers/al-lulu-wal-marjan.jpg",
-      coverWidth: 480,
-      coverHeight: 671,
-      author: "Muhammad Fuad Abdul Baqi",
-      publisher: "Beirut Publishing",
-      subtitle: "Muttafaqun 'Alaih Shahih Bukhari Muslim, himpunan hadis shahih yang disepakati Imam al-Bukhari dan Imam Muslim",
-      chapterNoun: "Kitab",
-      entryNoun: "Hadis",
-      entryPlural: "hadis",
-      statusText: "Lengkap · 56 kitab · 1.906 hadis",
-      data: window.AL_LULU_DATA
-    });
-  }
-  if (window.FAWAID_DATA) {
-    var fStats = window.FAWAID_DATA.stats || { chapters: 1, totalPlannedChapters: 14, entries: 29 };
-    kitabs.push({
-      id: "fawaid",
-      title: "Fawaidul Fawaid",
-      titleArabic: "فوائد الفوائد",
-      cover: "assets/covers/fawaidul-fawaid.jpg",
-      coverWidth: 480,
-      coverHeight: 678,
-      author: "Ibnu Qayyim al-Jauziyyah",
-      tahqiq: "Syaikh 'Ali bin Hasan al-Halabi",
-      publisher: "Pustaka Imam Asy-Syafi'i",
-      arabicPublisher: "Dar Ibn al-Jauzi",
-      subtitle: "Menyelami samudra hikmah, tauhid, tadabbur Al-Qur'an, dan penyucian jiwa",
-      chapterNoun: "Bab",
-      entryNoun: "Pasal",
-      entryPlural: "pasal",
-      statusText: "Bertahap · " + fStats.chapters + " dari " + fStats.totalPlannedChapters + " bab · " + fStats.entries + " pasal",
-      data: window.FAWAID_DATA
-    });
-  }
-  window.KITAB_LIBRARY = {
-    version: 1,
-    defaultKitabId: "al-lulu",
-    kitabs: kitabs
-  };
-})();
-`;
-  fs.writeFileSync(path.join(rootDir, "data", "library.js"), libraryScript, "utf8");
+  writeLibrary(rootDir);
   return payload.stats;
 }
 

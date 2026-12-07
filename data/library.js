@@ -39,6 +39,30 @@
       data: window.FAWAID_DATA
     });
   }
+  if (window.TAUHID_DATA) {
+    var tStats = window.TAUHID_DATA.stats || { chapters: 67, totalPlannedChapters: 67, entries: 67 };
+    var tComplete = tStats.chapters >= tStats.totalPlannedChapters;
+    kitabs.push({
+      id: "tauhid",
+      title: "Kitab Tauhid",
+      titleArabic: "كتاب التوحيد",
+      cover: "assets/covers/kitab-tauhid.jpg",
+      coverWidth: 480,
+      coverHeight: 733,
+      author: "Syaikh Muhammad bin 'Abdul Wahhab",
+      tahqiq: "Dr. Daghsy bin Syabib al-'Ajmi",
+      publisher: "Maktab Dakwah Unaizah (Terj. M. Yusuf Harun, M.A.)",
+      arabicPublisher: "Kementerian Wakaf Qatar",
+      subtitle: "Hak Allah atas hamba-Nya: hakikat tauhid, keutamaannya, dan segala bentuk syirik yang merusaknya",
+      chapterNoun: "Bab",
+      entryNoun: "Bab",
+      entryPlural: "bab",
+      statusText: tComplete
+        ? "Lengkap · " + tStats.chapters + " bab"
+        : "Bertahap · Bab 1-" + tStats.chapters + " dari " + tStats.totalPlannedChapters + " bab",
+      data: window.TAUHID_DATA
+    });
+  }
   window.KITAB_LIBRARY = {
     version: 1,
     defaultKitabId: "al-lulu",

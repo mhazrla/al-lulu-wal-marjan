@@ -9,6 +9,7 @@
     "build:cloudflare": "npm run build",
     "build:data": "node tools/build.mjs",
     "build:fawaid": "node tools/build-fawaid.mjs",
+    "build:tauhid": "node tools/build-tauhid.mjs",
     "test": "node --test"
   }
 }
