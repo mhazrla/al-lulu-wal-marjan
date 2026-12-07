@@ -29,7 +29,7 @@ jobs:
         run: |
           mkdir -p _site/data _site/assets
           cp index.html app.js styles.css _site/
-          cp data/content.js data/fawaid.js data/library.js _site/data/
+          cp data/content.js data/fawaid.js data/tauhid.js data/library.js _site/data/
           cp -R assets/. _site/assets/
           touch _site/.nojekyll
       - name: Upload site artifact
