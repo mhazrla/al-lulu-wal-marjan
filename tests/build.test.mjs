@@ -1255,6 +1255,7 @@ test("buildFawaid memvalidasi seluruh 66 pasal Bab 1 sampai Bab 3 dan mendaftark
   assert.doesNotMatch(pasals3[2].translation, /Islam itu mewujud secara lahir, sedangkan iman mewujud secara batin/u);
   assert.doesNotMatch(pasals3[2].translation, /memahami\s+makna\s+hadits\s+ini[\s\S]*Fathul Baari/u);
   assert.match(pasals3[2].arabic, /فإنهم علموا أن البشارة/u);
+  assert.match(pasals3[2].arabic, /ومقيدة بانتفاء موانعها/u);
   assert.match(pasals3[3].arabic, /فنعيمها ولذاتها/u);
   assert.match(pasals3[5].translation, /kehampaan hati dari rasa cinta kepada Allah/u);
 
