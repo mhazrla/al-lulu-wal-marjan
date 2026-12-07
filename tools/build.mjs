@@ -10,10 +10,6 @@ const pdfTranslationsPath = path.join(projectRoot, "data", "pdf-translations.jso
 const importedPdfTranslations = fs.existsSync(pdfTranslationsPath)
   ? JSON.parse(fs.readFileSync(pdfTranslationsPath, "utf8")).translations
   : {};
-const pdfArabicCorrections = JSON.parse(fs.readFileSync(path.join(projectRoot, "data", "mushala-pdf-arabic-corrections.json"), "utf8"));
-const musafirTranslations = JSON.parse(fs.readFileSync(path.join(projectRoot, "data", "musafir-pdf-translations.json"), "utf8"));
-const musafirArabicCorrections = JSON.parse(fs.readFileSync(path.join(projectRoot, "data", "musafir-pdf-arabic-corrections.json"), "utf8"));
-const jumahTranslations = JSON.parse(fs.readFileSync(path.join(projectRoot, "data", "jumah-pdf-translations.json"), "utf8"));
 
 function loadVerifiedChapterMaps(verifiedDir = path.join(projectRoot, "data", "verified")) {
   const translationsByChapter = new Map();
@@ -722,8 +718,6 @@ export function build(sourceDir = defaultSource, outputDir = projectRoot, verifi
       }
       const importedPdfTranslation = importedPdfTranslations[entry.number]?.translation;
       const pdfTranslation = verifiedChapterTranslation
-        || (entry.sourceFile === "008.htm" && jumahTranslations[entry.number])
-        || (entry.sourceFile === "007.htm" && musafirTranslations[entry.number])
         || (entry.sourceFile === "002.htm" && (draftImanTranslations.get(entry.number) || reviewedImanTranslations.get(entry.number)))
         || pdfPilotTranslations.get(entry.number)
         || importedPdfTranslation;
@@ -757,17 +751,11 @@ export function build(sourceDir = defaultSource, outputDir = projectRoot, verifi
 
       const hasVerifiedArabic = verifiedArabicByChapter.has(chapterId);
       const supersedesLegacyArabic = hasVerifiedChapter || hasVerifiedArabic;
-      let correctedArabic = supersedesLegacyArabic ? entry.arabic : (pdfArabicCorrections[entry.number] ?? entry.arabic);
+      let correctedArabic = entry.arabic;
       const verifiedChapterArabic = verifiedArabicByChapter.get(chapterId)?.[entry.number];
       if (verifiedChapterArabic) {
         for (const [before, after] of verifiedChapterArabic) {
           if (!correctedArabic.includes(before)) throw new Error(`Teks Arab hadis ${entry.number} tidak sesuai sumber koreksi PDF (${chapterId}).`);
-          correctedArabic = correctedArabic.replace(before, after);
-        }
-      }
-      if (!supersedesLegacyArabic && entry.sourceFile === "007.htm") {
-        for (const [before, after] of musafirArabicCorrections[entry.number] || []) {
-          if (!correctedArabic.includes(before)) throw new Error(`Teks Arab hadis ${entry.number} tidak sesuai sumber koreksi PDF.`);
           correctedArabic = correctedArabic.replace(before, after);
         }
       }

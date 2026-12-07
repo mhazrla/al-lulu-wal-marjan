@@ -7,12 +7,13 @@ Live site: [tadzkirah.mhazrla.workers.dev](https://tadzkirah.mhazrla.workers.dev
 ## Included Kitabs
 
 - **Al-Lu'lu' wal Marjan** (*Muttafaqun 'Alaih*, Sahih al-Bukhari and Sahih Muslim), by **Muhammad Fuad Abdul Baqi** (Publisher: Beirut Publishing): Complete 56 books and 1,906 hadiths.
-- **Fawaidul Fawaid**, by **Ibnu Qayyim al-Jauziyyah**, tahqiq **Syaikh 'Ali bin Hasan al-Halabi** (Indonesian edition: Pustaka Imam Asy-Syafi'i; Arabic edition: Dar Ibn al-Jauzi): Incremental release covering Bab 1–2 (60 pasals total: Bab 1 *Aqidah dan Tauhid* with 29 pasals; Bab 2 *Al-Qur'an dan Tafsir* with 31 pasals).
+- **Fawaidul Fawaid**, by **Ibnu Qayyim al-Jauziyyah**, tahqiq **Syaikh 'Ali bin Hasan al-Halabi** (Indonesian edition: Pustaka Imam Asy-Syafi'i; Arabic edition: Dar Ibn al-Jauzi): Incremental release covering Bab 1-3 (66 pasals total: Bab 1 *Aqidah dan Tauhid* with 29 pasals; Bab 2 *Al-Qur'an dan Tafsir* with 31 pasals; Bab 3 *Hadits Nabawi* with 6 pasals).
+- **Kitab Tauhid**, by **Syaikh Muhammad bin 'Abdul Wahhab**, tahqiq **Dr. Daghsy bin Syabib al-'Ajmi** (Indonesian translation by Muhammad Yusuf Harun, M.A., Maktab Dakwah Unaizah; Arabic edition: Kementerian Wakaf Qatar): Complete 67 babs (Bab 1-67).
 
 ## Features
 
 - **Offline-first static app**: Open `index.html` directly via `file://` in Edge or Chrome without any server or internet connection.
-- **Mobile-first library flow**: Dedicated landing page (*Pilih Kitab*) with book covers, metadata, and last-read resume banner, routing cleanly into each kitab's chapter/pasal list and reading view without fixed-bar obstruction.
+- **Mobile-first library flow**: Dedicated landing page (*Pilih Kitab*) with book covers, metadata, last-read resume banners, and bookmark manager persisted in `localStorage`, plus collapsible bab headings in multi-pasal kitabs.
 - **Bilingual reader & presentation**: Clean white canvas, native sans-serif Indonesian text, `Noto Naskh Arabic` locally bundled with `U+FDFA` (`ﷺ`) honorific glyph routing, two-column open-book spread on wide screens, collapsible desktop sidebar, fullscreen mode (`F`), and keyboard navigation (`ArrowLeft` / `ArrowRight`, `PageUp` / `PageDown`, `Space`, `Ctrl+K` / `Cmd+K` jump search, `Esc` back).
 - **Accessible reading themes**: Four WCAG AA-verified themes (`Putih`, `Hangat`, `Gelap`, `Kontras Tinggi`), custom color pickers, and independent Arabic and translation font-size sliders persisted in `localStorage`.
 
@@ -30,9 +31,10 @@ npm test
 ## Scripts
 
 - `npm run build` (`node tools/prepare-static-site.mjs`): Copies static assets (`index.html`, `app.js`, `styles.css`, `data/`, `assets/`) into `dist/`.
-- `npm test` (`node --test`): Runs 37 unit, build, translation integrity, multi-kitab metadata, UI typography, and WCAG contrast tests.
+- `npm test` (`node --test`): Runs 39 unit, build, translation integrity, multi-kitab metadata, UI typography, and WCAG contrast tests.
 - `npm run build:data` (`node tools/build.mjs`): Rebuilds `data/content.js` from the local source HTML (`../01`) and verified PDF datasets (`data/verified/`).
 - `npm run build:fawaid` (`node tools/build-fawaid.mjs`): Validates `data/fawaid/bab*.json` and regenerates `data/fawaid.js` and `data/library.js`.
+- `npm run build:tauhid` (`node tools/build-tauhid.mjs`): Validates `data/tauhid/bab*.json` and regenerates `data/tauhid.js` and `data/library.js`.
 
 ## Deployment
 

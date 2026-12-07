@@ -4,7 +4,6 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "import:pdf": "node tools/import-pdf-translations.mjs",
     "build": "node tools/prepare-static-site.mjs",
     "build:cloudflare": "npm run build",
     "build:data": "node tools/build.mjs",
