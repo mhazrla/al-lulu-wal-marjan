@@ -40,7 +40,9 @@
       : kitabs[0].id,
     chapterIndex: 0,
     entryIndex: 0,
-    collapsedBabs: new Set(),
+    collapsedBabs: new Set(
+      (kitabs.find((item) => item.id === "fawaid")?.data?.chapters || []).map((chapter) => chapter.id),
+    ),
     lastRead: { global: null, byKitab: {} },
     bookmarks: [],
     transitionToken: 0,
