@@ -140,7 +140,7 @@
     sidebarBrandArabic: $("sidebarBrandArabic"), sidebarBrandTitle: $("sidebarBrandTitle"),
     sidebarSearchEntryLabel: $("sidebarSearchEntryLabel"), kitabNotice: $("kitabNotice"),
     catalogCover: $("catalogCover"), catalogArabicTitle: $("catalogArabicTitle"),
-    catalogSubtitle: $("catalogSubtitle"), catalogMeta: $("catalogMeta"),
+    catalogSubtitle: $("catalogSubtitle"), catalogMeta: $("catalogMeta"), catalogSources: $("catalogSources"),
     chapterSearchLabel: $("chapterSearchLabel"), emptySearchText: $("emptySearchText"),
     backButton: $("backButton"),
     search: $("chapterSearch"), clearCatalogSearch: $("clearCatalogSearch"), resetCatalogSearch: $("resetCatalogSearch"),
@@ -407,6 +407,30 @@
       if (publisherText) metaParts.push(`Penerbit: ${publisherText}`);
       elements.catalogMeta.textContent = metaParts.join(" · ");
       elements.catalogMeta.hidden = metaParts.length === 0;
+    }
+    if (elements.catalogSources) {
+      const links = [
+        kitab.sources?.arabicUrl && { url: kitab.sources.arabicUrl, label: kitab.sources.arabicLabel || "Teks Arab" },
+        kitab.sources?.translationUrl && { url: kitab.sources.translationUrl, label: kitab.sources.translationLabel || "Terjemahan Indonesia" },
+      ].filter(Boolean);
+      if (links.length) {
+        const nodes = [document.createTextNode("Sumber buku: ")];
+        links.forEach((item, index) => {
+          if (index > 0) nodes.push(document.createTextNode(" · "));
+          const anchor = document.createElement("a");
+          anchor.className = "catalog-source-link";
+          anchor.href = item.url;
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+          anchor.textContent = item.label;
+          nodes.push(anchor);
+        });
+        elements.catalogSources.replaceChildren(...nodes);
+        elements.catalogSources.hidden = false;
+      } else {
+        elements.catalogSources.replaceChildren();
+        elements.catalogSources.hidden = true;
+      }
     }
     if (elements.catalogArabicTitle) elements.catalogArabicTitle.textContent = kitab.titleArabic;
     if (elements.chapterSearchLabel) elements.chapterSearchLabel.textContent = ui.searchLabel;

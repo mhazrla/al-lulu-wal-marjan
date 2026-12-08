@@ -1087,8 +1087,8 @@ test("styles.css, index.html, dan app.js menerapkan tipografi sans-serif modern 
 
   assert.equal(wrangler.name, "tadzkirah");
   assert.deepEqual(fontFiles, ["noto-naskh-arabic-variable.ttf"]);
-  assert.match(html, /href="styles\.css\?v=36"/u);
-  assert.match(html, /src="app\.js\?v=23"/u);
+  assert.match(html, /href="styles\.css\?v=37"/u);
+  assert.match(html, /src="app\.js\?v=24"/u);
   assert.match(html, /<a class="skip-link" href="#app">/u);
   assert.match(html, /id="hadithCount">1\.906<\/strong>/u);
   assert.equal((html.match(/role="dialog" aria-modal="true"/gu) || []).length, 3);
@@ -1279,6 +1279,10 @@ test("buildFawaid memvalidasi seluruh 66 pasal Bab 1 sampai Bab 3 dan mendaftark
     assert.ok(kitab.author, `${kitab.id} harus memiliki penulis`);
     assert.ok(kitab.cover && fs.existsSync(path.join(root, kitab.cover)), `Sampul ${kitab.cover} tidak ditemukan`);
     assert.ok(kitab.coverWidth > 0 && kitab.coverHeight > 0, `Dimensi sampul ${kitab.id} harus terdefinisi`);
+    assert.ok(kitab.sources?.arabicUrl?.startsWith("https://"), `${kitab.id} harus memiliki arabicUrl https`);
+    assert.ok(kitab.sources?.arabicLabel, `${kitab.id} harus memiliki arabicLabel`);
+    assert.ok(kitab.sources?.translationUrl?.startsWith("https://"), `${kitab.id} harus memiliki translationUrl https`);
+    assert.ok(kitab.sources?.translationLabel, `${kitab.id} harus memiliki translationLabel`);
   }
 });
 
@@ -1429,8 +1433,9 @@ test("Antarmuka multi-kitab menjaga kompatibilitas file:// dan bebas em dash ser
     .map((name) => [`data/tauhid/${name}`, fs.readFileSync(path.join(root, "data", "tauhid", name), "utf8")]);
   const tauhidJs = fs.readFileSync(path.join(root, "data", "tauhid.js"), "utf8");
   const libraryJs = fs.readFileSync(path.join(root, "data", "library.js"), "utf8");
+  const readmeMd = fs.readFileSync(path.join(root, "README.md"), "utf8");
 
-  assert.match(html, /<script defer src="data\/content\.js"><\/script>\s*<script defer src="data\/fawaid\.js"><\/script>\s*<script defer src="data\/tauhid\.js"><\/script>\s*<script defer src="data\/library\.js"><\/script>\s*<script defer src="app\.js\?v=23"><\/script>/u);
+  assert.match(html, /<script defer src="data\/content\.js"><\/script>\s*<script defer src="data\/fawaid\.js"><\/script>\s*<script defer src="data\/tauhid\.js"><\/script>\s*<script defer src="data\/library\.js"><\/script>\s*<script defer src="app\.js\?v=24"><\/script>/u);
   assert.doesNotMatch(js, /\bfetch\s*\(/u);
   assert.match(html, /id="libraryView"/u);
   assert.match(html, /id="libraryBookList"/u);
@@ -1449,6 +1454,9 @@ test("Antarmuka multi-kitab menjaga kompatibilitas file:// dan bebas em dash ser
   assert.match(css, /\.bookmark-toggle-button/u);
   assert.match(html, /id="catalogCover"/u);
   assert.match(html, /id="catalogMeta"/u);
+  assert.match(html, /id="catalogSources"/u);
+  assert.match(css, /\.catalog-sources/u);
+  assert.match(js, /catalogSources/u);
   assert.doesNotMatch(html, /catalog-bottom-nav|kitabSwitcher/u);
   assert.match(css, /body\[data-view="library"\]/u);
   assert.match(css, /\.chapter-button\s*\{[^}]*grid-template-columns:\s*28px minmax\(0,\s*1fr\);/su);
@@ -1466,9 +1474,21 @@ test("Antarmuka multi-kitab menjaga kompatibilitas file:// dan bebas em dash ser
     ...tauhidFiles,
     ["data/tauhid.js", tauhidJs],
     ["data/library.js", libraryJs],
+    ["README.md", readmeMd],
   ]) {
     assert.equal(content.includes("\u2014"), false, `${name} mengandung em dash`);
     assert.equal(emojiRe.test(content), false, `${name} mengandung emoji`);
+  }
+  for (const url of [
+    "https://archive.org/details/03_20220504_20220504_1121",
+    "https://archive.org/details/MuttafaqunAlaihShahihBukhariMuslim_201902",
+    "https://archive.org/details/alfawaed_201511",
+    "https://archive.org/download/kumpulan-buku-islami/Fawaidul%20Fawaid%20Ibnu%20Qayyim.pdf",
+    "https://archive.org/details/fp161116_202604",
+    "https://www.islamicbook.ws/indonesian/indonesian-06.pdf",
+  ]) {
+    assert.ok(readmeMd.includes(url), `README.md belum mencantumkan URL sumber ${url}`);
+    assert.ok(libraryJs.includes(url), `data/library.js belum mencantumkan URL sumber ${url}`);
   }
 });
 

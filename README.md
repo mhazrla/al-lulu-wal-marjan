@@ -7,8 +7,14 @@ Live site: [tadzkirah.mhazrla.workers.dev](https://tadzkirah.mhazrla.workers.dev
 ## Included Kitabs
 
 - **Al-Lu'lu' wal Marjan** (*Muttafaqun 'Alaih*, Sahih al-Bukhari and Sahih Muslim), by **Muhammad Fuad Abdul Baqi** (Publisher: Beirut Publishing): Complete 56 books and 1,906 hadiths.
+  - Sumber Arab: [Al-Lu'lu' wal Marjan fima Ittafaqa 'alaihi asy-Syaikhan (Archive.org)](https://archive.org/details/03_20220504_20220504_1121)
+  - Sumber Terjemahan: [Muttafaqun 'Alaih Shahih Bukhari Muslim (Archive.org)](https://archive.org/details/MuttafaqunAlaihShahihBukhariMuslim_201902)
 - **Fawaidul Fawaid**, by **Ibnu Qayyim al-Jauziyyah**, tahqiq **Syaikh 'Ali bin Hasan al-Halabi** (Indonesian edition: Pustaka Imam Asy-Syafi'i; Arabic edition: Dar Ibn al-Jauzi): Incremental release covering Bab 1-3 (66 pasals total: Bab 1 *Aqidah dan Tauhid* with 29 pasals; Bab 2 *Al-Qur'an dan Tafsir* with 31 pasals; Bab 3 *Hadits Nabawi* with 6 pasals).
+  - Sumber Arab: [Fawaidul Fawaid li Ibn Qayyim al-Jauziyyah (Archive.org)](https://archive.org/details/alfawaed_201511)
+  - Sumber Terjemahan: [Fawaidul Fawaid Ibnu Qayyim (Archive.org PDF)](https://archive.org/download/kumpulan-buku-islami/Fawaidul%20Fawaid%20Ibnu%20Qayyim.pdf)
 - **Kitab Tauhid**, by **Syaikh Muhammad bin 'Abdul Wahhab**, tahqiq **Dr. Daghsy bin Syabib al-'Ajmi** (Indonesian translation by Muhammad Yusuf Harun, M.A., Maktab Dakwah Unaizah; Arabic edition: Kementerian Wakaf Qatar): Complete 67 babs (Bab 1-67).
+  - Sumber Arab: [Kitab at-Tauhid Tahqiq Dr. Daghsy al-'Ajmi (Archive.org)](https://archive.org/details/fp161116_202604)
+  - Sumber Terjemahan: [Kitab Tauhid Terj. Muhammad Yusuf Harun, M.A. (PDF)](https://www.islamicbook.ws/indonesian/indonesian-06.pdf)
 
 ## Features
 

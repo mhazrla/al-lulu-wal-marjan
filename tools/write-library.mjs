@@ -19,6 +19,12 @@ export function writeLibrary(rootDir = process.cwd()) {
       entryNoun: "Hadis",
       entryPlural: "hadis",
       statusText: "Lengkap · 56 kitab · 1.906 hadis",
+      sources: {
+        arabicUrl: "https://archive.org/details/03_20220504_20220504_1121",
+        arabicLabel: "Teks Arab (Archive.org)",
+        translationUrl: "https://archive.org/details/MuttafaqunAlaihShahihBukhariMuslim_201902",
+        translationLabel: "Terjemahan Indonesia (Archive.org)"
+      },
       data: window.AL_LULU_DATA
     });
   }
@@ -40,6 +46,12 @@ export function writeLibrary(rootDir = process.cwd()) {
       entryNoun: "Pasal",
       entryPlural: "pasal",
       statusText: "Bertahap · " + fStats.chapters + " dari " + fStats.totalPlannedChapters + " bab · " + fStats.entries + " pasal",
+      sources: {
+        arabicUrl: "https://archive.org/details/alfawaed_201511",
+        arabicLabel: "Teks Arab (Archive.org)",
+        translationUrl: "https://archive.org/download/kumpulan-buku-islami/Fawaidul%20Fawaid%20Ibnu%20Qayyim.pdf",
+        translationLabel: "Terjemahan Indonesia (Archive.org PDF)"
+      },
       data: window.FAWAID_DATA
     });
   }
@@ -64,6 +76,12 @@ export function writeLibrary(rootDir = process.cwd()) {
       statusText: tComplete
         ? "Lengkap · " + tStats.chapters + " bab"
         : "Bertahap · Bab 1-" + tStats.chapters + " dari " + tStats.totalPlannedChapters + " bab",
+      sources: {
+        arabicUrl: "https://archive.org/details/fp161116_202604",
+        arabicLabel: "Teks Arab (Archive.org)",
+        translationUrl: "https://www.islamicbook.ws/indonesian/indonesian-06.pdf",
+        translationLabel: "Terjemahan Indonesia (PDF)"
+      },
       data: window.TAUHID_DATA
     });
   }
