@@ -1148,9 +1148,9 @@ test("Seluruh 4 preset tema baca memenuhi kontras WCAG AA (>= 4.5:1) pada bg dan
   }
 });
 
-test("buildFawaid memvalidasi seluruh 75 pasal Bab 1 sampai Bab 5 dan mendaftarkan multi-kitab secara offline", () => {
+test("buildFawaid memvalidasi seluruh 103 pasal Bab 1 sampai Bab 9 dan mendaftarkan multi-kitab secara offline", () => {
   const stats = buildFawaid(root);
-  assert.deepEqual(stats, { chapters: 5, totalPlannedChapters: 14, entries: 75 });
+  assert.deepEqual(stats, { chapters: 9, totalPlannedChapters: 14, entries: 103 });
 
   const sandbox = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(root, "data", "content.js"), "utf8"), sandbox);
@@ -1160,7 +1160,7 @@ test("buildFawaid memvalidasi seluruh 75 pasal Bab 1 sampai Bab 5 dan mendaftark
   vm.runInNewContext(fs.readFileSync(path.join(root, "data", "library.js"), "utf8"), sandbox);
 
   const fawaid = sandbox.window.FAWAID_DATA;
-  assert.equal(fawaid.chapters.length, 5);
+  assert.equal(fawaid.chapters.length, 9);
   assert.equal(fawaid.chapters[0].id, "01");
   assert.equal(fawaid.chapters[0].title, "Bab 1: Aqidah dan Tauhid");
   assert.equal(fawaid.chapters[1].id, "02");
@@ -1171,16 +1171,32 @@ test("buildFawaid memvalidasi seluruh 75 pasal Bab 1 sampai Bab 5 dan mendaftark
   assert.equal(fawaid.chapters[3].title, "Bab 4: Ushul Fiqih");
   assert.equal(fawaid.chapters[4].id, "05");
   assert.equal(fawaid.chapters[4].title, "Bab 5: Keutamaan Ilmu dan Iman");
+  assert.equal(fawaid.chapters[5].id, "06");
+  assert.equal(fawaid.chapters[5].title, "Bab 6: Hati dan Amalannya");
+  assert.equal(fawaid.chapters[6].id, "07");
+  assert.equal(fawaid.chapters[6].title, "Bab 7: Keimanan dan Kekufuran");
+  assert.equal(fawaid.chapters[7].id, "08");
+  assert.equal(fawaid.chapters[7].title, "Bab 8: Dosa dan Maksiat");
+  assert.equal(fawaid.chapters[8].id, "09");
+  assert.equal(fawaid.chapters[8].title, "Bab 9: Untuk Semua Orang yang Berjalan Menuju Allah");
   const pasals = fawaid.chapters[0].entries;
   const pasals2 = fawaid.chapters[1].entries;
   const pasals3 = fawaid.chapters[2].entries;
   const pasals4 = fawaid.chapters[3].entries;
   const pasals5 = fawaid.chapters[4].entries;
+  const pasals6 = fawaid.chapters[5].entries;
+  const pasals7 = fawaid.chapters[6].entries;
+  const pasals8 = fawaid.chapters[7].entries;
+  const pasals9 = fawaid.chapters[8].entries;
   assert.equal(pasals.length, 29);
   assert.equal(pasals2.length, 31);
   assert.equal(pasals3.length, 6);
   assert.equal(pasals4.length, 2);
   assert.equal(pasals5.length, 7);
+  assert.equal(pasals6.length, 11);
+  assert.equal(pasals7.length, 4);
+  assert.equal(pasals8.length, 7);
+  assert.equal(pasals9.length, 6);
 
   pasals.forEach((pasal, index) => {
     assert.equal(pasal.kind, "pasal");
@@ -1236,6 +1252,20 @@ test("buildFawaid memvalidasi seluruh 75 pasal Bab 1 sampai Bab 5 dan mendaftark
     assert.ok(pasal.sourceCitation.includes("Bab 5") && pasal.sourceCitation.includes(`Pasal ${pasal.number}`), `Bab 5 Pasal ${pasal.number} sitasi tidak valid`);
   });
 
+  for (const [babNum, list] of [[6, pasals6], [7, pasals7], [8, pasals8], [9, pasals9]]) {
+    list.forEach((pasal, index) => {
+      assert.equal(pasal.kind, "pasal");
+      assert.equal(pasal.number, index + 1);
+      assert.ok(pasal.title.length >= 4, `Bab ${babNum} Pasal ${pasal.number} title kosong`);
+      assert.ok(pasal.titleArabic.length >= 4, `Bab ${babNum} Pasal ${pasal.number} titleArabic kosong`);
+      assert.doesNotMatch(pasal.arabic, /[A-Za-z0-9]/u, `Bab ${babNum} Pasal ${pasal.number} arabic mengandung ASCII/angka`);
+      assert.doesNotMatch(pasal.titleArabic, /[A-Za-z0-9]/u, `Bab ${babNum} Pasal ${pasal.number} titleArabic mengandung ASCII/angka`);
+      assert.ok(pasal.arabic.length >= 100, `Bab ${babNum} Pasal ${pasal.number} arabic terlalu pendek`);
+      assert.ok(pasal.translation.length >= 300, `Bab ${babNum} Pasal ${pasal.number} translation terlalu pendek`);
+      assert.ok(pasal.sourceCitation.includes(`Bab ${babNum}`) && pasal.sourceCitation.includes(`Pasal ${pasal.number}`), `Bab ${babNum} Pasal ${pasal.number} sitasi tidak valid`);
+    });
+  }
+
   // Verifikasi titik kritis hasil pemurnian Bab 1 (bocor catatan kaki, callout box, OCR)
   assert.doesNotMatch(pasals[3].translation, /ayat-\^y/u);
   assert.doesNotMatch(pasals[4].translation, /Nibu-wah|ad-Darimi|Bisyr al-Muraysy/u);
@@ -1275,7 +1305,7 @@ test("buildFawaid memvalidasi seluruh 75 pasal Bab 1 sampai Bab 5 dan mendaftark
   assert.match(pasals2[28].arabic, /مالي مالي/u);
   assert.match(pasals2[29].arabic, /مما يريدون إلا بموافقة/u);
   assert.match(pasals2[30].arabic, /عند السماع/u);
-  for (const p of [...pasals, ...pasals2, ...pasals3, ...pasals4, ...pasals5]) {
+  for (const p of [...pasals, ...pasals2, ...pasals3, ...pasals4, ...pasals5, ...pasals6, ...pasals7, ...pasals8, ...pasals9]) {
     const openCount = (p.arabic.match(/﴿/gu) || []).length;
     const closeCount = (p.arabic.match(/﴾/gu) || []).length;
     assert.equal(openCount, closeCount, `Kurung ayat Arab tidak seimbang di pasal ${p.number}`);
@@ -1317,11 +1347,38 @@ test("buildFawaid memvalidasi seluruh 75 pasal Bab 1 sampai Bab 5 dan mendaftark
   assert.match(pasals5[6].arabic, /حدود الشرع/u);
   assert.doesNotMatch(pasals5[6].translation, /Waspadailah bahaya ulama yang sesat/u);
 
+  // Verifikasi titik kritis dan perbaikan PDF Bab 6-9
+  assert.match(pasals6[1].arabic, /والتجافي عن دار الغرور/u);
+  assert.match(pasals6[2].arabic, /ثمرها في الدنيا الخوف والهم/u);
+  assert.doesNotMatch(pasals6[2].translation, /Tidaklah kamu memperhatikan bagaimana Allah telah membuat/u);
+  assert.doesNotMatch(pasals6[4].translation, /Allah menciptakan hati laksana 'Arsy\. Di sanalah bersemayam/u);
+  assert.match(pasals6[7].arabic, /والله المستعان\.$/u);
+  assert.doesNotMatch(pasals6[7].arabic, /قال شقيق بن إبراهيم/u);
+  assert.doesNotMatch(pasals6[7].translation, /Allah hanya akan menitipkan perbendaharaan-Nya di hati hamba yang memandang kefakiran bersama-Nya sebagai kekayaan/u);
+  assert.doesNotMatch(pasals6[8].arabic, /وقد أدبرت عنهم ويزهدون في الآخرة/u);
+  assert.match(pasals6[8].arabic, /ويلبسون إيمانهم بظنونهم/u);
+
+  assert.match(pasals7[1].arabic, /ومنهم من اشترط فيه ما ليس منه بوجه\.$/u);
+  assert.match(pasals7[2].arabic, /^والإيمان وراء ذلك كله[\s\S]*وكله الله إليهم\.$/u);
+  assert.doesNotMatch(pasals7[3].translation, /Melenyapkan gunung yang menjulang tinggi jauh lebih mudah daripada melenyapkan sifat sombong/u);
+
+  assert.match(pasals8[3].arabic, /جر أحد ابني آدم/u);
+  assert.match(pasals8[4].arabic, /يقلع تلك المادة من أصلها/u);
+  assert.doesNotMatch(pasals8[5].translation, /Kemusyrikan, kezhaliman, dan kekejian, merupakan tiga pangkal kemaksiatan/u);
+  assert.match(pasals8[6].arabic, /وفرحه بتوبته، وهذا يجازيه/u);
+  assert.match(pasals8[6].translation, /^1\)\s[\s\S]*^37\)\s/mu);
+
+  assert.match(pasals9[3].arabic, /قل أؤنبئكم بخير من ذلكم/u);
+  assert.doesNotMatch(pasals9[3].arabic, /ويوم نحشرهم/u);
+  assert.doesNotMatch(pasals9[3].translation, /Cita-cita yang tinggi hanya dapat diraih dengan semangat yang tinggi/u);
+  assert.match(pasals9[5].arabic, /فإذا خالفهم تصدوا لحربه/u);
+  assert.doesNotMatch(pasals9[5].translation, /Sejak pertama kali diciptakan, umat manusia terus berada di perjalanannya/u);
+
   const library = sandbox.window.KITAB_LIBRARY;
   assert.equal(library.defaultKitabId, "al-lulu");
   assert.equal(library.kitabs.map((item) => item.id).join(","), "al-lulu,fawaid,tauhid");
   assert.equal(library.kitabs[0].data.stats.hadith, 1906);
-  assert.equal(library.kitabs[1].data.stats.entries, 75);
+  assert.equal(library.kitabs[1].data.stats.entries, 103);
   assert.equal(library.kitabs[2].data.stats.chapters, 67);
   assert.equal(library.kitabs[2].data.stats.totalPlannedChapters, 67);
   assert.equal(library.kitabs[2].statusText, "Lengkap · 67 bab");
@@ -1478,11 +1535,10 @@ test("Antarmuka multi-kitab menjaga kompatibilitas file:// dan bebas em dash ser
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   const js = fs.readFileSync(path.join(root, "app.js"), "utf8");
-  const fawaidJson = fs.readFileSync(path.join(root, "data", "fawaid", "bab01.json"), "utf8");
-  const fawaidBab2Json = fs.readFileSync(path.join(root, "data", "fawaid", "bab02.json"), "utf8");
-  const fawaidBab3Json = fs.readFileSync(path.join(root, "data", "fawaid", "bab03.json"), "utf8");
-  const fawaidBab4Json = fs.readFileSync(path.join(root, "data", "fawaid", "bab04.json"), "utf8");
-  const fawaidBab5Json = fs.readFileSync(path.join(root, "data", "fawaid", "bab05.json"), "utf8");
+  const fawaidFiles = fs.readdirSync(path.join(root, "data", "fawaid"))
+    .filter((name) => /^bab\d+\.json$/u.test(name))
+    .sort()
+    .map((name) => [`data/fawaid/${name}`, fs.readFileSync(path.join(root, "data", "fawaid", name), "utf8")]);
   const fawaidJs = fs.readFileSync(path.join(root, "data", "fawaid.js"), "utf8");
   const tauhidFiles = fs.readdirSync(path.join(root, "data", "tauhid"))
     .filter((name) => /^bab[\d-]+\.json$/u.test(name))
@@ -1524,11 +1580,7 @@ test("Antarmuka multi-kitab menjaga kompatibilitas file:// dan bebas em dash ser
     ["index.html", html],
     ["styles.css", css],
     ["app.js", js],
-    ["data/fawaid/bab01.json", fawaidJson],
-    ["data/fawaid/bab02.json", fawaidBab2Json],
-    ["data/fawaid/bab03.json", fawaidBab3Json],
-    ["data/fawaid/bab04.json", fawaidBab4Json],
-    ["data/fawaid/bab05.json", fawaidBab5Json],
+    ...fawaidFiles,
     ["data/fawaid.js", fawaidJs],
     ...tauhidFiles,
     ["data/tauhid.js", tauhidJs],
